@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galería · Hotel GEO Inn</title>
+<meta name="description" content="Fotos y videos del Hotel GEO Inn: habitaciones, piscina, restaurante, eventos y el llano.">
+<link rel="stylesheet" href="assets/css/wireframe.css">
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<!-- ============ BARRA SUPERIOR ============ -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar__group">
+      <a href="tel:+584245879680">☎ +58 424-5879680</a>
+      <a href="mailto:hotelgeoinn@gmail.com" class="hide-sm">✉ hotelgeoinn@gmail.com</a>
+    </div>
+    <div class="topbar__group">
+      <a href="https://www.instagram.com/hotelgeoinn" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/hotelgeoinn/" target="_blank" rel="noopener">Facebook</a>
+      <span aria-label="Idioma"><strong>ES</strong> / <a href="https://geoinnhotel.com/en">EN</a></span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="Hotel GEO Inn, inicio">
+      <span class="ph ph--logo" aria-hidden="true"></span>
+      <span>GEO INN</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">☰ Menú</button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="index.html">Inicio</a></li>
+        <li><a class="nav__link" href="nosotros.html">Nosotros</a></li>
+        <li class="has-sub">
+          <button class="nav__link" type="button" aria-expanded="false" aria-controls="sub-espacios">Espacios <span class="chev" aria-hidden="true">▼</span></button>
+          <ul class="submenu" id="sub-espacios">
+            <li><a href="habitaciones.html"><span class="ph ph--img" aria-hidden="true"></span><span><strong>Habitaciones</strong><span>King, Dobles, Confort y accesible. Desde $100</span></span></a></li>
+            <li><a href="geoespacios.html"><span class="ph ph--img" aria-hidden="true"></span><span><strong>Geoespacios</strong><span>Piscina, Full Day, Club GEO, salones, gym y más</span></span></a></li>
+            <li><a href="restaurante.html"><span class="ph ph--img" aria-hidden="true"></span><span><strong>Restaurante</strong><span>Las Espigas, Churuata y Café Guarapo</span></span></a></li>
+          </ul>
+        </li>
+        <li><a class="nav__link" href="galeria.html" aria-current="page">Galería</a></li>
+        <li><a class="nav__link" href="contacto.html">Contacto</a></li>
+      </ul>
+      <div class="nav__cta"><a class="btn btn--primary btn--sm" href="index.html#reservar">Reservar</a></div>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+<section class="page-hero" style="min-height:44vh">
+  <div class="ph ph--img ph--dark" data-label="Collage / mosaico de fondo con fotos del hotel"></div>
+  <div class="container">
+    <p class="breadcrumb"><a href="index.html">Inicio</a> / Galería</p>
+    <p class="eyebrow">Galería</p>
+    <h1>La Casa Grande en imágenes</h1>
+    <p class="lead" style="color:#eee">Habitaciones, piscina, restaurante, eventos y el llano que nos rodea.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container gallery">
+    <p class="note">La galería actual está <strong>vacía</strong>. Esta página se construye desde cero; requiere la sesión de fotos y video de la Fase 3. En integración se alimenta desde el módulo de galerías del CMS.</p>
+    <div class="filters" role="radiogroup" aria-label="Filtrar galería">
+      <input type="radio" name="f" id="f-all" checked><label for="f-all">Todo</label>
+      <input type="radio" name="f" id="f-hab"><label for="f-hab">Habitaciones</label>
+      <input type="radio" name="f" id="f-pis"><label for="f-pis">Piscina y espacios</label>
+      <input type="radio" name="f" id="f-res"><label for="f-res">Restaurante</label>
+      <input type="radio" name="f" id="f-eve"><label for="f-eve">Eventos</label>
+      <input type="radio" name="f" id="f-ent"><label for="f-ent">Entorno y Portuguesa</label>
+      <input type="radio" name="f" id="f-vid"><label for="f-vid">Videos</label>
+    </div>
+    <p><span class="tag tag--anim" data-anim="masonry">Filtros funcionales (solo CSS) · aparición escalonada · clic abre visor a pantalla completa con teclado y gestos</span></p>
+    <div class="masonry">
+      <figure data-cat="habitaciones" data-reveal><div class="ph ph--img r-4x3" data-label="Habitación Confort"></div><figcaption>Habitaciones · Habitación Confort</figcaption></figure>
+      <figure data-cat="piscina" data-reveal><div class="ph ph--img r-3x4" data-label="Piscina: vista aérea"></div><figcaption>Piscina · Piscina: vista aérea</figcaption></figure>
+      <figure data-cat="restaurante" data-reveal><div class="ph ph--img r-1x1" data-label="Plato de Las Espigas"></div><figcaption>Restaurante · Plato de Las Espigas</figcaption></figure>
+      <figure data-cat="entorno" data-reveal><div class="ph ph--img r-4x3" data-label="Campos de girasoles en Turén"></div><figcaption>Entorno · Campos de girasoles en Turén</figcaption></figure>
+      <figure data-cat="eventos" data-reveal><div class="ph ph--img r-3x2" data-label="Salón Sol montado"></div><figcaption>Eventos · Salón Sol montado</figcaption></figure>
+      <figure data-cat="video" data-reveal><div class="ph ph--video r-16x9" data-label="Video: Descubre el Hotel GEO Inn"></div><figcaption>Video · Video: Descubre el Hotel GEO Inn</figcaption></figure>
+      <figure data-cat="habitaciones" data-reveal><div class="ph ph--img r-3x4" data-label="King Planta Baja: puerta a la piscina"></div><figcaption>Habitaciones · King Planta Baja: puerta a la piscina</figcaption></figure>
+      <figure data-cat="piscina" data-reveal><div class="ph ph--img r-4x3" data-label="Solárium al mediodía"></div><figcaption>Piscina · Solárium al mediodía</figcaption></figure>
+      <figure data-cat="restaurante" data-reveal><div class="ph ph--img r-3x4" data-label="Café Guarapo"></div><figcaption>Restaurante · Café Guarapo</figcaption></figure>
+      <figure data-cat="piscina" data-reveal><div class="ph ph--video r-9x16" data-label="Reel: jacuzzi en las alturas"></div><figcaption>Piscina · Reel: jacuzzi en las alturas</figcaption></figure>
+      <figure data-cat="entorno" data-reveal><div class="ph ph--img r-3x2" data-label="Santuario de la Virgen de Coromoto"></div><figcaption>Entorno · Santuario de la Virgen de Coromoto</figcaption></figure>
+      <figure data-cat="habitaciones" data-reveal><div class="ph ph--img r-1x1" data-label="Detalle: amenidades de baño"></div><figcaption>Habitaciones · Detalle: amenidades de baño</figcaption></figure>
+      <figure data-cat="eventos" data-reveal><div class="ph ph--img r-3x4" data-label="Boda en la Casa Grande"></div><figcaption>Eventos · Boda en la Casa Grande</figcaption></figure>
+      <figure data-cat="restaurante" data-reveal><div class="ph ph--video r-4x3" data-label="Clip: parrilla de la churuata"></div><figcaption>Restaurante · Clip: parrilla de la churuata</figcaption></figure>
+      <figure data-cat="piscina" data-reveal><div class="ph ph--img r-3x2" data-label="Piscina iluminada de noche"></div><figcaption>Piscina · Piscina iluminada de noche</figcaption></figure>
+      <figure data-cat="habitaciones" data-reveal><div class="ph ph--img r-4x3" data-label="Doble 2do y 3er piso"></div><figcaption>Habitaciones · Doble 2do y 3er piso</figcaption></figure>
+      <figure data-cat="entorno" data-reveal><div class="ph ph--img r-4x3" data-label="Atardecer llanero"></div><figcaption>Entorno · Atardecer llanero</figcaption></figure>
+      <figure data-cat="eventos" data-reveal><div class="ph ph--img r-1x1" data-label="Coffee break corporativo"></div><figcaption>Eventos · Coffee break corporativo</figcaption></figure>
+      <figure data-cat="restaurante" data-reveal><div class="ph ph--img r-4x3" data-label="Sala de Las Espigas"></div><figcaption>Restaurante · Sala de Las Espigas</figcaption></figure>
+      <figure data-cat="habitaciones" data-reveal><div class="ph ph--img r-3x4" data-label="Doble accesible: ducha"></div><figcaption>Habitaciones · Doble accesible: ducha</figcaption></figure>
+      <figure data-cat="video" data-reveal><div class="ph ph--video r-9x16" data-label="Reel: un día en GEO Inn"></div><figcaption>Video · Reel: un día en GEO Inn</figcaption></figure>
+      <figure data-cat="piscina" data-reveal><div class="ph ph--img r-4x3" data-label="Parque infantil"></div><figcaption>Piscina · Parque infantil</figcaption></figure>
+      <figure data-cat="entorno" data-reveal><div class="ph ph--img r-3x4" data-label="Detalles Inn: pieza de artista"></div><figcaption>Entorno · Detalles Inn: pieza de artista</figcaption></figure>
+      <figure data-cat="eventos" data-reveal><div class="ph ph--img r-4x3" data-label="Salón Luna"></div><figcaption>Eventos · Salón Luna</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">Comparte tu estancia</p>
+      <h2>#HotelGEOInn</h2>
+      <p>Etiquétanos en Instagram como <a href="https://www.instagram.com/hotelgeoinn">@hotelgeoinn</a> y aparece en nuestra galería.</p>
+      <a class="btn" href="https://www.instagram.com/hotelgeoinn">Seguir en Instagram</a>
+    </div>
+    <div class="grid grid-3">
+      <div class="ph ph--img r-1x1" data-label="UGC"></div><div class="ph ph--video r-1x1" data-label="Reel"></div><div class="ph ph--img r-1x1" data-label="UGC"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <span class="ph ph--logo" aria-hidden="true"></span>
+        <p>La Embajada de la Hospitalidad. Hotel GEO Inn, donde los sueños se pueden tocar.</p>
+        <p class="small">Av. Vencedores de Araure, entrada a autopista General Páez, salida a Barquisimeto, Araure 3303. Portuguesa, Venezuela.</p>
+      </div>
+      <div>
+        <h4>Explora</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="habitaciones.html">Habitaciones</a></li>
+          <li><a href="geoespacios.html">Geoespacios</a></li>
+          <li><a href="restaurante.html">Restaurante</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Información</h4>
+        <ul>
+          <li><a href="https://geoinnhotel.com/news">Blog / Noticias</a></li>
+          <li><a href="https://geoinnhotel.com/terminos-y-condiciones">Términos y condiciones</a></li>
+          <li>Check-in: desde 3:00 pm</li>
+          <li>Check-out: antes de 1:00 pm</li>
+          <li>Pet friendly · 100% libre de humo</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="tel:+584245879680">+58 424-5879680</a> · 24/7</li>
+          <li><a href="mailto:hotelgeoinn@gmail.com">hotelgeoinn@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/hotelgeoinn">Instagram</a> · <a href="https://www.facebook.com/hotelgeoinn/">Facebook</a></li>
+        </ul>
+        <h4 style="margin-top:1.5rem">Newsletter</h4>
+        <p class="small">¡Consigue las mejores ofertas! Con la suscripción disfruta del Hotel GEO Inn sin tener que pensar en ello.</p>
+        <form class="newsletter" action="https://geoinnhotel.com/newsletter/subscribe" method="post">
+          <label class="sr-only" for="nl-email">Tu email</label>
+          <input id="nl-email" type="email" name="email" placeholder="Tu email" required>
+          <button class="btn btn--light btn--sm" type="submit">Suscribirme</button>
+        </form>
+        <p class="note">El envío real del newsletter requiere el token CSRF del CMS: se conecta en la fase de integración.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© GEO Inn | Hotel Las Villas, C.A. J-31710345-9 | Todos los derechos reservados.</span>
+      <span>Portuguesa, Venezuela · <a href="https://geoinnhotel.com/en">English</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- CTA fijo: reservar + WhatsApp -->
+<div class="sticky-book">
+  <a class="btn btn--light btn--primary fab-wa" href="https://wa.me/584245879680?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Hotel%20GEO%20Inn" aria-label="Escribir por WhatsApp">WA</a>
+  <a class="btn btn--primary" href="index.html#reservar">Reservar</a>
+</div>
+
+<script src="assets/js/wireframe.js"></script>
+</body>
+</html>
