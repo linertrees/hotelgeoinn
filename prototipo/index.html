@@ -180,6 +180,21 @@ figcaption{margin-top:var(--s1);font-size:var(--fs-xs);color:var(--gris-2)}
 .day-ctrl button:hover{border-color:#fff}
 .day-ctrl svg{width:18px;height:18px}
 
+/* ---------- Vista 360 ---------- */
+.pano{position:relative;height:clamp(440px,78svh,760px);background:var(--pino-2);color:#fff;overflow:hidden}
+.pano-view{position:absolute;inset:0;cursor:grab;touch-action:pan-y;background:var(--pino-2) url(img/panorama-piscina-atardecer-3k.webp) 50% 50%/auto 100% repeat-x;outline-offset:-4px}
+.pano-view.gl{background-image:none}
+.pano-view:active{cursor:grabbing}
+.pano canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pano::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,24,24,.35),rgba(10,24,24,0) 22%,rgba(10,24,24,0) 55%,rgba(10,24,24,.75))}
+.pano-tag{position:absolute;z-index:1;top:var(--s3);left:var(--gut);margin:0;max-width:calc(100% - 2 * var(--gut));font-size:var(--fs-xs);background:rgba(16,16,16,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:.4em .75em;border-radius:var(--r-ui);pointer-events:none}
+.pano-cap{position:absolute;z-index:1;left:var(--gut);right:var(--gut);bottom:var(--s4);pointer-events:none;max-width:1240px;margin-inline:auto}
+.pano-cap h2{color:#fff;margin-bottom:var(--s2)}
+.pano-hint{display:inline-flex;align-items:center;gap:.6em;margin:0;font-size:var(--fs-s);color:var(--claro);transition:opacity .6s}
+.pano-hint svg{width:22px;height:22px;animation:sway 2.4s ease-in-out infinite}
+.pano-hint.gone{opacity:0}
+@keyframes sway{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+
 /* ---------- Habitaciones ---------- */
 .chips{display:flex;flex-wrap:wrap;gap:var(--s1);margin-bottom:var(--s4)}
 .chip{min-height:40px;padding:0 1em;font:400 var(--fs-s) "Readex Pro",system-ui,sans-serif;border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:var(--r-ui);cursor:pointer}
@@ -204,7 +219,20 @@ figcaption{margin-top:var(--s1);font-size:var(--fs-xs);color:var(--gris-2)}
 .rail-nav button{width:48px;height:48px;display:grid;place-items:center;border-radius:var(--r-ui);border:1px solid var(--linea);background:#fff;cursor:pointer}
 .rail-nav button:hover{border-color:var(--tinta)}
 .rail-nav svg{width:18px;height:18px}
-.incl{margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--linea);font-size:var(--fs-s);color:var(--gris)}
+.compare{margin-top:var(--s4);border:1px solid var(--linea);border-radius:var(--r-ui);background:#fff}
+.compare summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--s3);font-weight:500;cursor:pointer;list-style:none}
+.compare summary::-webkit-details-marker{display:none}
+.compare summary::after{content:"";width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/14px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 14px no-repeat}
+.compare[open] summary::after{background-size:14px 1.5px,0 0}
+.compare table{width:100%;border-collapse:collapse;font-size:var(--fs-s)}
+.compare th,.compare td{text-align:left;padding:.8em var(--s3);border-top:1px solid var(--linea)}
+.compare th{font-weight:400;color:var(--gris);font-size:var(--fs-xs)}
+.compare td:nth-child(n+2),.compare th:nth-child(n+2){text-align:center;white-space:nowrap;width:1%}
+.compare td:first-child{width:auto}
+.compare td:last-child,.compare th:last-child{text-align:right}
+.compare td a{color:var(--tinta);font-weight:500}
+.compare b{font-weight:500}
+.incl{margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--linea);font-size:var(--fs-s);color:var(--gris)}
 .incl strong{color:var(--tinta);font-weight:500}
 
 /* ---------- Geoespacios ---------- */
@@ -340,6 +368,21 @@ form.msg .full{grid-column:1/-1}
 .social a:hover{background:rgba(255,255,255,.1);text-decoration:none}
 .social svg{width:18px;height:18px}
 
+.bookbar{display:none}
+@media (max-width:860px){
+  .bookbar{position:fixed;left:0;right:0;bottom:0;z-index:46;display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:10px var(--gut) max(10px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--linea);box-shadow:0 -6px 20px rgba(0,0,0,.08);transform:translateY(110%);transition:transform .3s ease}
+  .bookbar.on{transform:none}
+  .bookbar p{margin:0;font-size:var(--fs-s);color:var(--gris)}
+  .bookbar b{font-size:var(--fs-l);font-weight:500;color:var(--tinta)}
+  .bookbar .btn{min-height:48px;padding:0 1.75em}
+  body.bar-on .wa{bottom:calc(84px + env(safe-area-inset-bottom))}
+  body.bar-on .proto{opacity:0}
+  .pano{height:72svh}
+  .compare th,.compare td{padding:.75em .6em}
+  .compare th:first-child,.compare td:first-child{padding-left:var(--s2)}
+  .compare th:last-child,.compare td:last-child{padding-right:var(--s2)}
+}
+.wa{transition:bottom .3s ease}
 .proto{position:fixed;left:16px;bottom:16px;z-index:45;max-width:calc(100vw - 110px);background:rgba(16,16,16,.86);color:#f1f1f1;font-size:var(--fs-xs);border-radius:var(--r-ui);padding:.5em .8em;transition:opacity .3s}
 .wa{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:45;width:56px;height:56px;border-radius:50%;background:#1f8f4e;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.22)}
 .wa:hover{background:#17783f}
@@ -397,6 +440,11 @@ form.msg .full{grid-column:1/-1}
   .day-copy{margin-top:var(--s3)}
   .space-list{grid-auto-columns:minmax(210px,72%)}
   .day-times span,.room .more{display:none}
+  .pano-cap{bottom:var(--s3)}
+  #habitaciones .rail-nav{display:none}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1 * var(--gut));padding-inline:var(--gut);scrollbar-width:none;margin-bottom:var(--s3)}
+  .chip{flex:none}
+  .compare .pb{display:none}
   .practical{grid-template-columns:1fr}
   .pcard{padding:var(--s2) var(--s3)}
   .space-view{aspect-ratio:4/5}
@@ -473,6 +521,66 @@ form.msg .full{grid-column:1/-1}
   </div>
 </section>
 
+<!-- ================= VISTA 360 ================= -->
+<section class="pano" id="vista" aria-labelledby="pano-t">
+  <div class="pano-view" id="pano" tabindex="0" role="img" aria-label="Vista de 360 grados de la piscina al atardecer, con la churuata de palma, el edificio de ladrillo y los jardines. Usa las flechas del teclado para girar.">
+    <canvas id="pano-c" aria-hidden="true"></canvas>
+  </div>
+  <p class="pano-tag">Ilustración, no es una foto real</p>
+  <div class="pano-cap">
+    <h2 id="pano-t">Asómate a la piscina</h2>
+    <p class="pano-hint" id="pano-hint"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 12h16M7 9l-3 3 3 3M17 9l3 3-3 3"/></svg><span id="pano-hint-t">Arrastra para mirar alrededor</span></p>
+  </div>
+</section>
+
+<!-- ================= HABITACIONES ================= -->
+<section class="sec" id="habitaciones" aria-labelledby="hab-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2 id="hab-t">Habitaciones</h2><p class="lead">Seis tipos, todos con acceso a piscina y gimnasio.</p></div>
+      <div class="rail-nav"><button type="button" id="prev" aria-label="Habitaciones anteriores"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button type="button" id="next" aria-label="Más habitaciones"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar habitaciones">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">Todas</button>
+      <button class="chip" type="button" data-f="pb" aria-pressed="false">Salida a la piscina</button>
+      <button class="chip" type="button" data-f="2" aria-pressed="false">Para 2 personas</button>
+      <button class="chip" type="button" data-f="4" aria-pressed="false">Para 4 personas</button>
+    </div>
+    <div class="rail" id="rail" role="region" aria-label="Lista de habitaciones" tabindex="0"></div>
+    <details class="compare"><summary>Comparar las 6 habitaciones</summary>
+      <table><thead><tr><th scope="col">Habitación</th><th scope="col">Personas</th><th scope="col">Piscina</th><th scope="col">Desde</th></tr></thead><tbody id="cmp"></tbody></table>
+    </details>
+    <p class="incl"><strong>En todas:</strong> wifi, aire acondicionado, room service, caja fuerte digital, planta eléctrica. Aceptamos mascotas.</p>
+  </div>
+</section>
+
+<!-- ================= UN DÍA (scrollytelling) ================= -->
+<section class="sec alt" id="un-dia" aria-labelledby="dia-t">
+  <div class="wrap">
+    <div class="sec-head"><div><h2 id="dia-t">Un día en la Casa Grande</h2><p class="lead">Del café de la mañana a la noche junto a la piscina.</p></div></div>
+    <div class="day" id="day">
+      <div class="day-pic" aria-hidden="true">
+        <img src="img/fotos/3740-fachada-amanecer.webp" alt="" class="on">
+        <img src="img/fotos/8010-cafe-taza.webp" alt="" loading="lazy">
+        <img src="img/fotos/7710-sombrero-piscina.webp" alt="" loading="lazy">
+        <img src="img/fotos/7552-almuerzo-amigas.webp" alt="" loading="lazy">
+        <img src="img/fotos/4040-churuata-atardecer.webp" alt="" loading="lazy">
+        <img src="img/fotos/4316-fachada-noche.webp" alt="" loading="lazy">
+      </div>
+      <div class="day-panel">
+        <p class="day-hour" id="day-hour">6:30<small>am</small></p>
+        <div class="day-copy" id="day-copy" aria-live="polite">
+          <h3>Despierta con el llano</h3><p>La luz de la mañana entra por el jardín. Las habitaciones de planta baja salen directo a la piscina.</p><a class="link" href="#habitaciones">Ver habitaciones</a>
+        </div>
+        <div class="day-nav">
+          <ol class="day-times" id="day-times" aria-label="Momentos del día"></ol>
+          <div class="day-ctrl"><span id="day-count">1 de 6</span><div><button type="button" id="day-prev" aria-label="Momento anterior"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button type="button" id="day-next" aria-label="Momento siguiente"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= NOSOTROS ================= -->
 <section class="sec" id="nosotros" aria-labelledby="nos-t">
   <div class="wrap">
@@ -508,51 +616,6 @@ form.msg .full{grid-column:1/-1}
       <div class="pcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8M7 9h6M7 12h10"/></svg><h3>Salones Sol, Luna y Tierra</h3><p>Para reuniones, bodas y eventos.</p></div>
       <div class="pcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="10" r="1.8"/><circle cx="10" cy="6.2" r="1.8"/><circle cx="14" cy="6.2" r="1.8"/><circle cx="17.5" cy="10" r="1.8"/><path d="M12 11.5c-2.6 0-5 3.300-5 5.6 0 1.600 1.300 2.400 2.600 2.400 1 0 1.500-.5 2.400-.5s1.400.5 2.400.5c1.300 0 2.600-.8 2.600-2.400 0-2.300-2.400-5.600-5-5.600z"/></svg><h3>Mascotas bienvenidas</h3><p>Viaja con tu perro o tu gato.</p></div>
     </div>
-  </div>
-</section>
-
-<!-- ================= UN DÍA (scrollytelling) ================= -->
-<section class="sec alt" id="un-dia" aria-labelledby="dia-t">
-  <div class="wrap">
-    <div class="sec-head"><div><h2 id="dia-t">Un día en la Casa Grande</h2><p class="lead">Del café de la mañana a la noche junto a la piscina.</p></div></div>
-    <div class="day" id="day">
-      <div class="day-pic" aria-hidden="true">
-        <img src="img/fotos/3740-fachada-amanecer.webp" alt="" class="on">
-        <img src="img/fotos/8010-cafe-taza.webp" alt="" loading="lazy">
-        <img src="img/fotos/7710-sombrero-piscina.webp" alt="" loading="lazy">
-        <img src="img/fotos/7552-almuerzo-amigas.webp" alt="" loading="lazy">
-        <img src="img/fotos/4040-churuata-atardecer.webp" alt="" loading="lazy">
-        <img src="img/fotos/4316-fachada-noche.webp" alt="" loading="lazy">
-      </div>
-      <div class="day-panel">
-        <p class="day-hour" id="day-hour">6:30<small>am</small></p>
-        <div class="day-copy" id="day-copy" aria-live="polite">
-          <h3>Despierta con el llano</h3><p>La luz de la mañana entra por el jardín. Las habitaciones de planta baja salen directo a la piscina.</p><a class="link" href="#habitaciones">Ver habitaciones</a>
-        </div>
-        <div class="day-nav">
-          <ol class="day-times" id="day-times" aria-label="Momentos del día"></ol>
-          <div class="day-ctrl"><span id="day-count">1 de 6</span><div><button type="button" id="day-prev" aria-label="Momento anterior"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button type="button" id="day-next" aria-label="Momento siguiente"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= HABITACIONES ================= -->
-<section class="sec" id="habitaciones" aria-labelledby="hab-t">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><h2 id="hab-t">Habitaciones</h2><p class="lead">Seis tipos, todos con acceso a piscina y gimnasio.</p></div>
-      <div class="rail-nav"><button type="button" id="prev" aria-label="Habitaciones anteriores"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button type="button" id="next" aria-label="Más habitaciones"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
-    </div>
-    <div class="chips" id="chips" role="group" aria-label="Filtrar habitaciones">
-      <button class="chip" type="button" data-f="all" aria-pressed="true">Todas</button>
-      <button class="chip" type="button" data-f="pb" aria-pressed="false">Salida a la piscina</button>
-      <button class="chip" type="button" data-f="2" aria-pressed="false">Para 2 personas</button>
-      <button class="chip" type="button" data-f="4" aria-pressed="false">Para 4 personas</button>
-    </div>
-    <div class="rail" id="rail" role="region" aria-label="Lista de habitaciones" tabindex="0"></div>
-    <p class="incl"><strong>En todas:</strong> wifi, aire acondicionado, room service, caja fuerte digital, planta eléctrica. Aceptamos mascotas.</p>
   </div>
 </section>
 
@@ -710,6 +773,7 @@ form.msg .full{grid-column:1/-1}
   </div>
 </footer>
 
+<div class="bookbar" id="bookbar" aria-hidden="true"><p><span>Desde</span> <b>$100</b> <span>por noche</span></p><a class="btn" href="#reservar" tabindex="-1">Reservar</a></div>
 <p class="proto" role="note">Prototipo con fotos de prueba sin editar</p>
 <a class="wa" href="https://wa.me/584245879680?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Hotel%20GEO%20Inn" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg></a>
 
@@ -812,6 +876,147 @@ const page = dir => rail.scrollBy({left: dir * rail.clientWidth * .9, behavior: 
 document.getElementById('prev').addEventListener('click', () => page(-1));
 document.getElementById('next').addEventListener('click', () => page(1));
 rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight') page(1); if (e.key === 'ArrowLeft') page(-1); });
+
+/* ---------- Comparador ---------- */
+document.getElementById('cmp').innerHTML = [...ROOMS].sort((a, b) => a.p - b.p).map(r => `<tr><td><a href="https://geoinnhotel.com/habitaciones/${r.u}">${esc(r.n)}</a></td><td>${r.cap}</td><td>${r.pb ? 'Sí' : 'No'}</td><td><b>$${r.p}</b></td></tr>`).join('');
+
+/* ---------- Barra de reserva en el teléfono ---------- */
+const bar = document.getElementById('bookbar');
+const hide = new Set();
+const barIO = new IntersectionObserver(es => {
+  es.forEach(e => e.isIntersecting ? hide.add(e.target) : hide.delete(e.target));
+  const on = hide.size === 0;
+  bar.classList.toggle('on', on); document.body.classList.toggle('bar-on', on);
+  bar.setAttribute('aria-hidden', !on); bar.querySelector('a').tabIndex = on ? 0 : -1;
+}, {threshold: 0});
+['.hero', '#contacto', '.foot'].forEach(q => { const el = document.querySelector(q); if (el) barIO.observe(el); });
+
+/* ---------- Vista 360 (WebGL propio, sin librerías) ---------- */
+{
+  const view = document.getElementById('pano');
+  const cv = document.getElementById('pano-c');
+  const hint = document.getElementById('pano-hint');
+  const touch = matchMedia('(pointer:coarse)').matches;
+  if (touch) document.getElementById('pano-hint-t').textContent = 'Desliza o mueve tu teléfono';
+  const SRC = innerWidth > 900 ? 'img/panorama-piscina-atardecer.webp' : 'img/panorama-piscina-atardecer-3k.webp';
+  const IMG_RATIO = 1074 / 4096;                 /* alto / ancho de la panorámica */
+  const HALF_H = Math.PI * IMG_RATIO;           /* medio alto del cilindro con radio 1 */
+  const MAX_V = Math.atan(HALF_H);              /* ángulo vertical máximo visible */
+  const D = Math.PI / 180;
+  let yaw = 0, pitch = 0, vYaw = 0, fovY = 60 * D, gl = null, prog = null, loc = {}, ready = false, dirty = true, visible = false;
+  let idleSince = 0, touched = false, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let gyro = null, g0 = null;
+
+  const fit = () => {
+    const w = view.clientWidth, h = view.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    const asp = w / h;
+    /* campo de visión: 94° en horizontal en pantallas anchas y 80° en el teléfono, sin pasar del alto de la imagen */
+    fovY = Math.min(2 * Math.atan(Math.tan((asp > 1.2 ? 47 : 40) * D) / asp), 2 * MAX_V - 6 * D);
+    if (gl) gl.viewport(0, 0, cv.width, cv.height);
+    dirty = true;
+  };
+  const clampPitch = () => { const m = MAX_V - fovY / 2 - 1 * D; pitch = Math.max(-m, Math.min(m, pitch)); };
+
+  const VS = 'attribute vec2 p;varying vec2 q;void main(){q=p;gl_Position=vec4(p,0.,1.);}';
+  const FS = `precision highp float;varying vec2 q;uniform sampler2D t;uniform float yaw,pitch,tf,asp,hh;
+  void main(){
+    vec3 d=normalize(vec3(q.x*tf*asp,q.y*tf,-1.));
+    float cp=cos(pitch),sp=sin(pitch);d=vec3(d.x,d.y*cp+d.z*sp,-d.y*sp+d.z*cp);
+    float cy=cos(yaw),sy=sin(yaw);d=vec3(d.x*cy+d.z*sy,d.y,-d.x*sy+d.z*cy);
+    float th=atan(d.x,-d.z);float h=d.y/length(d.xz);
+    vec2 uv=vec2(fract(th/6.2831853+.5),.5-h/(2.*hh));
+    gl_FragColor=texture2D(t,uv);
+  }`;
+  const initGL = img => {
+    gl = cv.getContext('webgl', {antialias: false, alpha: false});
+    if (!gl || Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), 99999) < img.width) { gl = null; return false; }
+    const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { gl = null; return false; }
+    gl.useProgram(prog);
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+    const a = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    ['yaw','pitch','tf','asp','hh'].forEach(k => loc[k] = gl.getUniformLocation(prog, k));
+    view.classList.add('gl');
+    return true;
+  };
+  const draw = () => {
+    if (gl) {
+      const m = MAX_V - fovY / 2 - 1 * D, pt = Math.max(-m, Math.min(m, pitch + gp));
+      gl.uniform1f(loc.yaw, yaw + gy); gl.uniform1f(loc.pitch, pt); gl.uniform1f(loc.tf, Math.tan(fovY / 2));
+      gl.uniform1f(loc.asp, cv.width / cv.height); gl.uniform1f(loc.hh, HALF_H);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    } else {
+      /* sin WebGL: la imagen se desplaza de lado */
+      const w = view.clientHeight / IMG_RATIO;
+      view.style.backgroundPosition = `${(-(yaw + gy) / (2 * Math.PI)) * w}px 50%`;
+    }
+  };
+  let last = 0;
+  const loop = now => {
+    const dt = Math.min((now - (last || now)) / 1000, .05); last = now;
+    if (!drag) {
+      if (Math.abs(vYaw) > 1e-4) { yaw += vYaw * dt; vYaw *= Math.pow(.04, dt); dirty = true; }
+      else if (!still && !gyro && now - idleSince > (touched ? 7000 : 0)) { yaw += 2.2 * D * dt; dirty = true; }
+    }
+    if (dirty && ready) { draw(); dirty = false; }
+    if (visible) requestAnimationFrame(loop); else last = 0;
+  };
+  const start = () => { if (visible) return; visible = true; requestAnimationFrame(loop); };
+
+  /* arrastre con dedo o mouse */
+  let drag = false, px = 0, py = 0, lt = 0, id = null;
+  const first = () => {
+    if (touched) return; touched = true; hint.classList.add('gone');
+    /* iPhone pide permiso para el giroscopio desde un toque */
+    const DOE = window.DeviceOrientationEvent;
+    if (touch && DOE && typeof DOE.requestPermission === 'function') DOE.requestPermission().then(r => { if (r === 'granted') listenGyro(); }).catch(() => {});
+    else if (touch && DOE) listenGyro();
+  };
+  view.addEventListener('pointerdown', e => { drag = true; id = e.pointerId; px = e.clientX; py = e.clientY; lt = performance.now(); vYaw = 0; first(); });
+  view.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== id) return;
+    const k = fovY / view.clientHeight, now = performance.now();
+    const dx = e.clientX - px, dy = e.clientY - py;
+    yaw -= dx * k; if (e.pointerType === 'mouse') { pitch += dy * k; clampPitch(); }
+    vYaw = -dx * k / Math.max((now - lt) / 1000, .008);
+    px = e.clientX; py = e.clientY; lt = now; dirty = true;
+    if (e.pointerType === 'mouse' && !view.hasPointerCapture(id)) view.setPointerCapture(id);
+  });
+  const end = () => { if (!drag) return; drag = false; idleSince = performance.now(); if (performance.now() - lt > 80) vYaw = 0; vYaw = Math.max(-4, Math.min(4, vYaw)); };
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => view.addEventListener(t, end));
+  view.addEventListener('keydown', e => {
+    const m = {ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,1], ArrowDown:[0,-1]}[e.key]; if (!m) return;
+    e.preventDefault(); first(); yaw += m[0] * 8 * D; pitch += m[1] * 4 * D; clampPitch(); idleSince = performance.now(); dirty = true;
+  });
+
+  /* giroscopio: girar el teléfono suma su giro al del dedo */
+  let gy = 0, gp = 0;
+  const listenGyro = () => addEventListener('deviceorientation', e => {
+    if (e.alpha == null || e.beta == null) return;
+    if (!g0) g0 = {a: e.alpha, b: e.beta};
+    gyro = true;
+    let da = e.alpha - g0.a; if (da > 180) da -= 360; if (da < -180) da += 360;
+    gy = -da * D; gp = Math.max(-30, Math.min(30, e.beta - g0.b)) * D * .8; dirty = true;
+  });
+
+  const panoIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { start(); if (!ready) load(); } else visible = false; }), {rootMargin: '200px'});
+  let loading = false;
+  const load = () => {
+    if (loading) return; loading = true;
+    const img = new Image(); img.decoding = 'async';
+    img.onload = () => { try { initGL(img); } catch (err) { gl = null; } fit(); ready = true; dirty = true; };
+    img.onerror = () => { ready = true; };
+    img.src = SRC;
+  };
+  addEventListener('resize', fit);
+  fit(); panoIO.observe(view);
+}
 
 /* ---------- Header, menú y submenú ---------- */
 const head = document.querySelector('.head');
