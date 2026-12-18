@@ -302,7 +302,30 @@ form.msg .full{grid-column:1/-1}
 .news{display:flex;gap:var(--s1);margin-top:var(--s2)}
 .news input{flex:1;min-height:48px;border:1px solid rgba(255,255,255,.3);border-radius:var(--r-ui);background:transparent;color:#fff;font:16px "Readex Pro",system-ui,sans-serif;padding:0 .9em}
 .news input::placeholder{color:var(--claro-2)}
-.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s1) var(--s3);margin-top:var(--s5);padding-block:var(--s3) max(var(--s3),env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.14);font-size:var(--fs-xs);color:var(--claro-2)}
+.wx{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--s3) var(--s5);margin-top:var(--s5);padding-block:var(--s4);border-top:1px solid rgba(255,255,255,.14)}
+.wx-now{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:0 var(--s2)}
+.wx-now #wx-icon{grid-row:2/4}
+.wx-now svg{width:52px;height:52px;display:block;color:#fff}
+.wx-now b{font-size:var(--fs-h2);font-weight:300;line-height:1;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
+.wx-now small{font-size:var(--fs-xs);color:var(--claro-2)}
+.wx-place{grid-column:1/-1;margin:0 0 var(--s2);color:#fff;font-weight:500}
+.wx-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--s1);list-style:none;margin:0;padding:0;text-align:center;font-size:var(--fs-xs)}
+.wx-days li{display:grid;justify-items:center;gap:6px;padding:var(--s2) 0;border-radius:var(--r-ui)}
+.wx-days li:first-child{background:rgba(255,255,255,.07)}
+.wx-days svg{width:26px;height:26px;color:#fff}
+.wx-days b{font-weight:500;color:#fff}
+.wx-days span{color:var(--claro-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.wx-days span i{font-style:normal;color:#fff}
+.wx-note{grid-column:1/-1;margin:0;font-size:var(--fs-xs);color:var(--claro-2)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s2) var(--s3);padding-block:var(--s3) max(var(--s3),env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.14);font-size:var(--fs-xs);color:var(--claro-2)}
+.legal-r{display:flex;align-items:center;gap:var(--s3)}
+.lang{display:flex;gap:2px}
+.lang a{display:inline-flex;align-items:center;min-height:40px;padding:0 .8em;border-radius:var(--r-ui);color:var(--claro)}
+.lang a[aria-current=true]{background:rgba(255,255,255,.1);color:#fff;font-weight:500}
+.foot .social{display:flex;gap:var(--s1);list-style:none;margin:0;padding:0}
+.social a{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.22);color:#fff}
+.social a:hover{background:rgba(255,255,255,.1);text-decoration:none}
+.social svg{width:18px;height:18px}
 
 .proto{position:fixed;left:16px;bottom:16px;z-index:45;max-width:calc(100vw - 110px);background:rgba(16,16,16,.86);color:#f1f1f1;font-size:var(--fs-xs);border-radius:var(--r-ui);padding:.5em .8em;transition:opacity .3s}
 .wa{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:45;width:56px;height:56px;border-radius:50%;background:#1f8f4e;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.22)}
@@ -367,6 +390,11 @@ form.msg .full{grid-column:1/-1}
   .story-pics figure:first-child{grid-column:1/-1}
   form.msg{grid-template-columns:1fr;padding:var(--s3)}
   .foot-grid{grid-template-columns:1fr}
+  .wx{grid-template-columns:1fr}
+  .wx-days{grid-template-columns:repeat(7,minmax(64px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .wx-days li{scroll-snap-align:start}
+  .legal{flex-direction:column;align-items:flex-start}
+  .legal-r{width:100%;justify-content:space-between}
   .plan{grid-template-columns:minmax(0,1fr) auto;row-gap:var(--s1)}
   .plan .amt{grid-row:1}
   .plan p:not(.amt){grid-column:1/-1}
@@ -640,10 +668,18 @@ form.msg .full{grid-column:1/-1}
     <div class="foot-grid">
       <div><img class="foot-logo" src="img/geo-inn-resize-blanco.webp" alt="Hotel GEO Inn" width="600" height="479" loading="lazy"><p>La Embajada de la Hospitalidad.<br>Donde los sueños se pueden tocar.</p></div>
       <nav aria-labelledby="f1"><h2 id="f1">Explora</h2><ul><li><a href="#nosotros">Nosotros</a></li><li><a href="#habitaciones">Habitaciones</a></li><li><a href="#geoespacios">Geoespacios</a></li><li><a href="#restaurante">Restaurante</a></li><li><a href="#galeria">Galería</a></li><li><a href="#contacto">Contacto</a></li></ul></nav>
-      <nav aria-labelledby="f2"><h2 id="f2">Información</h2><ul><li><a href="https://geoinnhotel.com/news">Blog</a></li><li><a href="https://geoinnhotel.com/terminos-y-condiciones">Términos y condiciones</a></li><li><a href="https://www.instagram.com/hotelgeoinn">Instagram</a></li><li><a href="https://www.facebook.com/hotelgeoinn/">Facebook</a></li></ul></nav>
+      <nav aria-labelledby="f2"><h2 id="f2">Información</h2><ul><li><a href="https://geoinnhotel.com/news">Blog</a></li><li><a href="https://geoinnhotel.com/terminos-y-condiciones">Términos y condiciones</a></li></ul></nav>
       <div><h2>Ofertas en tu correo</h2><p>Te avisamos de tarifas especiales y eventos. Un correo al mes.</p><form class="news" id="news"><input type="email" placeholder="Tu correo" aria-label="Tu correo" required autocomplete="email"><button class="btn light" type="submit">Suscribirme</button></form><p id="news-ok" hidden style="margin-top:var(--s1);color:#fff">Listo. En el prototipo no se envía nada.</p></div>
     </div>
-    <div class="legal"><span>© GEO Inn, Hotel Las Villas, C.A. RIF J-31710345-9</span><span>Llegada desde las 3:00 pm, salida hasta la 1:00 pm. Hotel libre de humo.</span></div>
+    <section class="wx" aria-labelledby="wx-t">
+      <div class="wx-now"><p class="wx-place" id="wx-t">El clima en Araure, Portuguesa</p><span id="wx-icon"></span><b id="wx-temp">--°C</b><small id="wx-desc">Cargando</small></div>
+      <ol class="wx-days" id="wx-days" aria-label="Pronóstico de 7 días"></ol>
+      <p class="wx-note" id="wx-note" hidden></p>
+    </section>
+    <div class="legal"><span>© GEO Inn, Hotel Las Villas, C.A. RIF J-31710345-9. Todos los derechos reservados.</span>
+      <div class="legal-r"><nav class="lang" aria-label="Idioma"><a href="#" aria-current="true" lang="es">Español</a><a href="#" lang="en">English</a></nav>
+      <ul class="social"><li><a href="https://www.instagram.com/hotelgeoinn" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></a></li><li><a href="https://wa.me/584245879680" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg></a></li><li><a href="https://www.facebook.com/hotelgeoinn/" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg></a></li></ul></div>
+    </div>
   </div>
 </footer>
 
@@ -795,6 +831,37 @@ msg.addEventListener('submit', e => {
   if (!msg.checkValidity()) { msg.reportValidity(); return; }
   if (!msg.querySelector('.ok')) { const d = document.createElement('p'); d.className = 'ok'; d.setAttribute('role', 'status'); d.textContent = 'Mensaje enviado. En el sitio final llegará a hotelgeoinn@gmail.com; en el prototipo no se envía.'; msg.append(d); }
 });
+/* ---------- Clima (Open-Meteo, sin clave) ---------- */
+const svgI = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">${d}</svg>`;
+const WX_ICON = {
+  sun: svgI('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>'),
+  part: svgI('<path d="M8 3.5v1.2M3.5 8h1.2M4.8 4.8l.9.9M11.2 4.8l-.9.9"/><path d="M5.5 10.8A3 3 0 1 1 10.6 7.6"/><path d="M8.5 20h9a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.6 1.3A2.9 2.9 0 0 0 8.5 20z"/>'),
+  cloud: svgI('<path d="M7 18.5h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 18.5z"/>'),
+  rain: svgI('<path d="M7 15h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 15z"/><path d="M9 17.5l-1 2.5M13 17.5l-1 2.5M17 17.5l-1 2.5"/>'),
+  storm: svgI('<path d="M7 15h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 15z"/><path d="M12.5 15.5l-2 3.5h3l-2 3"/>')
+};
+const wxKind = c => c <= 1 ? 'sun' : c === 2 ? 'part' : c <= 48 ? 'cloud' : c >= 95 ? 'storm' : 'rain';
+const wxText = c => c === 0 ? 'Despejado' : c <= 2 ? 'Parcialmente nublado' : c === 3 ? 'Muy nublado' : c <= 48 ? 'Neblina' : c <= 67 ? 'Lluvia' : c <= 82 ? 'Chubascos' : 'Tormenta';
+const WDAYS = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const drawWx = (w, sample) => {
+  document.getElementById('wx-icon').innerHTML = WX_ICON[wxKind(w.now.code)];
+  document.getElementById('wx-temp').textContent = Math.round(w.now.t) + '°C';
+  document.getElementById('wx-desc').textContent = wxText(w.now.code);
+  document.getElementById('wx-days').innerHTML = w.days.map((d, k) => `<li><b>${k ? WDAYS[new Date(d.date + 'T12:00:00').getDay()] : 'Hoy'}</b>${WX_ICON[wxKind(d.code)]}<span><i>${Math.round(d.max)}°</i> / ${Math.round(d.min)}°</span></li>`).join('');
+  const note = document.getElementById('wx-note');
+  note.hidden = !sample;
+  if (sample) note.textContent = 'Pronóstico de ejemplo: esta vista previa no puede consultar el clima en vivo. En el sitio publicado se actualiza solo.';
+};
+const sampleWx = () => {
+  const codes = [3,80,80,80,80,0,0], mx = [32,33,33,34,34,34,36], mn = [23,24,25,26,26,25,25];
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  return {now:{t:30, code:3}, days:codes.map((c, k) => { const d = new Date(); d.setDate(d.getDate() + k); return {date:iso(d), code:c, max:mx[k], min:mn[k]}; })};
+};
+fetch('https://api.open-meteo.com/v1/forecast?latitude=9.58&longitude=-69.22&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=America%2FCaracas&forecast_days=7')
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(j => drawWx({now:{t:j.current.temperature_2m, code:j.current.weather_code}, days:j.daily.time.map((d, k) => ({date:d, code:j.daily.weather_code[k], max:j.daily.temperature_2m_max[k], min:j.daily.temperature_2m_min[k]}))}, false))
+  .catch(() => drawWx(sampleWx(), true));
+
 document.getElementById('news').addEventListener('submit', e => { e.preventDefault(); document.getElementById('news-ok').hidden = false; });
 }
 </script>
