@@ -1,26 +1,23 @@
-# Prototipo 1 · Hotel GEO Inn
+# Prototipo · Hotel GEO Inn
 
-Primer prototipo de alta fidelidad para mostrar al cliente. Es una sola página (`index.html`, HTML + CSS + un poco de JS, sin dependencias) que recorre Inicio, Nosotros, Espacios (Habitaciones, Geoespacios, Restaurante), Galería y Contacto.
+Página única de alta fidelidad (`index.html`, HTML + CSS + un poco de JS, sin dependencias) que recorre Inicio, Nosotros, Un día en la Casa Grande, Habitaciones, Geoespacios, Full Day, Restaurante, Galería, Blog, Preguntas y Contacto.
 
-**Vista previa:** https://claude.ai/artifact/AvA8aUUK3kgg6HE6teJRC8 (privada hasta que se comparta desde el menú Compartir).
+Versión actual: **prototipo 2** (QA de diseño del 18 dic. 2026). Detalle de los cambios y la lista de mejoras pendientes en [docs/QA_DISENO_PROTOTIPO_2.md](../docs/QA_DISENO_PROTOTIPO_2.md).
 
-## Dirección visual
+## Sistema
 
-- **Idea:** la Casa Grande bajo el cielo del llano. Una escena ilustrada (morichales, la casa iluminada, la piscina) abre el sitio de noche y vuelve en el recorrido "Un día en la Casa Grande", donde el cielo pasa del amanecer a la luna según se baja.
-- **Color:** noche llanera `#0d2629`, blanco, naranja atardecer `#e8762c` (acento) y verde moriche `#2f5d4a`.
-- **Tipografía:** Inter Tight (titulares) e Inter (texto).
-- **Referencia:** el video que compartió Gustavo (hero oscuro con logotipo gigante, botón en píldora naranja, bloques editoriales y footer con el nombre a toda la anchura), adaptado al hotel.
+- **Color:** pino `#274948` (primario), pino oscuro `#1a3433`, hoja `#076324` (solo enlaces y foco), tinta `#101010`, gris `#4a4a4a`, línea `#e1e1e1`, papel `#ffffff` y `#f3f4f2`. Sin naranja.
+- **Tipografía:** Readex Pro, una familia y tres pesos (300, 400, 500). Escala de cuarta justa sobre 17 px; los tamaños están en variables `--fs-*`.
+- **Espacio:** base de 8 px (`--s1` a `--s6`), mismo ritmo vertical en todas las secciones.
+- **Formas:** fotos con 4 px de radio, controles con 6 px. Botones rectangulares sin iconos.
+- **Movimiento:** un solo momento, el recorrido "Un día en la Casa Grande" (foto fija que cambia con el scroll). Todo se desactiva con `prefers-reduced-motion`.
 
-## Animaciones
+## Fotos
 
-- Titular del hero que entra palabra por palabra; morichales que se mecen.
-- Scrollytelling "Un día": escena fija, 6 momentos, cambio de cielo, sol y luces de la casa.
-- Texto del manifiesto que se ilumina al hacer scroll; fotos que se abren (clip-path) y bloques que suben al entrar (CSS scroll-driven animations; en navegadores sin soporte todo aparece visible).
-- Carrusel de habitaciones con filtros, flechas y teclado; galería en cinta continua; header que pasa de transparente a sólido.
-- Todo se desactiva con `prefers-reduced-motion`.
+- `img/fotos/`: 30 fotos de la sesión de septiembre 2026. Son **pruebas sin editar con marca de agua**; se reemplazan por la versión editada con el mismo nombre de archivo (`código-descripción.webp`).
+- `img/hero.webp`: escena generada con IA a partir de fotos reales (aprobada en el prototipo 1).
+- El resto de `img/` son las imágenes del sitio actual (habitaciones, gimnasio, parque, blog, logos).
 
-## Pendiente
+## Reservas
 
-- Fotos y video reales (los bloques de color con icono son provisionales).
-- Verificar el formato de fecha que espera `/reservation/rooms` (el prototipo envía `dd-mm-aaaa`).
-- Formularios de contacto y newsletter: en el prototipo no envían nada; se conectan al CMS en la integración.
+El buscador del hero no reserva: arma un enlace GET a `https://geoinnhotel.com/reservation/rooms` con `start_date`, `end_date`, `adults`, `children` y `rooms`. Falta confirmar el formato de fecha que espera el sistema (el prototipo envía `dd-mm-aaaa`).
