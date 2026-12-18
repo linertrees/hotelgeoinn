@@ -141,40 +141,52 @@ figcaption{margin-top:var(--s1);font-size:var(--fs-xs);color:var(--gris-2)}
 .practical dd{margin:0;font-weight:500}
 
 /* ---------- Un día (el momento memorable) ---------- */
-.day{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--s5)}
-.day-stage{position:sticky;top:calc(var(--head) + 16px);height:calc(100svh - var(--head) - 32px);max-height:860px;border-radius:var(--r);overflow:hidden;background:var(--pino-2)}
-.day-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
-.day-stage img.on{opacity:1}
-.day-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,24,24,.55),rgba(10,24,24,0) 32%);pointer-events:none}
-.clock small{font-size:.32em;letter-spacing:0;margin-left:.25em;font-weight:400}
-.clock{position:absolute;left:var(--s3);top:var(--s2);z-index:1;font-size:clamp(3rem,2rem + 3.5vw,5.5rem);font-weight:300;letter-spacing:-.05em;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
-.ticks{position:absolute;left:var(--s3);right:var(--s3);bottom:var(--s3);z-index:1;display:flex;gap:6px;list-style:none;margin:0;padding:0}
-.ticks li{flex:1;height:2px;background:rgba(255,255,255,.35);transition:background-color .4s}
-.ticks li.on{background:#fff}
-.steps{padding-block:10vh 34vh}
-.step{min-height:70vh;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .4s}
-.step.on{opacity:1}
-.step time{font-size:var(--fs-s);font-weight:500;color:var(--hoja);margin-bottom:var(--s1)}
-.step h3{margin-bottom:var(--s2);font-size:clamp(1.5rem,1.2rem + 1vw,2rem);font-weight:400;letter-spacing:-.02em}
-.step p{max-width:34em;color:var(--gris)}
-.step .ph{display:none}
+.day{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border-radius:var(--r-ui);overflow:hidden;background:var(--pino-2);color:#fff;min-height:clamp(480px,46vw,600px)}
+.day-pic{position:relative;min-height:320px;background:var(--pino-3)}
+.day-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s ease,transform 1.2s ease}
+.day-pic img.on{opacity:1;transform:none}
+.day-panel{display:flex;flex-direction:column;padding:var(--s4) var(--s4) var(--s3)}
+.day-hour{display:flex;align-items:baseline;gap:.2em;font-size:clamp(3.25rem,2.4rem + 2.6vw,5rem);font-weight:300;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.day-hour small{font-size:.3em;font-weight:400;letter-spacing:0;color:var(--claro-2)}
+.day-copy{margin-top:var(--s4);transition:opacity .35s ease,transform .35s ease}
+.day-copy.out{opacity:0;transform:translateY(8px)}
+.day-copy h3{font-size:clamp(1.5rem,1.25rem + .8vw,2rem);font-weight:400;letter-spacing:-.02em;margin-bottom:var(--s2)}
+.day-copy p{color:var(--claro);max-width:30em}
+.day-copy .link{color:#fff}
+.day-copy .btn{margin-top:var(--s1)}
+.day-nav{margin-top:auto;padding-top:var(--s4)}
+.day-times{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0}
+.day-times button{width:100%;white-space:nowrap;min-height:44px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:0;background:none;border:0;color:var(--claro-2);font:400 var(--fs-xs) "Readex Pro",system-ui,sans-serif;text-align:left;cursor:pointer;font-variant-numeric:tabular-nums}
+.day-times button::after{content:"";display:block;height:2px;width:100%;background:rgba(255,255,255,.22);background-image:linear-gradient(#fff,#fff);background-repeat:no-repeat;background-size:var(--p,0%) 100%}
+.day-times button.done::after{--p:100%}
+.day-times button[aria-current=true]{color:#fff;font-weight:500}
+.day-times button:hover{color:#fff}
+.day-ctrl{display:flex;justify-content:space-between;align-items:center;margin-top:var(--s3);font-size:var(--fs-xs);color:var(--claro-2)}
+.day-ctrl div{display:flex;gap:var(--s1)}
+.day-ctrl button{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r-ui);border:1px solid rgba(255,255,255,.3);background:none;color:#fff;cursor:pointer}
+.day-ctrl button:hover{border-color:#fff}
+.day-ctrl svg{width:18px;height:18px}
 
 /* ---------- Habitaciones ---------- */
 .chips{display:flex;flex-wrap:wrap;gap:var(--s1);margin-bottom:var(--s4)}
 .chip{min-height:40px;padding:0 1em;font:400 var(--fs-s) "Readex Pro",system-ui,sans-serif;border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:var(--r-ui);cursor:pointer}
 .chip:hover{border-color:var(--gris-2)}
 .chip[aria-pressed=true]{background:var(--pino);border-color:var(--pino);color:#fff}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2 * var(--s3)) / 3);gap:var(--s3);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--s2);scrollbar-width:thin}
-.room{scroll-snap-align:start;display:flex;flex-direction:column;text-decoration:none}
+.rail{display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);grid-auto-columns:calc((100% - 2 * var(--s3)) / 3);gap:0 var(--s3);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--s2);scrollbar-width:thin;scrollbar-color:var(--linea) transparent}
+.room{grid-row:span 4;display:grid;grid-template-rows:subgrid;row-gap:0;scroll-snap-align:start;text-decoration:none;background:#fff;border:1px solid var(--linea);border-radius:var(--r-ui);overflow:hidden;transition:border-color .2s}
+.room:hover{border-color:var(--gris-2)}
 .room[hidden]{display:none}
-.room .ph{aspect-ratio:4/3;margin-bottom:var(--s2)}
-.room .tag{font-size:var(--fs-xs);font-weight:500;color:var(--hoja);margin-bottom:4px}
+.room .ph{aspect-ratio:4/3;border-radius:0}
+.room .tag{position:absolute;left:var(--s2);top:var(--s2);margin:0;background:#fff;color:var(--pino);font-size:var(--fs-xs);font-weight:500;padding:.35em .7em;border-radius:var(--r)}
+.room .body{padding:var(--s3) var(--s3) 0}
 .room h3{margin-bottom:var(--s1)}
-.room p{margin:0 0 var(--s2);color:var(--gris);font-size:var(--fs-s)}
-.room .meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:var(--fs-xs);color:var(--gris);margin-bottom:var(--s2)}
-.room .price{margin-top:auto;padding-top:var(--s2);border-top:1px solid var(--linea);display:flex;justify-content:space-between;align-items:baseline;font-size:var(--fs-s)}
-.room .price b{font-size:var(--fs-l);font-weight:500}
-.room:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.room .body p{margin:0;color:var(--gris);font-size:var(--fs-s)}
+.room .meta{display:flex;flex-wrap:wrap;align-content:start;gap:6px;list-style:none;margin:0;padding:var(--s2) var(--s3) var(--s3)}
+.room .meta li{font-size:var(--fs-xs);color:var(--tinta);background:var(--papel-2);padding:.3em .65em;border-radius:var(--r)}
+.room .price{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:var(--s2) var(--s3);border-top:1px solid var(--linea);font-size:var(--fs-s);color:var(--gris)}
+.room .price b{font-size:var(--fs-l);font-weight:500;color:var(--tinta)}
+.room .price .link{color:var(--tinta)}
+.room .price>span{white-space:nowrap}
 .rail-nav{display:flex;gap:var(--s1)}
 .rail-nav button{width:48px;height:48px;display:grid;place-items:center;border-radius:var(--r-ui);border:1px solid var(--linea);background:#fff;cursor:pointer}
 .rail-nav button:hover{border-color:var(--tinta)}
@@ -183,12 +195,19 @@ figcaption{margin-top:var(--s1);font-size:var(--fs-xs);color:var(--gris-2)}
 .incl strong{color:var(--tinta);font-weight:500}
 
 /* ---------- Geoespacios ---------- */
-.spaces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5) var(--s3)}
-.space .ph{aspect-ratio:4/3;margin-bottom:var(--s2)}
-.space.wide{grid-column:span 2}
-.space.wide .ph{aspect-ratio:auto;height:calc(100% - 8.5rem);min-height:280px}
-.space h3{margin-bottom:var(--s1)}
-.space p{margin:0;color:var(--gris);font-size:var(--fs-s);max-width:34em}
+.spaces{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:var(--s3);align-items:stretch}
+.space-list{display:grid;grid-auto-rows:minmax(0,1fr);gap:var(--s1);list-style:none;margin:0;padding:0}
+.space-list button{width:100%;height:100%;display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;gap:var(--s2);padding:6px var(--s2) 6px 6px;background:#fff;border:1px solid var(--linea);border-radius:var(--r-ui);color:var(--tinta);font:400 var(--fs-s)/1.3 "Readex Pro",system-ui,sans-serif;text-align:left;cursor:pointer;transition:border-color .2s,background-color .2s}
+.space-list img{width:88px;height:100%;min-height:64px;max-height:84px;object-fit:cover;border-radius:var(--r)}
+.space-list button:hover{border-color:var(--gris-2)}
+.space-list button[aria-pressed=true]{background:var(--pino);border-color:var(--pino);color:#fff;font-weight:500}
+.space-view{position:relative;margin:0;min-height:clamp(420px,44vw,600px);border-radius:var(--r-ui);overflow:hidden;background:var(--pino-2);color:#fff}
+.space-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
+.space-view img.on{opacity:1}
+.space-view::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,24,24,0) 45%,rgba(10,24,24,.55) 70%,rgba(10,24,24,.9) 100%);pointer-events:none}
+.space-view figcaption{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:var(--s4);color:#fff;font-size:inherit;margin:0}
+.space-view h3{font-size:clamp(1.5rem,1.25rem + .8vw,2rem);font-weight:400;letter-spacing:-.02em;margin-bottom:var(--s1)}
+.space-view p{margin:0;color:var(--claro);max-width:36em}
 
 /* ---------- Full Day ---------- */
 .fd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--s5);align-items:start}
@@ -304,19 +323,23 @@ form.msg .full{grid-column:1/-1}
   body.menu .sub small{color:var(--claro)}
   body.menu .sub ul a:hover{background:rgba(255,255,255,.08)}
   .rail{grid-auto-columns:calc((100% - var(--s3)) / 2)}
+  .day{grid-template-columns:1fr 1fr}
+  .day-panel{padding:var(--s3)}
   .foot-grid{grid-template-columns:1fr 1fr}
   .practical{grid-template-columns:1fr 1fr}
 }
 @media (max-width:860px){
   .story,.fd,.rest,.faq,.contact,.day{grid-template-columns:1fr}
+  .day{margin-inline:calc(-1 * var(--gut));border-radius:0}
+  .day-pic{aspect-ratio:4/3;min-height:0}
+  .space-view{order:-1;min-height:0;aspect-ratio:4/3}
+  .space-view figcaption{padding:var(--s3)}
+  .space-list{grid-auto-flow:column;grid-auto-columns:minmax(200px,40%);grid-auto-rows:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--s1);scrollbar-width:thin}
+  .space-list li{scroll-snap-align:start}
+  .space-list button{grid-template-columns:64px minmax(0,1fr)}
+  .space-list img{width:64px;height:56px;min-height:0}
   .sec-head{grid-template-columns:1fr}
-  .day-stage{top:var(--head);height:46svh;z-index:2;margin-inline:calc(-1 * var(--gut));border-radius:0}
-  .steps{padding-block:2vh 24vh}
-  .step{min-height:60svh;justify-content:flex-end;padding-bottom:6svh}
   .rest-pics{position:static}
-  .spaces{grid-template-columns:1fr 1fr}
-  .space.wide{grid-column:1/-1}
-  .space.wide .ph{height:auto;min-height:0;aspect-ratio:16/10}
   .posts{grid-template-columns:1fr}
   .gallery{columns:2}
   .fd .ph{aspect-ratio:16/10}
@@ -333,6 +356,13 @@ form.msg .full{grid-column:1/-1}
   .head-cta .btn{display:none}
   .spaces{grid-template-columns:1fr}
   .rail{grid-auto-columns:85%}
+  .day-panel{padding:var(--s3) var(--gut)}
+  .day-copy{margin-top:var(--s3)}
+  .space-list{grid-auto-columns:minmax(210px,72%)}
+  .day-times span,.room .more{display:none}
+  .space-view{aspect-ratio:4/5}
+  .space-view::after{background:linear-gradient(180deg,rgba(10,24,24,0) 35%,rgba(10,24,24,.6) 60%,rgba(10,24,24,.92) 100%)}
+  .space-view p{font-size:var(--fs-s)}
   .story-pics{grid-template-columns:1fr 1fr}
   .story-pics figure:first-child{grid-column:1/-1}
   form.msg{grid-template-columns:1fr;padding:var(--s3)}
@@ -346,7 +376,7 @@ form.msg .full{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .step{opacity:1}
+  .day-pic img{transform:none}
 }
 </style>
 </head>
@@ -430,24 +460,24 @@ form.msg .full{grid-column:1/-1}
 <section class="sec alt" id="un-dia" aria-labelledby="dia-t">
   <div class="wrap">
     <div class="sec-head"><div><h2 id="dia-t">Un día en la Casa Grande</h2><p class="lead">Del café de la mañana a la noche junto a la piscina.</p></div></div>
-    <div class="day">
-      <div class="day-stage" aria-hidden="true">
+    <div class="day" id="day">
+      <div class="day-pic" aria-hidden="true">
         <img src="img/fotos/3740-fachada-amanecer.webp" alt="" class="on">
         <img src="img/fotos/8010-cafe-taza.webp" alt="" loading="lazy">
         <img src="img/fotos/7710-sombrero-piscina.webp" alt="" loading="lazy">
         <img src="img/fotos/7552-almuerzo-amigas.webp" alt="" loading="lazy">
         <img src="img/fotos/4040-churuata-atardecer.webp" alt="" loading="lazy">
         <img src="img/fotos/4316-fachada-noche.webp" alt="" loading="lazy">
-        <div class="clock" id="clock">6:30<small>am</small></div>
-        <ol class="ticks" id="ticks"><li></li><li></li><li></li><li></li><li></li><li></li></ol>
       </div>
-      <div class="steps" id="steps">
-        <article class="step"><time>6:30 am</time><h3>Despierta con el llano</h3><p>La luz de la mañana entra por el jardín. Las habitaciones de planta baja salen directo a la piscina.</p><a class="link" href="#habitaciones">Ver habitaciones</a></article>
-        <article class="step"><time>8:00 am</time><h3>Un café en Guarapo</h3><p>La barra del lobby sirve Café San Salvador, batidos de frutas y el desayuno criollo de Las Espigas.</p><a class="link" href="#restaurante">Ver restaurante</a></article>
-        <article class="step"><time>11:00 am</time><h3>Piscina y solárium</h3><p>Todo hospedaje incluye piscina y gimnasio. Si no te hospedas, el Full Day te abre la puerta de 9:00 am a 6:00 pm.</p><a class="link" href="#full-day">Ver Full Day</a></article>
-        <article class="step"><time>1:00 pm</time><h3>Almuerzo en Las Espigas</h3><p>Cocina venezolana con ingredientes de la región, en el comedor del atrio rodeado de plantas.</p><a class="link" href="#restaurante">Ver Las Espigas</a></article>
-        <article class="step"><time>6:00 pm</time><h3>Atardecer en la churuata</h3><p>Cortes a las brasas, snacks y bebidas junto al agua, bajo el techo de palma.</p><a class="link" href="#geoespacios">Ver la churuata</a></article>
-        <article class="step"><time>9:00 pm</time><h3>La Casa Grande de noche</h3><p>Room service hasta tu puerta y el silencio del llano. Donde los sueños se pueden tocar.</p><a class="btn" href="#reservar">Reservar mi estancia</a></article>
+      <div class="day-panel">
+        <p class="day-hour" id="day-hour">6:30<small>am</small></p>
+        <div class="day-copy" id="day-copy" aria-live="polite">
+          <h3>Despierta con el llano</h3><p>La luz de la mañana entra por el jardín. Las habitaciones de planta baja salen directo a la piscina.</p><a class="link" href="#habitaciones">Ver habitaciones</a>
+        </div>
+        <div class="day-nav">
+          <ol class="day-times" id="day-times" aria-label="Momentos del día"></ol>
+          <div class="day-ctrl"><span id="day-count">1 de 6</span><div><button type="button" id="day-prev" aria-label="Momento anterior"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button type="button" id="day-next" aria-label="Momento siguiente"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div></div>
+        </div>
       </div>
     </div>
   </div>
@@ -479,11 +509,10 @@ form.msg .full{grid-column:1/-1}
       <a class="btn line" href="https://wa.me/584245879680?text=Hola%2C%20quiero%20cotizar%20un%20evento">Cotizar un evento</a>
     </div>
     <div class="spaces">
-      <article class="space wide"><div class="ph"><img src="img/fotos/3746-piscina-churuata-manana.webp" alt="Piscina con tumbonas y la churuata de palma al fondo" loading="lazy"></div><h3>Piscina y solárium</h3><p>Aguas cristalinas, espejos de agua para grandes y pequeños, y tumbonas bajo el sol llanero.</p></article>
-      <article class="space"><div class="ph"><img src="img/fotos/6994-salon-montaje-escuela.webp" alt="Salón de eventos montado con mesas y sillas" loading="lazy"></div><h3>Salones Sol, Luna y Tierra</h3><p>Reuniones, bodas y eventos corporativos, con coffee break, buffet y planta eléctrica.</p></article>
-      <article class="space"><div class="ph"><img src="img/fotos/4026-churuata-palmera.webp" alt="La churuata junto a la piscina al atardecer" loading="lazy"></div><h3>La churuata</h3><p>Parrilla, snacks y bebidas al aire libre, junto a la piscina.</p></article>
-      <article class="space"><div class="ph"><img src="img/gimnasio-gym-hotel-geo-inn-araure.webp" alt="Máquinas del GEO Gym" loading="lazy"></div><h3>GEO Gym</h3><p>Climatizado e incluido para huéspedes.</p></article>
-      <article class="space"><div class="ph"><img src="img/parque-infaltil-hotel-geo-inn-1.webp" alt="Parque infantil rodeado de vegetación" loading="lazy"></div><h3>Parque infantil</h3><p>Columpios y toboganes entre los árboles.</p></article>
+      <ul class="space-list" id="space-list" aria-label="Elegir un espacio"></ul>
+      <figure class="space-view" id="space-view">
+        <figcaption id="space-cap" aria-live="polite"></figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -623,22 +652,80 @@ form.msg .full{grid-column:1/-1}
 
 <script>
 {
-/* ---------- Un día: 6 momentos, 6 fotos ---------- */
-const TIMES = [['6:30','am'], ['8:00','am'], ['11:00','am'], ['1:00','pm'], ['6:00','pm'], ['9:00','pm']];
-const frames = [...document.querySelectorAll('.day-stage img')];
-const steps = [...document.querySelectorAll('.step')];
-const ticks = [...document.querySelectorAll('#ticks li')];
-const clock = document.getElementById('clock');
-const act = i => {
-  steps.forEach((s, k) => s.classList.toggle('on', k === i));
-  ticks.forEach((d, k) => d.classList.toggle('on', k <= i));
-  frames.forEach((f, k) => f.classList.toggle('on', k === i));
-  clock.innerHTML = `${TIMES[i][0]}<small>${TIMES[i][1]}</small>`;
+/* ---------- Un día: tarjeta con 6 momentos ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY = [
+  {t:'6:30', a:'am', h:'Despierta con el llano', p:'La luz de la mañana entra por el jardín. Las habitaciones de planta baja salen directo a la piscina.', l:'Ver habitaciones', u:'#habitaciones'},
+  {t:'8:00', a:'am', h:'Un café en Guarapo', p:'La barra del lobby sirve Café San Salvador, batidos de frutas y el desayuno criollo de Las Espigas.', l:'Ver restaurante', u:'#restaurante'},
+  {t:'11:00', a:'am', h:'Piscina y solárium', p:'Todo hospedaje incluye piscina y gimnasio. Si no te hospedas, el Full Day te abre la puerta de 9:00 am a 6:00 pm.', l:'Ver Full Day', u:'#full-day'},
+  {t:'1:00', a:'pm', h:'Almuerzo en Las Espigas', p:'Cocina venezolana con ingredientes de la región, en el comedor del atrio rodeado de plantas.', l:'Ver Las Espigas', u:'#restaurante'},
+  {t:'6:00', a:'pm', h:'Atardecer en la churuata', p:'Cortes a las brasas, snacks y bebidas junto al agua, bajo el techo de palma.', l:'Ver la churuata', u:'#geoespacios'},
+  {t:'9:00', a:'pm', h:'La Casa Grande de noche', p:'Room service hasta tu puerta y el silencio del llano. Donde los sueños se pueden tocar.', l:'Reservar mi estancia', u:'#reservar', btn:true}
+];
+const dayBox = document.getElementById('day');
+const frames = [...dayBox.querySelectorAll('.day-pic img')];
+const hour = document.getElementById('day-hour');
+const copy = document.getElementById('day-copy');
+const times = document.getElementById('day-times');
+const count = document.getElementById('day-count');
+times.innerHTML = DAY.map((d, k) => `<li><button type="button" data-i="${k}">${d.t}<span> ${d.a}</span></button></li>`).join('');
+const tBtns = [...times.querySelectorAll('button')];
+const STEP_MS = 6000;
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cur = 0, auto = !still, dayT0 = 0, raf = 0, seen = false;
+const show = i => {
+  cur = (i + DAY.length) % DAY.length;
+  const d = DAY[cur];
+  frames.forEach((f, k) => f.classList.toggle('on', k === cur));
+  tBtns.forEach((b, k) => { b.classList.toggle('done', k < cur); b.setAttribute('aria-current', k === cur); b.style.removeProperty('--p'); });
+  hour.innerHTML = `${d.t}<small>${d.a}</small>`;
+  count.textContent = `${cur + 1} de ${DAY.length}`;
+  copy.classList.add('out');
+  setTimeout(() => {
+    copy.innerHTML = `<h3>${esc(d.h)}</h3><p>${esc(d.p)}</p><a class="${d.btn ? 'btn light' : 'link'}" href="${d.u}">${esc(d.l)}</a>`;
+    copy.classList.remove('out');
+  }, still ? 0 : 180);
+  dayT0 = performance.now();
 };
-const narrow = matchMedia('(max-width:860px)').matches;
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) act(steps.indexOf(e.target)); }), { rootMargin: narrow ? '-70% 0px -28% 0px' : '-45% 0px -45% 0px' });
-steps.forEach(s => io.observe(s));
-act(0);
+const tick = now => {
+  if (!auto || !seen) return;
+  const k = Math.min((now - dayT0) / STEP_MS, 1);
+  tBtns[cur].style.setProperty('--p', (k * 100).toFixed(1) + '%');
+  if (k >= 1) { if (cur === DAY.length - 1) { auto = false; return; } show(cur + 1); }
+  raf = requestAnimationFrame(tick);
+};
+const run = () => { cancelAnimationFrame(raf); if (auto && seen) { dayT0 = performance.now() - (parseFloat(tBtns[cur].style.getPropertyValue('--p')) || 0) / 100 * STEP_MS; raf = requestAnimationFrame(tick); } };
+const stop = () => { auto = false; cancelAnimationFrame(raf); };
+times.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; stop(); show(+b.dataset.i); });
+document.getElementById('day-prev').addEventListener('click', () => { stop(); show(cur - 1); });
+document.getElementById('day-next').addEventListener('click', () => { stop(); show(cur + 1); });
+dayBox.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { stop(); show(cur + 1); } if (e.key === 'ArrowLeft') { stop(); show(cur - 1); } });
+const dayIO = new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; if (seen) run(); else cancelAnimationFrame(raf); }), { threshold: .5 });
+dayIO.observe(dayBox);
+show(0);
+
+/* ---------- Geoespacios: imagen destacada + miniaturas ---------- */
+const SPACES = [
+  {n:'Piscina y solárium', img:'fotos/3746-piscina-churuata-manana', alt:'Piscina con tumbonas y la churuata de palma al fondo', d:'Aguas cristalinas, espejos de agua para grandes y pequeños, y tumbonas bajo el sol llanero.'},
+  {n:'Salones Sol, Luna y Tierra', img:'fotos/6994-salon-montaje-escuela', alt:'Salón de eventos montado con mesas y sillas', d:'Reuniones, bodas y eventos corporativos, con coffee break, buffet y planta eléctrica.'},
+  {n:'La churuata', img:'fotos/4026-churuata-palmera', alt:'La churuata junto a la piscina', d:'Parrilla, snacks y bebidas al aire libre, junto a la piscina.'},
+  {n:'GEO Gym', img:'gimnasio-gym-hotel-geo-inn-araure', alt:'Máquinas del GEO Gym', d:'Climatizado e incluido para huéspedes.'},
+  {n:'Parque infantil', img:'parque-infaltil-hotel-geo-inn-1', alt:'Parque infantil rodeado de vegetación', d:'Columpios y toboganes entre los árboles.'}
+];
+const sList = document.getElementById('space-list');
+const sView = document.getElementById('space-view');
+const sCap = document.getElementById('space-cap');
+sList.innerHTML = SPACES.map((x, k) => `<li><button type="button" data-i="${k}" aria-pressed="${k === 0}"><img src="img/${x.img}.webp" alt="" loading="lazy"><span>${esc(x.n)}</span></button></li>`).join('');
+sView.insertAdjacentHTML('afterbegin', SPACES.map((x, k) => `<img src="img/${x.img}.webp" alt="${esc(x.alt)}"${k ? ' loading="lazy"' : ' class="on"'}>`).join(''));
+const sImgs = [...sView.querySelectorAll('img')];
+const sBtns = [...sList.querySelectorAll('button')];
+const showSpace = i => {
+  sImgs.forEach((im, k) => im.classList.toggle('on', k === i));
+  sBtns.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  sCap.innerHTML = `<h3>${esc(SPACES[i].n)}</h3><p>${esc(SPACES[i].d)}</p>`;
+};
+sList.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showSpace(+b.dataset.i); });
+showSpace(0);
 
 /* ---------- Habitaciones ---------- */
 const ROOMS = [
@@ -649,9 +736,8 @@ const ROOMS = [
   {n:'Doble, 2do y 3er piso', img:'habitacion-doble-2do-y-3er-piso-geo-inn-1', d:'Dos camas y cocineta, con vista al jardín.', p:120, cap:4, pb:false, tag:'Vista al jardín', m:['4 personas','Cocineta','2 camas'], u:'habitacion-doble'},
   {n:'King, 2do y 3er piso', img:'habitacion-king-2do-y-3er-psio-geo-inn-2-1', d:'Cama King para parejas o viajeros solos.', p:100, cap:2, pb:false, tag:'Mejor precio', m:['2 personas','Cama King','Smart TV'], u:'habitacion-king'}
 ];
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rail = document.getElementById('rail');
-rail.innerHTML = ROOMS.map(r => `<a class="room" data-cap="${r.cap}" data-pb="${r.pb}" href="https://geoinnhotel.com/habitaciones/${r.u}"><div class="ph"><img src="img/${r.img}.webp" alt="" loading="lazy"></div><p class="tag">${esc(r.tag)}</p><h3>${esc(r.n)}</h3><p>${esc(r.d)}</p><div class="meta">${r.m.map(x => `<span>${esc(x)}</span>`).join('')}</div><div class="price"><span>Desde</span><span><b>$${r.p}</b> por noche</span></div></a>`).join('');
+rail.innerHTML = ROOMS.map(r => `<a class="room" data-cap="${r.cap}" data-pb="${r.pb}" href="https://geoinnhotel.com/habitaciones/${r.u}"><div class="ph"><img src="img/${r.img}.webp" alt="" loading="lazy"><p class="tag">${esc(r.tag)}</p></div><div class="body"><h3>${esc(r.n)}</h3><p>${esc(r.d)}</p></div><ul class="meta">${r.m.map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="price"><span>Desde <b>$${r.p}</b> / noche</span><span class="link">Ver<span class="more"> habitación</span></span></div></a>`).join('');
 document.getElementById('chips').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
   document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
