@@ -135,10 +135,23 @@ figcaption{margin-top:var(--s1);font-size:var(--fs-xs);color:var(--gris-2)}
 .story .lead{margin:var(--s4) 0 var(--s3)}
 .story-pics{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:var(--s2);margin-top:var(--s5)}
 .story-pics .ph{height:clamp(260px,30vw,460px)}
-.practical{margin:var(--s5) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3);font-size:var(--fs-s)}
-.practical div{display:grid;gap:2px;padding-bottom:var(--s2);border-bottom:1px solid var(--linea)}
-.practical dt{color:var(--gris)}
-.practical dd{margin:0;font-weight:500}
+.practical{margin:var(--s5) 0 0;display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));grid-template-rows:auto auto;gap:var(--s2);font-size:var(--fs-s)}
+.pcard{border-radius:var(--r-ui);background:var(--papel-2);padding:var(--s3);display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;gap:var(--s1) var(--s2)}
+.pcard svg{width:28px;height:28px;color:var(--pino);grid-row:span 2}
+.pcard h3{font-size:var(--fs-b);font-weight:500;letter-spacing:0;margin:0}
+.pcard p{margin:0;color:var(--gris)}
+.sched{grid-row:span 2;margin:0;background:var(--pino);color:#fff;display:flex;flex-direction:column;gap:var(--s3)}
+.sched h3{font-size:var(--fs-l);font-weight:400;color:#fff}
+.sched .row b{color:#fff}
+.sched ol{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3)}
+.sched .row{display:flex;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s1)}
+.sched .row span{color:var(--claro-2)}
+.sched .row b{font-weight:500;white-space:nowrap}
+.bar{position:relative;height:10px;border-radius:5px;background:rgba(255,255,255,.12)}
+.bar i{position:absolute;top:0;bottom:0;border-radius:5px;background:#fff}
+.bar i.in{background:#fff}
+.axis{display:flex;justify-content:space-between;font-size:var(--fs-xs);color:var(--claro-2);margin-top:calc(-1 * var(--s1))}
+.sched small{color:var(--claro-2);font-size:var(--fs-xs)}
 
 /* ---------- Un día (el momento memorable) ---------- */
 .day{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border-radius:var(--r-ui);overflow:hidden;background:var(--pino-2);color:#fff;min-height:clamp(480px,46vw,600px)}
@@ -350,6 +363,7 @@ form.msg .full{grid-column:1/-1}
   .day-panel{padding:var(--s3)}
   .foot-grid{grid-template-columns:1fr 1fr}
   .practical{grid-template-columns:1fr 1fr}
+  .sched{grid-column:1/-1;grid-row:auto}
 }
 @media (max-width:860px){
   .story,.fd,.rest,.faq,.contact,.day{grid-template-columns:1fr}
@@ -383,6 +397,8 @@ form.msg .full{grid-column:1/-1}
   .day-copy{margin-top:var(--s3)}
   .space-list{grid-auto-columns:minmax(210px,72%)}
   .day-times span,.room .more{display:none}
+  .practical{grid-template-columns:1fr}
+  .pcard{padding:var(--s2) var(--s3)}
   .space-view{aspect-ratio:4/5}
   .space-view::after{background:linear-gradient(180deg,rgba(10,24,24,0) 35%,rgba(10,24,24,.6) 60%,rgba(10,24,24,.92) 100%)}
   .space-view p{font-size:var(--fs-s)}
@@ -475,12 +491,23 @@ form.msg .full{grid-column:1/-1}
       <figure><div class="ph"><img src="img/fotos/7154-mural-entrada.webp" alt="Mural de cerámica de colores en la entrada del hotel" loading="lazy"></div><figcaption>Mural de la entrada</figcaption></figure>
       <figure><div class="ph"><img src="img/fotos/7328-recepcion-llave.webp" alt="Recepcionista entregando una llave frente al logo de GEO Inn" loading="lazy"></div><figcaption>Recepción, abierta las 24 horas</figcaption></figure>
     </div>
-    <dl class="practical">
-      <div><dt>Llegada y salida</dt><dd>Desde las 3:00 pm, hasta la 1:00 pm</dd></div>
-      <div><dt>Restaurante</dt><dd>6:30 am a 10:30 pm</dd></div>
-      <div><dt>Salones para eventos</dt><dd>Sol, Luna y Tierra</dd></div>
-      <div><dt>Siempre</dt><dd>Planta eléctrica y atención 24 h</dd></div>
-    </dl>
+    <div class="practical">
+      <section class="pcard sched" aria-labelledby="hrs-t">
+        <h3 id="hrs-t">Horarios del hotel</h3>
+        <ol>
+          <li><div class="row"><span>Tu habitación</span><b>3:00 pm a 1:00 pm</b></div>
+            <div class="bar" role="img" aria-label="Llegada desde las 3:00 pm, salida hasta la 1:00 pm del día siguiente"><i class="in" style="left:62.5%;right:0"></i><i style="left:0;width:54.167%"></i></div></li>
+          <li><div class="row"><span>Restaurante</span><b>6:30 am a 10:30 pm</b></div>
+            <div class="bar" role="img" aria-label="Abierto de 6:30 am a 10:30 pm"><i class="in" style="left:27.083%;width:66.667%"></i></div></li>
+        </ol>
+        <div class="axis" aria-hidden="true"><span>12 am</span><span>6 am</span><span>12 m</span><span>6 pm</span><span>12 am</span></div>
+        <small>Llegada desde las 3:00 pm y salida hasta la 1:00 pm del día siguiente.</small>
+      </section>
+      <div class="pcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/></svg><h3>Planta eléctrica</h3><p>Luz y aire acondicionado sin cortes.</p></div>
+      <div class="pcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16M6 17a6 6 0 0 1 12 0M12 8.5V7M10.5 7h3M3 20h18"/></svg><h3>Atención 24 h</h3><p>Recepción y room service a cualquier hora.</p></div>
+      <div class="pcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8M7 9h6M7 12h10"/></svg><h3>Salones Sol, Luna y Tierra</h3><p>Para reuniones, bodas y eventos.</p></div>
+      <div class="pcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="10" r="1.8"/><circle cx="10" cy="6.2" r="1.8"/><circle cx="14" cy="6.2" r="1.8"/><circle cx="17.5" cy="10" r="1.8"/><path d="M12 11.5c-2.6 0-5 3.300-5 5.6 0 1.600 1.300 2.400 2.600 2.400 1 0 1.500-.5 2.400-.5s1.400.5 2.400.5c1.300 0 2.600-.8 2.600-2.400 0-2.300-2.400-5.600-5-5.600z"/></svg><h3>Mascotas bienvenidas</h3><p>Viaja con tu perro o tu gato.</p></div>
+    </div>
   </div>
 </section>
 
