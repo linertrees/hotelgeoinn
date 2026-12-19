@@ -52,9 +52,9 @@
       <h1 class="hero-copy" id="hero-t">La Casa Grande del llano</h1>
       <p>Habitaciones con acceso a piscina, Full Day y la cocina de Las Espigas, en Araure, Portuguesa</p>
       <form class="book" id="reservar" aria-label="Buscar disponibilidad">
-        <div class="bf"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><label for="b-in">Llegada</label><input type="date" id="b-in" required></div>
-        <div class="bf"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><label for="b-out">Salida</label><input type="date" id="b-out" required></div>
-        <div class="bf guests"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.400 3-5.500 6-5.500s5.400 2.100 6 5.500"/><circle cx="17" cy="9" r="2.4"/><path d="M16.500 14.100c2.300.2 4 1.900 4.500 4.900"/></svg></span><span class="bl" id="b-g-l">Huéspedes</span><button type="button" id="b-g" aria-expanded="false" aria-controls="b-pop" aria-describedby="b-g-l">2 adultos</button>
+        <div class="bf"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="bl" id="b-in-l">Llegada</span><button type="button" class="bv" id="b-in-b" aria-labelledby="b-in-l b-in-b"></button><input type="hidden" id="b-in"></div>
+        <div class="bf"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="bl" id="b-out-l">Salida</span><button type="button" class="bv" id="b-out-b" aria-labelledby="b-out-l b-out-b"></button><input type="hidden" id="b-out"></div>
+        <div class="bf guests"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.400 3-5.500 6-5.500s5.400 2.100 6 5.500"/><circle cx="17" cy="9" r="2.4"/><path d="M16.500 14.100c2.300.2 4 1.900 4.500 4.900"/></svg></span><span class="bl" id="b-g-l">Huéspedes</span><button type="button" class="bv" id="b-g" aria-expanded="false" aria-controls="b-pop" aria-describedby="b-g-l">2 adultos</button>
           <div class="pop" id="b-pop" hidden>
             <div class="pr"><span><b>Adultos</b><small>Desde 13 años</small></span><div class="step"><button type="button" data-k="ad" data-d="-1" aria-label="Un adulto menos">−</button><output id="b-ad-o">2</output><button type="button" data-k="ad" data-d="1" aria-label="Un adulto más">+</button></div></div>
             <div class="pr"><span><b>Niños</b><small>De 3 a 12 años</small></span><div class="step"><button type="button" data-k="ch" data-d="-1" aria-label="Un niño menos">−</button><output id="b-ch-o">0</output><button type="button" data-k="ch" data-d="1" aria-label="Un niño más">+</button></div></div>
@@ -276,14 +276,14 @@
       <h3 id="msg-t">¿En qué te ayudamos?</h3>
       <fieldset><legend class="sr">Tema</legend><div class="topics"><label><input type="radio" name="tema" value="res" checked><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6.5A2.5 2.5 0 0 1 5.5 9h13a2.5 2.5 0 0 1 2.5 2.5V18M3 15h18M6 9V6.5h4.5V9"/></svg>Reservar</span></label><label><input type="radio" name="tema" value="ev"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Evento</span></label><label><input type="radio" name="tema" value="fd"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Full Day</span></label><label><input type="radio" name="tema" value="otro"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Otra</span></label></div></fieldset>
       <div class="rows">
-        <div class="when r3" data-for="res"><div class="f"><label for="c-in">Llegada</label><input id="c-in" type="date"></div><div class="f"><label for="c-out">Salida</label><input id="c-out" type="date"></div></div>
-        <div class="when r3" data-for="ev fd" hidden><div class="f"><label for="c-d">Fecha</label><input id="c-d" type="date"></div></div>
+        <div class="when r3" data-for="res"><div class="f"><span class="fl" id="c-in-l">Llegada</span><button type="button" class="fv" id="c-in-b" aria-labelledby="c-in-l c-in-b"></button><input type="hidden" id="c-in"></div><div class="f"><span class="fl" id="c-out-l">Salida</span><button type="button" class="fv" id="c-out-b" aria-labelledby="c-out-l c-out-b"></button><input type="hidden" id="c-out"></div></div>
+        <div class="when r3" data-for="ev fd" hidden><div class="f"><span class="fl" id="c-d-l">Fecha</span><button type="button" class="fv" id="c-d-b" aria-labelledby="c-d-l c-d-b"></button><input type="hidden" id="c-d"></div></div>
         <div class="when pax" data-for="res ev fd"><div class="f"><label id="c-p-l">Personas</label><div class="step" role="group" aria-labelledby="c-p-l"><button type="button" data-d="-1" aria-label="Una persona menos">−</button><output id="c-p" aria-live="polite">2</output><button type="button" data-d="1" aria-label="Una persona más">+</button></div></div></div>
         <div class="when" data-for="otro" hidden><div class="f"><label for="c-m">Tu consulta</label><textarea id="c-m" rows="2" placeholder="Cuéntanos en una línea"></textarea></div></div>
         <div class="r2"><div class="f"><label for="c-n">Nombre</label><input id="c-n" autocomplete="name" placeholder="Tu nombre" aria-describedby="c-n-e"></div><div class="f"><label for="c-t">WhatsApp</label><input id="c-t" type="tel" inputmode="tel" autocomplete="tel" placeholder="0412 000 0000" aria-describedby="c-n-e"></div></div>
         <p class="err" id="c-n-e" hidden>Escribe tu nombre y tu WhatsApp para responderte</p>
       </div>
-      <div class="send"><button class="btn" type="submit">Enviar por WhatsApp</button><a class="mail" id="c-mail" href="mailto:hotelgeoinn@gmail.com">Prefiero correo</a></div>
+      <div class="send"><button class="btn" type="submit">Enviar por WhatsApp</button><a class="btn line mail" id="c-mail" href="mailto:hotelgeoinn@gmail.com">Enviar por correo</a></div>
       <p class="fine">Respondemos en minutos. Al enviarlo aceptas la <a href="https://geoinnhotel.com/politicas-de-privacidad">política de privacidad</a></p>
     </form>
   </div>
@@ -316,7 +316,7 @@
       <p class="wx-note" id="wx-note" hidden></p>
     </section>
     <div class="legal"><span>© GEO Inn, Hotel Las Villas, C.A. RIF J-31710345-9. Todos los derechos reservados.</span>
-      <div class="legal-r"><div class="lsw" data-l="es" role="group" aria-label="Idioma"><a href="#" lang="es" aria-current="true">ESP</a><a href="#" lang="en">ENG</a></div>
+      <div class="legal-r">
       <ul class="social"><li><a href="https://www.instagram.com/hotelgeoinn" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></a></li><li><a href="https://wa.me/584245879680" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg></a></li><li><a href="https://www.facebook.com/hotelgeoinn/" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg></a></li></ul></div>
     </div>
   </div>
@@ -326,6 +326,7 @@
 <p class="proto" role="note">Prototipo con fotos de prueba sin editar</p>
 <a class="wa" href="https://wa.me/584245879680?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Hotel%20GEO%20Inn" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg></a>
 
+<script src="js/calendario.js"></script>
 <script>
 {
 /* ---------- Un día: tarjeta fija que avanza con el scroll ---------- */
@@ -590,10 +591,12 @@ const barIO = new IntersectionObserver(es => {
 
 /* ---------- Header, menú y submenú ---------- */
 const head = document.querySelector('.head');
-const onScroll = () => head.classList.toggle('solid', scrollY > innerHeight * .5);
+const onScroll = () => { const on = scrollY > innerHeight * .5; head.classList.toggle('solid', on); head.classList.toggle('slim', on && !document.body.classList.contains('menu')); if (!on) head.classList.remove('open'); };
+head.addEventListener('click', e => { if (head.classList.contains('slim') && !head.classList.contains('open') && matchMedia('(hover:none)').matches && e.target.closest('.nav')) { e.preventDefault(); head.classList.add('open'); } });
+document.addEventListener('click', e => { if (!head.contains(e.target)) head.classList.remove('open'); });
 addEventListener('scroll', onScroll, {passive: true}); onScroll();
 const mb = document.getElementById('menu-btn');
-const setMenu = o => { document.body.classList.toggle('menu', o); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Cerrar' : 'Menú'; };
+const setMenu = o => { document.body.classList.toggle('menu', o); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Cerrar' : 'Menú'; onScroll(); };
 mb.addEventListener('click', () => setMenu(!document.body.classList.contains('menu')));
 document.getElementById('nav').addEventListener('click', e => { if (e.target.closest('a')) { setMenu(false); setSub(false); } });
 const sub = document.getElementById('sub'), sb = sub.querySelector('button');
@@ -604,27 +607,26 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (sub.da
 
 /* ---------- Buscador: enlaza al sistema de reservas actual (GET) ---------- */
 const bin = document.getElementById('b-in'), bout = document.getElementById('b-out');
-const iso = d => d.toISOString().slice(0, 10);
 const t0 = new Date(); t0.setDate(t0.getDate() + 7); const t1 = new Date(t0); t1.setDate(t1.getDate() + 2);
-bin.value = iso(t0); bout.value = iso(t1); bin.min = iso(new Date());
-bin.addEventListener('change', () => { bout.min = bin.value; if (bout.value <= bin.value) { const d = new Date(bin.value); d.setDate(d.getDate() + 1); bout.value = iso(d); } });
+bin.value = GeoCal.iso(t0); bout.value = GeoCal.iso(t1);
 const dmy = v => v.split('-').reverse().join('-');
-[bin, bout].forEach(i => i.addEventListener('click', () => { try { i.showPicker(); } catch (_) {} }));
+const bookNote = document.getElementById('book-note'), bookBase = bookNote.textContent;
+const bookCal = GeoCal.attach({mode:'range', fields:[document.getElementById('b-in-b'), document.getElementById('b-out-b')], inputs:[bin, bout], wrap:document.getElementById('reservar'), place:'up',
+  onChange: () => { const d = bin.value && bout.value ? GeoCal.noches(bin.value, bout.value) : 0; bookNote.textContent = (d > 0 ? `${d} ${d === 1 ? 'noche' : 'noches'}. ` : '') + bookBase; }});
 {
   const g = document.getElementById('b-g'), pop = document.getElementById('b-pop'), n = {ad:2, ch:0}, lim = {ad:[1,6], ch:[0,4]};
   const label = () => { g.textContent = `${n.ad} ${n.ad === 1 ? 'adulto' : 'adultos'}${n.ch ? `, ${n.ch} ${n.ch === 1 ? 'niño' : 'niños'}` : ''}`; };
-  const open = o => { pop.hidden = !o; g.setAttribute('aria-expanded', o); };
-  g.addEventListener('click', () => open(pop.hidden));
+  const open = o => { pop.hidden = !o; g.setAttribute('aria-expanded', o); if (!o && !document.querySelector('.cal-pop:not([hidden])')) document.body.classList.remove('sheet'); };
+  g.addEventListener('click', e => { e.stopPropagation(); GeoCal.cerrarTodo(); const o = pop.hidden; (matchMedia('(max-width:760px)').matches ? document.body : g.parentElement).append(pop); open(o); document.body.classList.toggle('sheet', o && matchMedia('(max-width:760px)').matches); });
+  document.addEventListener('geocal-open', () => open(false));
   pop.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('pop-ok')) { open(false); g.focus(); return; }
     const k = b.dataset.k; n[k] = Math.min(lim[k][1], Math.max(lim[k][0], n[k] + +b.dataset.d)); document.getElementById('b-' + k).value = n[k]; document.getElementById('b-' + k + '-o').textContent = n[k]; label(); });
-  document.addEventListener('click', e => { if (!e.target.closest('.guests')) open(false); });
+  document.addEventListener('click', e => { if (!e.target.closest('.guests') && !pop.contains(e.target)) open(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { open(false); g.focus(); } });
-  const note = document.getElementById('book-note'), base = note.textContent;
-  const nights = () => { const d = Math.round((new Date(bout.value) - new Date(bin.value)) / 864e5); note.textContent = (d > 0 ? `${d} ${d === 1 ? 'noche' : 'noches'}. ` : '') + base; };
-  bin.addEventListener('change', nights); bout.addEventListener('change', nights); nights();
 }
 document.getElementById('reservar').addEventListener('submit', e => {
   e.preventDefault();
+  if (!bin.value || !bout.value) { document.getElementById(bin.value ? 'b-out-b' : 'b-in-b').click(); return; }
   const q = new URLSearchParams({start_date: dmy(bin.value), end_date: dmy(bout.value), adults: document.getElementById('b-ad').value, children: document.getElementById('b-ch').value, rooms: 1});
   const note = document.getElementById('book-note');
   note.textContent = '';
@@ -652,8 +654,8 @@ const msg = document.getElementById('msg');
   let pax = 2;
   msg.querySelector('.step').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pax = Math.min(300, Math.max(1, pax + +b.dataset.d)); $('c-p').textContent = pax; });
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  const today = iso(new Date()); ['c-in','c-out','c-d'].forEach(k => $(k).min = today);
-  $('c-in').addEventListener('change', () => { if ($('c-in').value) { const o = new Date($('c-in').value + 'T12:00'); o.setDate(o.getDate() + 1); $('c-out').min = iso(o); if (!$('c-out').value || $('c-out').value <= $('c-in').value) $('c-out').value = iso(o); } });
+  GeoCal.attach({mode:'range', fields:[$('c-in-b'), $('c-out-b')], inputs:[$('c-in'), $('c-out')], wrap:$('c-in-b').parentElement, place:'down', months:1});
+  GeoCal.attach({mode:'single', fields:[$('c-d-b')], inputs:[$('c-d')], wrap:$('c-d-b').parentElement, place:'down', months:1});
   const nice = v => v ? new Date(v + 'T12:00').toLocaleDateString('es-VE', {day:'numeric', month:'long'}) : '';
   const text = () => {
     const k = tema(), n = $('c-n').value.trim(), t = $('c-t').value.trim();

@@ -111,9 +111,6 @@ body.menu .head{background:var(--pino)}
 .bf label,.bf .bl{font-size:var(--fs-xs);font-weight:500;color:var(--gris-2);line-height:1.2}
 .bf input,.bf>button{font:400 16px/1.3 "Readex Pro",system-ui,sans-serif;border:0;background:none;color:var(--tinta);padding:2px 0 0;width:100%;text-align:left;cursor:pointer;min-width:0}
 .bf input:focus,.bf>button:focus{outline:0}
-.bf input[type=date]{position:static}
-.bf input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;margin:0;padding:0;opacity:0;cursor:pointer}
-.bf input::-webkit-datetime-edit{padding:0}
 .bf>button::after{content:"";position:absolute;inset:0}
 .book>.btn{min-height:64px;padding:0 2em;border-radius:8px;margin-left:8px}
 .pop{position:absolute;z-index:5;bottom:calc(100% + 10px);left:0;width:min(320px,calc(100vw - 2 * var(--gut)));display:grid;gap:var(--s2);padding:var(--s3);background:#fff;border-radius:12px;box-shadow:0 18px 48px rgba(8,25,27,.24)}
@@ -369,9 +366,10 @@ form.msg[data-t=ev] .pax .f,form.msg[data-t=fd] .pax .f{grid-column:2/4}
 .step button{width:40px;height:40px;border:0;border-radius:6px;background:var(--claro);color:var(--pino);font:400 20px/1 "Readex Pro",system-ui,sans-serif;cursor:pointer}
 .step button:hover{background:var(--claro-2)}
 .step output{font-weight:500;font-variant-numeric:tabular-nums}
-.send{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s2)}
+.send{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:10px}
 .send .btn{min-height:52px;width:100%}
-.send .mail{font-size:var(--fs-s);font-weight:500;color:var(--pino);text-underline-offset:.3em;padding:.5em 0}
+.send .btn.mail{min-height:52px;width:100%;color:var(--pino);box-shadow:inset 0 0 0 1px var(--pino)}
+.send .btn.mail:hover{background:rgba(39,73,72,.08)}
 form.msg .fine{margin:-8px 0 0;font-size:var(--fs-xs);color:var(--gris)}
 form.msg .fine a{color:inherit}
 
@@ -522,7 +520,7 @@ form.msg .fine a{color:inherit}
   form.msg[data-t=res] .pax .f{grid-template-columns:auto minmax(0,170px);justify-content:space-between;align-items:center}
   form.msg[data-t=ev] .pax .f,form.msg[data-t=fd] .pax .f{grid-column:auto}
   .topics span{min-height:56px}
-  .send{grid-template-columns:1fr;justify-items:center;gap:4px}
+  .send{grid-template-columns:1fr;gap:8px}
   .channels a{grid-template-columns:44px minmax(0,1fr)}
   .channels .go{display:none}
   .foot-grid{grid-template-columns:1fr}
@@ -639,3 +637,81 @@ form.msg .fine a{color:inherit}
 .vals b{font-weight:500;font-size:var(--fs-s);line-height:1.3}
 @media (max-width:1080px){.vals{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.purpose-top{grid-template-columns:1fr}.vals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Campos que abren calendario dentro del formulario */
+.f{position:relative}
+.fl{font-size:var(--fs-xs);font-weight:500;color:var(--pino)}
+.fv{font:400 16px "Readex Pro",system-ui,sans-serif;height:50px;border:1px solid rgba(39,73,72,.14);border-radius:8px;padding:0 .9em;width:100%;background:#fff;color:var(--tinta);text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.fv:hover{border-color:rgba(39,73,72,.35)}
+.fv[aria-expanded=true],.fv:focus-visible{outline:0;border-color:var(--pino);box-shadow:0 0 0 3px rgba(39,73,72,.18)}
+.fv.vacio,.bv.vacio{color:#8a948f}
+.bf>.bv[aria-expanded=true]{color:var(--pino)}
+.bf:has(.bv[aria-expanded=true]){background:var(--papel-2)}
+
+/* Calendario: misma tarjeta que Huéspedes */
+.cal-pop{position:absolute;z-index:20;top:calc(100% + 10px);left:0;display:grid;gap:var(--s2);padding:var(--s3);background:#fff;color:var(--tinta);border-radius:12px;box-shadow:0 18px 48px rgba(8,25,27,.24);width:max-content;max-width:calc(100vw - 2 * var(--gut))}
+.cal-pop.up{top:auto;bottom:calc(100% + 10px)}
+.cal-pop[hidden]{display:none}
+.cal-nav{position:absolute;top:calc(var(--s3) - 6px);left:var(--s2);right:var(--s2);display:flex;justify-content:space-between;pointer-events:none}
+.cal-a{pointer-events:auto;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--pino);cursor:pointer}
+.cal-a svg{width:16px;height:16px}
+.cal-a:hover:not([disabled]){background:var(--papel-2)}
+.cal-a[disabled]{opacity:.25;cursor:default}
+.cal-ms{display:flex;gap:var(--s4)}
+.cal-t{margin:0 0 12px;text-align:center;font-size:var(--fs-s);font-weight:600;text-transform:capitalize;line-height:24px}
+.cal-g{display:grid;grid-template-columns:repeat(7,40px);grid-auto-rows:40px;row-gap:2px}
+.cal-g abbr{display:grid;place-items:center;font-size:var(--fs-xs);font-weight:500;color:var(--gris-2);text-decoration:none}
+.cal-g button{position:relative;border:0;background:none;font:400 var(--fs-s)/1 "Readex Pro",system-ui,sans-serif;color:var(--tinta);border-radius:8px;cursor:pointer;font-variant-numeric:tabular-nums}
+.cal-g button:hover:not([disabled]):not(.ini):not(.fin){background:var(--papel-2)}
+.cal-g button[disabled]{color:#c4c8c5;cursor:default}
+.cal-g button.hoy::after{content:"";position:absolute;left:50%;bottom:6px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--hoja)}
+.cal-g button.entre{background:var(--claro);border-radius:0}
+.cal-g button.ini,.cal-g button.fin{background:var(--pino);color:#fff;font-weight:500}
+.cal-g button.ini.hoy::after,.cal-g button.fin.hoy::after{background:#fff}
+.cal-g button:focus-visible{outline:2px solid var(--hoja);outline-offset:1px}
+.cal-f{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding-top:var(--s2);border-top:1px solid var(--linea)}
+.cal-f p{margin:0;font-size:var(--fs-s);color:var(--gris)}
+.cal-f .btn{min-height:44px;padding:0 1.5em}
+.pop .btn.line{border:0;box-shadow:none;background:var(--pino);color:#fff}
+.pop .btn.line:hover{background:var(--pino-2)}
+
+/* Móvil: calendario y huéspedes como hoja inferior */
+@media (max-width:760px){
+  body.sheet::after{content:"";position:fixed;inset:0;z-index:60;background:rgba(8,25,27,.45)}
+  .cal-pop,.cal-pop.up,.pop{position:fixed;z-index:61;left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;border-radius:16px 16px 0 0;padding:var(--s3) var(--gut) max(var(--s3),env(safe-area-inset-bottom))}
+  .cal-g{grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:44px}
+  .cal-ms{display:block}
+  .cal-nav{left:calc(var(--gut) - 8px);right:calc(var(--gut) - 8px)}
+}
+
+/* Barra compacta: al bajar se vuelve una cápsula delgada; los textos quedan como
+   segmentos y vuelven a leerse al pasar el cursor, enfocar o tocar la barra */
+.head{transition:top .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1),height .45s cubic-bezier(.2,.7,.2,1),border-radius .45s,background-color .3s,box-shadow .3s}
+.head.slim{top:10px;right:0;left:0;margin-inline:auto;width:min(1120px,calc(100% - 24px));height:44px;padding-inline:10px 6px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(26,52,51,.74);box-shadow:0 12px 36px rgba(8,25,27,.22),inset 0 1px 0 rgba(255,255,255,.08)}
+.head.slim .wrap{gap:var(--s2)}
+.head .logo img{transition:height .45s cubic-bezier(.2,.7,.2,1)}
+.head.slim .logo img{height:26px}
+.head .nav>li>a,.head .nav>li>button{transition:min-height .35s,height .35s,padding .35s,background-color .35s,color .25s,border-radius .35s}
+.head.slim .nav{gap:6px}
+.head.slim .nav>li>a,.head.slim .nav>li>button{min-height:0;height:6px;padding:0 6px;border-radius:3px;background:rgba(255,255,255,.26);color:transparent;font-size:12px;line-height:6px;overflow:hidden;text-decoration:none}
+.head.slim .nav>li>a[aria-current=page]{background:rgba(255,255,255,.7)}
+.head.slim .chev{opacity:0}
+.head.slim .lsw{transform:scale(.82);transform-origin:right center}
+.head .lsw,.head .head-cta .btn{transition:transform .35s,min-height .35s,padding .35s}
+.head.slim .head-cta{gap:var(--s1)}
+.head.slim .head-cta .btn{min-height:32px;padding:0 1.1em;font-size:13px;border-radius:9px}
+.head.slim .menu-btn{min-height:32px;padding:0 .9em;font-size:13px}
+/* desplegada */
+.head.slim.open,.head.slim:hover,.head.slim:focus-within{height:60px;background:rgba(26,52,51,.86)}
+.head.slim.open .nav>li>a,.head.slim.open .nav>li>button,.head.slim:hover .nav>li>a,.head.slim:hover .nav>li>button,.head.slim:focus-within .nav>li>a,.head.slim:focus-within .nav>li>button{height:34px;padding:0 12px;border-radius:8px;background:rgba(255,255,255,.08);color:#fff;font-size:var(--fs-s);line-height:34px}
+.head.slim.open .nav>li>a[aria-current=page],.head.slim:hover .nav>li>a[aria-current=page],.head.slim:focus-within .nav>li>a[aria-current=page]{background:#fff;color:var(--pino)}
+.head.slim.open .nav>li>a:hover,.head.slim:hover .nav>li>a:hover,.head.slim:hover .nav>li>button:hover{background:rgba(255,255,255,.18);text-decoration:none}
+.head.slim.open .chev,.head.slim:hover .chev,.head.slim:focus-within .chev{opacity:1}
+.head.slim:hover .logo img,.head.slim:focus-within .logo img,.head.slim.open .logo img{height:32px}
+.head.slim .sub ul{top:calc(100% + 14px)}
+@media (max-width:860px){
+  .head.slim{width:calc(100% - 16px);top:8px;height:48px}
+  .head.slim:hover,.head.slim:focus-within,.head.slim.open{height:48px}
+  body.menu .head{top:0;width:100%;height:var(--head);border-radius:0;border:0}
+}
+@media (prefers-reduced-motion:reduce){.head,.head *{transition:none!important}}
