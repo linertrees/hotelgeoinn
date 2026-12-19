@@ -190,13 +190,15 @@ figcaption{margin-top:var(--s1);font-size:var(--fs-xs);color:var(--gris-2)}
 .pano-tag{position:absolute;z-index:1;top:var(--s3);left:var(--gut);margin:0;max-width:calc(100% - 2 * var(--gut));font-size:var(--fs-xs);background:rgba(16,16,16,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:.4em .75em;border-radius:var(--r-ui);pointer-events:none}
 .pano-cap{position:absolute;z-index:1;left:var(--gut);right:var(--gut);bottom:var(--s4);pointer-events:none;max-width:1240px;margin-inline:auto}
 .pano-cap h2{color:#fff;margin-bottom:var(--s2)}
+.pano-cap .btn{display:flex;width:max-content;margin-top:var(--s3);pointer-events:auto}
 .pano-hint{display:inline-flex;align-items:center;gap:.6em;margin:0;font-size:var(--fs-s);color:var(--claro);transition:opacity .6s}
 .pano-hint svg{width:22px;height:22px;animation:sway 2.4s ease-in-out infinite}
 .pano-hint.gone{opacity:0}
 @keyframes sway{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
 
 /* ---------- Habitaciones ---------- */
-.chips{display:flex;flex-wrap:wrap;gap:var(--s1);margin-bottom:var(--s4)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1);margin-bottom:var(--s3)}
+#habitaciones .sec-head{margin-bottom:var(--s3)}
 .chip{min-height:40px;padding:0 1em;font:400 var(--fs-s) "Readex Pro",system-ui,sans-serif;border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:var(--r-ui);cursor:pointer}
 .chip:hover{border-color:var(--gris-2)}
 .chip[aria-pressed=true]{background:var(--pino);border-color:var(--pino);color:#fff}
@@ -204,19 +206,21 @@ figcaption{margin-top:var(--s1);font-size:var(--fs-xs);color:var(--gris-2)}
 .room{grid-row:span 4;display:grid;grid-template-rows:subgrid;row-gap:0;scroll-snap-align:start;text-decoration:none;background:#fff;border:1px solid var(--linea);border-radius:var(--r-ui);overflow:hidden;transition:border-color .2s}
 .room:hover{border-color:var(--gris-2)}
 .room[hidden]{display:none}
-.room .ph{aspect-ratio:4/3;border-radius:0}
+.room .ph{aspect-ratio:16/10;border-radius:0}
+.room .ph img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.room:hover .ph img,.room:focus-visible .ph img,.room:active .ph img{transform:scale(1.06)}
 .room .tag{position:absolute;left:var(--s2);top:var(--s2);margin:0;background:#fff;color:var(--pino);font-size:var(--fs-xs);font-weight:500;padding:.35em .7em;border-radius:var(--r)}
-.room .body{padding:var(--s3) var(--s3) 0}
+.room .body{padding:var(--s2) var(--s3) 0}
 .room h3{margin-bottom:var(--s1)}
 .room .body p{margin:0;color:var(--gris);font-size:var(--fs-s)}
-.room .meta{display:flex;flex-wrap:wrap;align-content:start;gap:6px;list-style:none;margin:0;padding:var(--s2) var(--s3) var(--s3)}
+.room .meta{display:flex;flex-wrap:wrap;align-content:start;gap:6px;list-style:none;margin:0;padding:var(--s2) var(--s3)}
 .room .meta li{font-size:var(--fs-xs);color:var(--tinta);background:var(--papel-2);padding:.3em .65em;border-radius:var(--r)}
-.room .price{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:var(--s2) var(--s3);border-top:1px solid var(--linea);font-size:var(--fs-s);color:var(--gris)}
+.room .price{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:.75rem var(--s3);border-top:1px solid var(--linea);font-size:var(--fs-s);color:var(--gris)}
 .room .price b{font-size:var(--fs-l);font-weight:500;color:var(--tinta)}
 .room .price .link{color:var(--tinta)}
 .room .price>span{white-space:nowrap}
 .rail-nav{display:flex;gap:var(--s1)}
-.rail-nav button{width:48px;height:48px;display:grid;place-items:center;border-radius:var(--r-ui);border:1px solid var(--linea);background:#fff;cursor:pointer}
+.rail-nav button{width:48px;height:48px;display:grid;place-items:center;border-radius:var(--r-ui);border:1px solid var(--linea);background:#fff;color:var(--tinta);cursor:pointer;padding:0}
 .rail-nav button:hover{border-color:var(--tinta)}
 .rail-nav svg{width:18px;height:18px}
 .compare{margin-top:var(--s4);border:1px solid var(--linea);border-radius:var(--r-ui);background:#fff}
@@ -515,7 +519,7 @@ form.msg .full{grid-column:1/-1}
   <div class="hero-in">
     <div class="wrap">
       <h1 class="hero-copy" id="hero-t">La Casa Grande del llano</h1>
-      <p>Habitaciones con acceso a piscina, Full Day y la cocina de Las Espigas, en Araure, Portuguesa.</p>
+      <p>Habitaciones con acceso a piscina, Full Day y la cocina de Las Espigas, en Araure, Portuguesa</p>
       <form class="book" id="reservar" aria-label="Buscar disponibilidad">
         <label>Llegada<input type="date" id="b-in" required></label>
         <label>Salida<input type="date" id="b-out" required></label>
@@ -528,23 +532,11 @@ form.msg .full{grid-column:1/-1}
   </div>
 </section>
 
-<!-- ================= VISTA 360 ================= -->
-<section class="pano" id="vista" aria-labelledby="pano-t">
-  <div class="pano-view" id="pano" tabindex="0" role="img" aria-label="Vista de 360 grados de la piscina al atardecer, con la churuata de palma, el edificio de ladrillo y los jardines. Usa las flechas del teclado para girar.">
-    <canvas id="pano-c" aria-hidden="true"></canvas>
-  </div>
-  <p class="pano-tag">Ilustración, no es una foto real</p>
-  <div class="pano-cap">
-    <h2 id="pano-t">Asómate a la piscina</h2>
-    <p class="pano-hint" id="pano-hint"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 12h16M7 9l-3 3 3 3M17 9l3 3-3 3"/></svg><span id="pano-hint-t">Arrastra para mirar alrededor</span></p>
-  </div>
-</section>
-
 <!-- ================= HABITACIONES ================= -->
 <section class="sec" id="habitaciones" aria-labelledby="hab-t">
   <div class="wrap">
     <div class="sec-head">
-      <div><h2 id="hab-t">Habitaciones</h2><p class="lead">Seis tipos, todos con acceso a piscina y gimnasio.</p></div>
+      <div><h2 id="hab-t">Habitaciones</h2><p class="lead">Seis tipos, todos con acceso a piscina y gimnasio</p></div>
       <div class="rail-nav"><button type="button" id="prev" aria-label="Habitaciones anteriores"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button type="button" id="next" aria-label="Más habitaciones"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
     </div>
     <div class="chips" id="chips" role="group" aria-label="Filtrar habitaciones">
@@ -561,10 +553,23 @@ form.msg .full{grid-column:1/-1}
   </div>
 </section>
 
+<!-- ================= VISTA 360 ================= -->
+<section class="pano" id="vista" aria-labelledby="pano-t">
+  <div class="pano-view" id="pano" tabindex="0" role="img" aria-label="Vista de 360 grados de la piscina al atardecer, con la churuata de palma, el edificio de ladrillo y los jardines. Usa las flechas del teclado para girar.">
+    <canvas id="pano-c" aria-hidden="true"></canvas>
+  </div>
+  <p class="pano-tag">Ilustración, no es una foto real</p>
+  <div class="pano-cap">
+    <h2 id="pano-t">Asómate a la piscina</h2>
+    <p class="pano-hint" id="pano-hint"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 12h16M7 9l-3 3 3 3M17 9l3 3-3 3"/></svg><span id="pano-hint-t">Arrastra para mirar alrededor</span></p>
+    <a class="btn light" href="#reservar">Reservar mi estancia</a>
+  </div>
+</section>
+
 <!-- ================= UN DÍA (scrollytelling) ================= -->
 <section class="sec alt" id="un-dia" aria-labelledby="dia-t">
   <div class="wrap">
-    <div class="sec-head"><div><h2 id="dia-t">Un día en la Casa Grande</h2><p class="lead">Del café de la mañana a la noche junto a la piscina.</p></div></div>
+    <div class="sec-head"><div><h2 id="dia-t">Un día en la Casa Grande</h2><p class="lead">Del café de la mañana a la noche junto a la piscina</p></div></div>
     <div class="day" id="day">
       <div class="day-pic" aria-hidden="true">
         <img src="img/fotos/3740-fachada-amanecer.webp" alt="" class="on">
@@ -597,7 +602,7 @@ form.msg .full{grid-column:1/-1}
       </div>
       <div>
         <p class="manifesto">Somos la Casa Grande: la que recibe y da largas despedidas, donde se celebran uniones, donde te diviertes y descansas. Una casa con espacio para la brisa y la luna llanera.</p>
-        <p class="lead">Estamos en el corazón de Venezuela, donde palpita el llano y corren aguas de nacientes y ríos. Somos la pausa de un viaje o el destino esperado.</p>
+        <p class="lead">Estamos en el corazón de Venezuela, donde palpita el llano y corren aguas de nacientes y ríos. Somos la pausa de un viaje o el destino esperado</p>
         <a class="link" href="#un-dia">Ver un día en el hotel</a>
       </div>
     </div>
@@ -630,7 +635,7 @@ form.msg .full{grid-column:1/-1}
 <section class="sec alt" id="geoespacios" aria-labelledby="geo-t">
   <div class="wrap">
     <div class="sec-head">
-      <div><h2 id="geo-t">Geoespacios</h2><p class="lead">Para descansar, celebrar y trabajar sin salir del hotel.</p></div>
+      <div><h2 id="geo-t">Geoespacios</h2><p class="lead">Para descansar, celebrar y trabajar sin salir del hotel</p></div>
       <a class="btn line" href="https://wa.me/584245879680?text=Hola%2C%20quiero%20cotizar%20un%20evento">Cotizar un evento</a>
     </div>
     <div class="spaces">
@@ -648,7 +653,7 @@ form.msg .full{grid-column:1/-1}
     <figure><div class="ph"><img src="img/fotos/7826-brindis-piscina.webp" alt="Grupo de amigos brindando con cócteles en una mesa junto a la piscina" loading="lazy"></div></figure>
     <div>
       <h2 id="fd-t">Un día de piscina sin hospedarte</h2>
-      <p class="lead" style="margin-top:var(--s3)">Cualquier día de la semana, de 9:00 am a 6:00 pm.</p>
+      <p class="lead" style="margin-top:var(--s3)">Cualquier día de la semana, de 9:00 am a 6:00 pm</p>
       <ul class="plans">
         <li class="plan"><h3>Full Day Geo</h3><p class="amt">$20<small>por persona</small></p><p>Piscina, un snack (tequeños, hamburguesa o tenders con papas) y una bebida sin alcohol.</p><a class="btn light" href="https://wa.me/584245879680?text=Hola%2C%20quiero%20reservar%20el%20Full%20Day%20Geo">Reservar</a></li>
         <li class="plan"><h3>Full Day Inn</h3><p class="amt">$8<small>por persona</small></p><p>Solo piscina. Consumo a la carta.</p><a class="btn line" href="https://wa.me/584245879680?text=Hola%2C%20quiero%20reservar%20el%20Full%20Day%20Inn">Reservar</a></li>
@@ -668,7 +673,7 @@ form.msg .full{grid-column:1/-1}
     </div>
     <div>
       <h2 id="rest-t">El sabor de la Casa Grande</h2>
-      <p class="lead" style="margin-top:var(--s3)">Cocina venezolana con productos de nuestra tierra.</p>
+      <p class="lead" style="margin-top:var(--s3)">Cocina venezolana con productos de nuestra tierra</p>
       <p class="hours">Abierto todos los días de <strong>6:30 am a 10:30 pm</strong>.</p>
       <div class="venue"><h3>Restaurant Las Espigas</h3><p class="where">En el atrio, desayuno, almuerzo y cena</p><p>Nuestro comedor familiar. Partimos de ingredientes locales para cocinar platos de aquí y de otras partes.</p><p><a class="link" href="https://www.instagram.com/restaurantlasespigas">Ver el menú en Instagram</a></p></div>
       <div class="venue"><h3>La Churuata</h3><p class="where">Junto a la piscina</p><p>Cortes a las brasas, snacks y bebidas al aire libre.</p></div>
@@ -699,7 +704,7 @@ form.msg .full{grid-column:1/-1}
 <!-- ================= BLOG ================= -->
 <section class="sec" aria-labelledby="blog-t">
   <div class="wrap">
-    <div class="sec-head"><div><h2 id="blog-t">Secretos de Portuguesa</h2><p class="lead">Lo que vale la pena ver cerca del hotel.</p></div><a class="link" href="https://geoinnhotel.com/news">Todas las notas del blog</a></div>
+    <div class="sec-head"><div><h2 id="blog-t">Secretos de Portuguesa</h2><p class="lead">Lo que vale la pena ver cerca del hotel</p></div><a class="link" href="https://geoinnhotel.com/news">Todas las notas del blog</a></div>
     <div class="posts">
       <a class="post" href="https://geoinnhotel.com/noticias/restaurant-las-espigas-un-paseo-gastronomico-en-el-corazon-de-portuguesa"><div class="ph"><img src="img/restaurant-las-espigas-hotel-geo-inn.webp" alt="" loading="lazy"></div><time datetime="2025-12-20">20 de diciembre de 2025</time><h3>Restaurant Las Espigas: un paseo gastronómico en el corazón de Portuguesa</h3></a>
       <a class="post" href="https://geoinnhotel.com/noticias/fe-y-arquitectura"><div class="ph"><img src="img/blog-fe-y-arquitectura-paseo-santuario-nacional-virgen-coromoto-1-1.webp" alt="" loading="lazy"></div><time datetime="2025-12-18">18 de diciembre de 2025</time><h3>Fe y arquitectura: guía para visitar el Santuario Nacional de la Virgen de Coromoto</h3></a>
@@ -711,7 +716,7 @@ form.msg .full{grid-column:1/-1}
 <!-- ================= FAQ ================= -->
 <section class="sec alt" aria-labelledby="faq-t">
   <div class="wrap faq">
-    <div><h2 id="faq-t">Antes de venir</h2><p class="lead">¿Otra duda? Escríbenos por WhatsApp, respondemos las 24 horas.</p></div>
+    <div><h2 id="faq-t">Antes de venir</h2><p class="lead">¿Otra duda? Escríbenos por WhatsApp, respondemos las 24 horas</p></div>
     <div>
       <details open><summary>¿A qué hora es la llegada y la salida?</summary><p>Llegada desde las 3:00 pm y salida hasta la 1:00 pm. La llegada temprana y la salida tardía dependen de la disponibilidad y tienen un cargo del 50% de una noche.</p></details>
       <details><summary>¿Qué métodos de pago aceptan?</summary><p>Efectivo en bolívares, dólares y euros, tarjetas de débito y crédito, pago móvil, transferencias y Zelle. El IVA está incluido; en divisas se suma el 3% de IGTF.</p></details>
@@ -727,7 +732,7 @@ form.msg .full{grid-column:1/-1}
   <div class="wrap contact">
     <div>
       <h2 id="con-t">Te esperamos en la Casa Grande</h2>
-      <p class="lead">Av. Vencedores de Araure, entrada a la autopista General Páez, salida a Barquisimeto. Araure 3303, Portuguesa.</p>
+      <p class="lead">Av. Vencedores de Araure, entrada a la autopista General Páez, salida a Barquisimeto. Araure 3303, Portuguesa</p>
       <ul class="channels">
         <li><a href="https://wa.me/584245879680?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Hotel%20GEO%20Inn"><small>WhatsApp, las 24 horas</small><b>+58 424-5879680</b></a></li>
         <li><a href="mailto:hotelgeoinn@gmail.com"><small>Correo</small><b>hotelgeoinn@gmail.com</b></a></li>
