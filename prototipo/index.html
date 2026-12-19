@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hotel GEO Inn · Araure, Portuguesa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Hotel GEO Inn en Araure, Portuguesa: habitaciones con acceso a piscina, Full Day, salones para eventos y Restaurant Las Espigas.">
+<meta name="theme-color" content="#274948">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="img/icono-geo-inn.webp" type="image/webp">
+<link rel="stylesheet" href="css/geoinn.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="head" id="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Hotel GEO Inn, inicio"><img src="img/geo-inn-horizontal-blanco.webp" alt="" width="459" height="160"></a>
+    <ul class="nav" id="nav">
+      <li><a href="#top" aria-current="page">Inicio</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li class="sub" id="sub" data-open="false">
+        <button type="button" aria-expanded="false" aria-controls="sub-list">Espacios <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <ul id="sub-list">
+          <li><a href="#habitaciones"><img src="img/habitacion-confort-geo-inn-4-1.webp" alt="" loading="lazy"><span><strong>Habitaciones</strong><small>King, dobles, Confort y accesible, desde $100</small></span></a></li>
+          <li><a href="#geoespacios"><img src="img/fotos/3746-piscina-churuata-manana.webp" alt="" loading="lazy"><span><strong>Geoespacios</strong><small>Piscina, salones, gimnasio y churuata</small></span></a></li>
+          <li><a href="#restaurante"><img src="img/fotos/7455-plato-lomito.webp" alt="" loading="lazy"><span><strong>Restaurante</strong><small>Las Espigas, la churuata y Café Guarapo</small></span></a></li>
+        </ul>
+      </li>
+      <li><a href="#full-day">Full Day</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="head-cta">
+      <div class="lsw" data-l="es" role="group" aria-label="Idioma"><a href="#" lang="es" aria-current="true">ESP</a><a href="#" lang="en">ENG</a></div>
+      <a class="btn light" href="#reservar">Reservar</a>
+      <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="nav">Menú</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="hero-t">
+  <img src="img/hero.webp" alt="" width="2400" height="1358" fetchpriority="high">
+  <div class="hero-in">
+    <div class="wrap">
+      <h1 class="hero-copy" id="hero-t">La Casa Grande del llano</h1>
+      <p>Habitaciones con acceso a piscina, Full Day y la cocina de Las Espigas, en Araure, Portuguesa</p>
+      <form class="book" id="reservar" aria-label="Buscar disponibilidad">
+        <div class="bf"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="bl" id="b-in-l">Llegada</span><button type="button" class="bv" id="b-in-b" aria-labelledby="b-in-l b-in-b"></button><input type="hidden" id="b-in"></div>
+        <div class="bf"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="bl" id="b-out-l">Salida</span><button type="button" class="bv" id="b-out-b" aria-labelledby="b-out-l b-out-b"></button><input type="hidden" id="b-out"></div>
+        <div class="bf guests"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.400 3-5.500 6-5.500s5.400 2.100 6 5.500"/><circle cx="17" cy="9" r="2.4"/><path d="M16.500 14.100c2.300.2 4 1.900 4.500 4.900"/></svg></span><span class="bl" id="b-g-l">Huéspedes</span><button type="button" class="bv" id="b-g" aria-expanded="false" aria-controls="b-pop" aria-describedby="b-g-l">2 adultos</button>
+          <div class="pop" id="b-pop" hidden>
+            <div class="pr"><span><b>Adultos</b><small>Desde 13 años</small></span><div class="step"><button type="button" data-k="ad" data-d="-1" aria-label="Un adulto menos">−</button><output id="b-ad-o">2</output><button type="button" data-k="ad" data-d="1" aria-label="Un adulto más">+</button></div></div>
+            <div class="pr"><span><b>Niños</b><small>De 3 a 12 años</small></span><div class="step"><button type="button" data-k="ch" data-d="-1" aria-label="Un niño menos">−</button><output id="b-ch-o">0</output><button type="button" data-k="ch" data-d="1" aria-label="Un niño más">+</button></div></div>
+            <button type="button" class="btn line pop-ok">Listo</button>
+          </div>
+          <input type="hidden" id="b-ad" value="2"><input type="hidden" id="b-ch" value="0">
+        </div>
+        <button class="btn" type="submit">Ver disponibilidad</button>
+      </form>
+      <p class="book-note" id="book-note" aria-live="polite">Reserva directa al mejor precio, piscina y gimnasio incluidos</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HABITACIONES ================= -->
+<section class="sec" id="habitaciones" aria-labelledby="hab-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2 id="hab-t">Habitaciones</h2><p class="lead">Seis tipos, todos con acceso a piscina y gimnasio</p></div>
+      <div class="rail-nav"><button type="button" id="prev" aria-label="Habitaciones anteriores"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button type="button" id="next" aria-label="Más habitaciones"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar habitaciones">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">Todas</button>
+      <button class="chip" type="button" data-f="pb" aria-pressed="false">Salida a la piscina</button>
+      <button class="chip" type="button" data-f="2" aria-pressed="false">Para 2 personas</button>
+      <button class="chip" type="button" data-f="4" aria-pressed="false">Para 4 personas</button>
+    </div>
+    <div class="rail" id="rail" role="region" aria-label="Lista de habitaciones" tabindex="0"></div>
+    <details class="compare"><summary>Comparar las 6 habitaciones</summary>
+      <table><thead><tr><th scope="col">Habitación</th><th scope="col">Personas</th><th scope="col">Piscina</th><th scope="col">Desde</th></tr></thead><tbody id="cmp"></tbody></table>
+    </details>
+    <div class="incl"><h3 id="incl-t">Incluido en todas las habitaciones</h3><ul aria-labelledby="incl-t"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.3" r=".9" fill="currentColor" stroke="none"/></svg><span>Wifi</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4.5 12 6.5l2.5-2M9.5 19.5 12 17.5l2.5 2"/></svg><span>Aire acondicionado</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16M6 17a6 6 0 0 1 12 0M12 8.5V7M10.5 7h3M3 20h18"/></svg><span>Room service</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="15" rx="1.5"/><circle cx="11" cy="11.5" r="3"/><path d="M11 8.5v1M17 9.5v4M6 19v1.5M18 19v1.5"/></svg><span>Caja fuerte digital</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/></svg><span>Planta eléctrica</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="10" r="1.8"/><circle cx="10" cy="6.2" r="1.8"/><circle cx="14" cy="6.2" r="1.8"/><circle cx="17.5" cy="10" r="1.8"/><path d="M12 11.5c-2.6 0-5 3.3-5 5.6 0 1.6 1.3 2.4 2.6 2.4 1 0 1.5-.5 2.4-.5s1.4.5 2.4.5c1.3 0 2.6-.8 2.6-2.4 0-2.3-2.4-5.6-5-5.6z"/></svg><span>Mascotas bienvenidas</span></li></ul></div>
+  </div>
+</section>
+
+<!-- ================= VISTA 360 ================= -->
+<section class="pano" id="vista" aria-labelledby="pano-t">
+  <div class="pano-view" id="pano" tabindex="0" role="img" aria-label="Vista de 360 grados de la piscina al atardecer, con la churuata de palma, el edificio de ladrillo y los jardines. Usa las flechas del teclado para girar.">
+    <canvas id="pano-c" aria-hidden="true"></canvas>
+  </div>
+  <p class="pano-tag">Ilustración, no es una foto real</p>
+  <div class="pano-cap">
+    <h2 id="pano-t">Asómate a la piscina</h2>
+    <p class="pano-hint" id="pano-hint"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 12h16M7 9l-3 3 3 3M17 9l3 3-3 3"/></svg><span id="pano-hint-t">Arrastra para mirar alrededor</span></p>
+    <a class="btn light" href="#reservar">Reservar mi estancia</a>
+  </div>
+</section>
+
+<!-- ================= UN DÍA (scrollytelling) ================= -->
+<section class="sec alt" id="un-dia" aria-labelledby="dia-t">
+  <div class="wrap">
+    <div class="sec-head"><div><h2 id="dia-t">Un día en la Casa Grande</h2><p class="lead">Del café de la mañana a la noche junto a la piscina</p></div></div>
+    <div class="day-scroll" id="day-scroll">
+    <div class="day" id="day">
+      <div class="day-pic" aria-hidden="true">
+        <img src="img/fotos/3740-fachada-amanecer.webp" alt="" class="on">
+        <img src="img/fotos/8010-cafe-taza.webp" alt="" loading="lazy">
+        <img src="img/fotos/7710-sombrero-piscina.webp" alt="" loading="lazy">
+        <img src="img/fotos/7552-almuerzo-amigas.webp" alt="" loading="lazy">
+        <img src="img/fotos/4040-churuata-atardecer.webp" alt="" loading="lazy">
+        <img src="img/fotos/4316-fachada-noche.webp" alt="" loading="lazy">
+      </div>
+      <div class="day-panel">
+        <p class="day-hour" id="day-hour">6:30<small>am</small></p>
+        <div class="day-copy" id="day-copy" aria-live="polite">
+          <h3>Despierta con el llano</h3><p>La luz de la mañana entra por el jardín. Las habitaciones de planta baja salen directo a la piscina.</p><a class="link" href="#habitaciones">Ver habitaciones</a>
+        </div>
+        <div class="day-nav">
+          <ol class="day-times" id="day-times" aria-label="Momentos del día"></ol>
+          <p class="day-note">Sigue bajando para avanzar en el día</p>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NOSOTROS ================= -->
+<section class="sec" id="nosotros" aria-labelledby="nos-t">
+  <div class="wrap">
+    <div class="story">
+      <div>
+        <h2 id="nos-t">La Embajada de la Hospitalidad</h2>
+      </div>
+      <div>
+        <p class="manifesto">Somos la Casa Grande: la que recibe y da largas despedidas, donde se celebran uniones, donde te diviertes y descansas. Una casa con espacio para la brisa y la luna llanera.</p>
+        <p class="lead">Estamos en el corazón de Venezuela, donde palpita el llano y corren aguas de nacientes y ríos. Somos la pausa de un viaje o el destino esperado</p>
+        <p style="display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);margin:0"><a class="link" href="nosotros.html">Conoce al equipo y nuestra historia</a><a class="link" href="#un-dia">Ver un día en el hotel</a></p>
+      </div>
+    </div>
+    <div class="story-pics">
+      <figure><div class="ph"><img src="img/fotos/7092-lobby-atrio-lamparas.webp" alt="Atrio del lobby con lámparas colgantes, plantas y la barra de Café Guarapo" loading="lazy"></div><figcaption>El atrio, con la barra de Café Guarapo</figcaption></figure>
+      <figure><div class="ph"><img src="img/fotos/7154-mural-entrada.webp" alt="Mural de cerámica de colores en la entrada del hotel" loading="lazy"></div><figcaption>Mural de la entrada</figcaption></figure>
+      <figure><div class="ph"><img src="img/fotos/7328-recepcion-llave.webp" alt="Recepcionista entregando una llave frente al logo de GEO Inn" loading="lazy"></div><figcaption>Recepción, abierta las 24 horas</figcaption></figure>
+    </div>
+    <div class="practical">
+      <section class="pcard sched" aria-labelledby="hrs-t">
+        <div class="sched-top"><h3 id="hrs-t">Ahora en GEO Inn</h3><span id="now-t"></span></div>
+        <ul class="live" id="live" aria-live="polite"></ul>
+        <div class="stay"><div><span>Llegada desde</span><b>3:00 pm</b></div><div><span>Salida hasta</span><b>1:00 pm</b></div></div>
+      </section>
+      <div class="pcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/></svg><h3>Planta eléctrica</h3><p>Luz y aire acondicionado sin cortes</p></div>
+      <a class="pcard go" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+GEO+Inn+Araure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><h3>Cómo llegar</h3><p>Salida a Barquisimeto, Araure. Abrir en Google Maps</p></a>
+      <a class="pcard go" href="#geoespacios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8M7 9h6M7 12h10"/></svg><h3>Salones Sol, Luna y Tierra</h3><p>Reuniones, bodas y eventos. Ver los espacios</p></a>
+      <div class="pcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="10" r="1.8"/><circle cx="10" cy="6.2" r="1.8"/><circle cx="14" cy="6.2" r="1.8"/><circle cx="17.5" cy="10" r="1.8"/><path d="M12 11.5c-2.6 0-5 3.300-5 5.6 0 1.600 1.300 2.400 2.600 2.400 1 0 1.500-.5 2.400-.5s1.400.5 2.400.5c1.300 0 2.600-.8 2.600-2.400 0-2.300-2.400-5.600-5-5.600z"/></svg><h3>Mascotas bienvenidas</h3><p>Viaja con tu perro o tu gato</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GEOESPACIOS ================= -->
+<section class="sec alt" id="geoespacios" aria-labelledby="geo-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2 id="geo-t">Geoespacios</h2><p class="lead">Para descansar, celebrar y trabajar sin salir del hotel</p></div>
+      <a class="btn line" href="https://wa.me/584245879680?text=Hola%2C%20quiero%20cotizar%20un%20evento">Cotizar un evento</a>
+    </div>
+    <div class="spaces">
+      <ul class="space-list" id="space-list" aria-label="Elegir un espacio"></ul>
+      <figure class="space-view" id="space-view">
+        <figcaption id="space-cap" aria-live="polite"></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FULL DAY + CLUB GEO ================= -->
+<section class="sec dark" id="full-day" aria-labelledby="fd-t">
+  <div class="wrap fd">
+    <figure><div class="ph"><img src="img/fotos/7826-brindis-piscina.webp" alt="Grupo de amigos brindando con cócteles en una mesa junto a la piscina" loading="lazy"></div></figure>
+    <div>
+      <h2 id="fd-t">Un día de piscina sin hospedarte</h2>
+      <p class="lead" style="margin-top:var(--s3)">Cualquier día de la semana, de 9:00 am a 6:00 pm</p>
+      <ul class="plans">
+        <li class="plan"><h3>Full Day Geo</h3><p class="amt">$20<small>por persona</small></p><p>Piscina, un snack (tequeños, hamburguesa o tenders con papas) y una bebida sin alcohol.</p><a class="btn light" href="https://wa.me/584245879680?text=Hola%2C%20quiero%20reservar%20el%20Full%20Day%20Geo">Reservar</a></li>
+        <li class="plan"><h3>Full Day Inn</h3><p class="amt">$8<small>por persona</small></p><p>Solo piscina. Consumo a la carta.</p><a class="btn line" href="https://wa.me/584245879680?text=Hola%2C%20quiero%20reservar%20el%20Full%20Day%20Inn">Reservar</a></li>
+        <li class="plan"><h3>Club GEO</h3><p class="amt">$160<small>3 meses, 2 personas</small></p><p>Gimnasio de lunes a sábado y piscina todos los días, para ti y un invitado.</p><a class="btn line" href="https://wa.me/584245879680?text=Hola%2C%20quiero%20suscribirme%20al%20Club%20GEO">Suscribirme</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESTAURANTE ================= -->
+<section class="sec" id="restaurante" aria-labelledby="rest-t">
+  <div class="wrap rest">
+    <div class="rest-pics">
+      <figure><div class="ph"><img src="img/fotos/4184-restaurante-noche.webp" alt="Restaurant Las Espigas de noche, con lámparas cálidas sobre las mesas" loading="lazy" style="object-position:50% 70%"></div></figure>
+      <figure><div class="ph"><img src="img/fotos/7455-plato-lomito.webp" alt="Lomito con langostinos y ensalada" loading="lazy"></div></figure>
+      <figure><div class="ph"><img src="img/fotos/7229-desayuno-criollo.webp" alt="Desayuno criollo con arepa, huevos, caraotas, tajadas, café y jugo" loading="lazy"></div></figure>
+    </div>
+    <div>
+      <h2 id="rest-t">El sabor de la Casa Grande</h2>
+      <p class="lead" style="margin-top:var(--s3)">Cocina venezolana con productos de nuestra tierra</p>
+      <p class="hours">Abierto todos los días de <strong>6:30 am a 10:30 pm</strong>.</p>
+      <div class="venue"><h3>Restaurant Las Espigas</h3><p class="where">En el atrio, desayuno, almuerzo y cena</p><p>Nuestro comedor familiar. Partimos de ingredientes locales para cocinar platos de aquí y de otras partes.</p><p><a class="link" href="https://www.instagram.com/restaurantlasespigas">Ver el menú en Instagram</a></p></div>
+      <div class="venue"><h3>La Churuata</h3><p class="where">Junto a la piscina</p><p>Cortes a las brasas, snacks y bebidas al aire libre.</p></div>
+      <div class="venue"><h3>Café Guarapo</h3><p class="where">En el lobby</p><p>Café San Salvador, batidos de frutas y cócteles.</p></div>
+      <div class="venue"><h3>Room service y banquetes</h3><p class="where">Todo el día</p><p>Llevamos el menú a tu habitación y diseñamos menús para tus eventos.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALERÍA ================= -->
+<section class="sec alt" id="galeria" aria-labelledby="gal-t">
+  <div class="wrap">
+    <div class="sec-head"><div><h2 id="gal-t">Galería</h2></div><a class="link" href="https://www.instagram.com/hotelgeoinn">Más fotos en @hotelgeoinn</a></div>
+    <div class="gallery">
+      <figure><div class="ph"><img src="img/fotos/3929-puente-fachada.webp" alt="Puente sobre la piscina frente a la fachada de ladrillo" loading="lazy" width="1080" height="1440"></div></figure>
+      <figure><div class="ph"><img src="img/fotos/7290-barra-cafe-guarapo.webp" alt="Barra de Café Guarapo en el lobby" loading="lazy" width="1620" height="1080"></div></figure>
+      <figure><div class="ph"><img src="img/fotos/7316-barista-jugo.webp" alt="Mesonera de Café Guarapo sosteniendo un jugo de naranja" loading="lazy" width="1080" height="1620"></div></figure>
+      <figure><div class="ph"><img src="img/fotos/7115-biblioteca-lobby.webp" alt="Biblioteca del lobby con sillones azules" loading="lazy" width="1620" height="1080"></div></figure>
+      <figure><div class="ph"><img src="img/fotos/4151-piscina-noche.webp" alt="La piscina iluminada de noche frente a la churuata" loading="lazy" width="1080" height="1440"></div></figure>
+      <figure><div class="ph"><img src="img/fotos/7843-coctel-fresa.webp" alt="Cóctel de fresa junto a la piscina" loading="lazy" width="1080" height="1620"></div></figure>
+      <figure><div class="ph"><img src="img/fotos/7465-chef-las-espigas.webp" alt="El chef de Las Espigas con uno de sus platos" loading="lazy" width="1080" height="1620"></div></figure>
+      <figure><div class="ph"><img src="img/fotos/7264-jardin-fachada.webp" alt="Jardín y entrada principal del hotel" loading="lazy" width="1620" height="1080"></div></figure>
+      <figure><div class="ph"><img src="img/fotos/8036-ninas-piscina.webp" alt="Dos niñas sonriendo en la piscina" loading="lazy" width="1620" height="1080"></div></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BLOG ================= -->
+<section class="sec" aria-labelledby="blog-t">
+  <div class="wrap">
+    <div class="sec-head"><div><h2 id="blog-t">Secretos de Portuguesa</h2><p class="lead">Lo que vale la pena ver cerca del hotel</p></div><a class="link" href="https://geoinnhotel.com/news">Todas las notas del blog</a></div>
+    <div class="posts">
+      <a class="post" href="https://geoinnhotel.com/noticias/restaurant-las-espigas-un-paseo-gastronomico-en-el-corazon-de-portuguesa"><div class="ph"><img src="img/restaurant-las-espigas-hotel-geo-inn.webp" alt="" loading="lazy"></div><time datetime="2025-12-20">20 de diciembre de 2025</time><h3>Restaurant Las Espigas: un paseo gastronómico en el corazón de Portuguesa</h3></a>
+      <a class="post" href="https://geoinnhotel.com/noticias/fe-y-arquitectura"><div class="ph"><img src="img/blog-fe-y-arquitectura-paseo-santuario-nacional-virgen-coromoto-1-1.webp" alt="" loading="lazy"></div><time datetime="2025-12-18">18 de diciembre de 2025</time><h3>Fe y arquitectura: guía para visitar el Santuario Nacional de la Virgen de Coromoto</h3></a>
+      <a class="post" href="https://geoinnhotel.com/noticias/el-dorado-de-portuguesa"><div class="ph"><img src="img/campo-de-girasoles-portuguesa-excursion-hotel-geo-inn.webp" alt="" loading="lazy"></div><time datetime="2025-10-15">15 de octubre de 2025</time><h3>El Dorado de Portuguesa: los campos de girasoles en Turén</h3></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec alt" aria-labelledby="faq-t">
+  <div class="wrap faq">
+    <div><h2 id="faq-t">Antes de venir</h2><p class="lead">¿Otra duda? Escríbenos por WhatsApp, respondemos las 24 horas</p></div>
+    <div>
+      <details open><summary>¿A qué hora es la llegada y la salida?</summary><p>Llegada desde las 3:00 pm y salida hasta la 1:00 pm. La llegada temprana y la salida tardía dependen de la disponibilidad y tienen un cargo del 50% de una noche.</p></details>
+      <details><summary>¿Qué métodos de pago aceptan?</summary><p>Efectivo en bolívares, dólares y euros, tarjetas de débito y crédito, pago móvil, transferencias y Zelle. El IVA está incluido; en divisas se suma el 3% de IGTF.</p></details>
+      <details><summary>¿Puedo ir con mi mascota?</summary><p>Sí, aceptamos mascotas con un suplemento. Escríbenos y te damos la tarifa.</p></details>
+      <details><summary>¿Puedo usar la piscina sin hospedarme?</summary><p>Sí, con el Full Day Geo ($20) o el Full Day Inn ($8), de 9:00 am a 6:00 pm, o con la membresía Club GEO.</p></details>
+      <details><summary>¿Tienen habitación accesible?</summary><p>Sí. La habitación doble para personas con movilidad reducida está en planta baja, recibe hasta cuatro huéspedes y tiene ducha accesible para silla de ruedas.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section class="sec dark" id="contacto" aria-labelledby="con-t">
+  <div class="wrap contact">
+    <div>
+      <h2 id="con-t">Te esperamos en la Casa Grande</h2>
+      <p class="lead">Escríbenos por WhatsApp, respondemos las 24 horas</p>
+      <ul class="channels">
+        <li><a href="https://wa.me/584245879680?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Hotel%20GEO%20Inn"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg></span><span><small>WhatsApp, las 24 horas</small><b>+58 424-5879680</b></span><svg class="go" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
+        <li><a href="mailto:hotelgeoinn@gmail.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><span><small>Correo</small><b>hotelgeoinn@gmail.com</b></span><svg class="go" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+GEO+Inn+Araure"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span><small>Av. Vencedores de Araure, salida a Barquisimeto</small><b>Abrir en Google Maps</b></span><svg class="go" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
+      </ul>
+    </div>
+    <form class="msg" id="msg" aria-labelledby="msg-t" novalidate>
+      <h3 id="msg-t">¿En qué te ayudamos?</h3>
+      <fieldset><legend class="sr">Tema</legend><div class="topics"><label><input type="radio" name="tema" value="res" checked><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6.5A2.5 2.5 0 0 1 5.5 9h13a2.5 2.5 0 0 1 2.5 2.5V18M3 15h18M6 9V6.5h4.5V9"/></svg>Reservar</span></label><label><input type="radio" name="tema" value="ev"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Evento</span></label><label><input type="radio" name="tema" value="fd"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Full Day</span></label><label><input type="radio" name="tema" value="otro"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Otra</span></label></div></fieldset>
+      <div class="rows">
+        <div class="when r3" data-for="res"><div class="f"><span class="fl" id="c-in-l">Llegada</span><button type="button" class="fv" id="c-in-b" aria-labelledby="c-in-l c-in-b"></button><input type="hidden" id="c-in"></div><div class="f"><span class="fl" id="c-out-l">Salida</span><button type="button" class="fv" id="c-out-b" aria-labelledby="c-out-l c-out-b"></button><input type="hidden" id="c-out"></div></div>
+        <div class="when r3" data-for="ev fd" hidden><div class="f"><span class="fl" id="c-d-l">Fecha</span><button type="button" class="fv" id="c-d-b" aria-labelledby="c-d-l c-d-b"></button><input type="hidden" id="c-d"></div></div>
+        <div class="when pax" data-for="res ev fd"><div class="f"><label id="c-p-l">Personas</label><div class="step" role="group" aria-labelledby="c-p-l"><button type="button" data-d="-1" aria-label="Una persona menos">−</button><output id="c-p" aria-live="polite">2</output><button type="button" data-d="1" aria-label="Una persona más">+</button></div></div></div>
+        <div class="when" data-for="otro" hidden><div class="f"><label for="c-m">Tu consulta</label><textarea id="c-m" rows="2" placeholder="Cuéntanos en una línea"></textarea></div></div>
+        <div class="r2"><div class="f"><label for="c-n">Nombre</label><input id="c-n" autocomplete="name" placeholder="Tu nombre" aria-describedby="c-n-e"></div><div class="f"><label for="c-t">WhatsApp</label><input id="c-t" type="tel" inputmode="tel" autocomplete="tel" placeholder="0412 000 0000" aria-describedby="c-n-e"></div></div>
+        <p class="err" id="c-n-e" hidden>Escribe tu nombre y tu WhatsApp para responderte</p>
+      </div>
+      <div class="send"><button class="btn" type="submit">Enviar por WhatsApp</button><a class="btn line mail" id="c-mail" href="mailto:hotelgeoinn@gmail.com">Enviar por correo</a></div>
+      <p class="fine">Respondemos en minutos. Al enviarlo aceptas la <a href="https://geoinnhotel.com/politicas-de-privacidad">política de privacidad</a></p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= ALIADOS ================= -->
+<section class="allies" aria-labelledby="ali-t">
+  <div class="wrap">
+    <p id="ali-t">Marcas aliadas dentro de la Casa Grande</p>
+    <ul>
+      <li><img src="img/cafe-guarapo.webp" alt="Café Guarapo Lobby Bar" loading="lazy"></li>
+      <li><img src="img/las-espigas-resize.webp" alt="Restaurant Las Espigas" loading="lazy"></li>
+      <li><img src="img/soguero-bar.webp" alt="Soguero Bar &amp; Grill" loading="lazy"></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><img class="foot-logo" src="img/geo-inn-horizontal-blanco.webp" alt="Hotel GEO Inn" width="459" height="160" loading="lazy"><p>La Embajada de la Hospitalidad.<br>Donde los sueños se pueden tocar.</p></div>
+      <nav aria-labelledby="f1"><h2 id="f1">Explora</h2><ul><li><a href="#nosotros">Nosotros</a></li><li><a href="#habitaciones">Habitaciones</a></li><li><a href="#geoespacios">Geoespacios</a></li><li><a href="#restaurante">Restaurante</a></li><li><a href="#galeria">Galería</a></li><li><a href="#contacto">Contacto</a></li></ul></nav>
+      <nav aria-labelledby="f2"><h2 id="f2">Información</h2><ul><li><a href="https://geoinnhotel.com/news">Blog</a></li><li><a href="https://geoinnhotel.com/terminos-y-condiciones">Términos y condiciones</a></li></ul></nav>
+      <div><h2>Ofertas en tu correo</h2><p>Te avisamos de tarifas especiales y eventos. Un correo al mes.</p><form class="news" id="news"><input type="email" placeholder="Tu correo" aria-label="Tu correo" required autocomplete="email"><button class="btn light" type="submit">Suscribirme</button></form><p id="news-ok" hidden style="margin-top:var(--s1);color:#fff">Listo. En el prototipo no se envía nada.</p></div>
+    </div>
+    <section class="wx" aria-labelledby="wx-t">
+      <div class="wx-now"><p class="wx-place" id="wx-t">El clima en Araure, Portuguesa</p><span id="wx-icon"></span><b id="wx-temp">--°C</b><small id="wx-desc">Cargando</small></div>
+      <ol class="wx-days" id="wx-days" aria-label="Pronóstico de 7 días"></ol>
+      <p class="wx-note" id="wx-note" hidden></p>
+    </section>
+    <div class="legal"><span>© GEO Inn, Hotel Las Villas, C.A. RIF J-31710345-9. Todos los derechos reservados.</span>
+      <div class="legal-r">
+      <ul class="social"><li><a href="https://www.instagram.com/hotelgeoinn" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></a></li><li><a href="https://wa.me/584245879680" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg></a></li><li><a href="https://www.facebook.com/hotelgeoinn/" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg></a></li></ul></div>
+    </div>
+  </div>
+</footer>
+
+<div class="bookbar" id="bookbar" aria-hidden="true"><p><span>Desde</span> <b>$100</b> <span>por noche</span></p><a class="btn" href="#reservar" tabindex="-1">Reservar</a></div>
+<p class="proto" role="note">Prototipo con fotos de prueba sin editar</p>
+<a class="wa" href="https://wa.me/584245879680?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Hotel%20GEO%20Inn" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+<script src="js/calendario.js"></script>
+<script>
+{
+/* ---------- Un día: tarjeta fija que avanza con el scroll ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY = [
+  {t:'6:30', a:'am', h:'Despierta con el llano', p:'La luz de la mañana entra por el jardín. Las habitaciones de planta baja salen directo a la piscina.', l:'Ver habitaciones', u:'#habitaciones'},
+  {t:'8:00', a:'am', h:'Un café en Guarapo', p:'La barra del lobby sirve Café San Salvador, batidos de frutas y el desayuno criollo de Las Espigas.', l:'Ver restaurante', u:'#restaurante'},
+  {t:'11:00', a:'am', h:'Piscina y solárium', p:'Todo hospedaje incluye piscina y gimnasio. Si no te hospedas, el Full Day te abre la puerta de 9:00 am a 6:00 pm.', l:'Ver Full Day', u:'#full-day'},
+  {t:'1:00', a:'pm', h:'Almuerzo en Las Espigas', p:'Cocina venezolana con ingredientes de la región, en el comedor del atrio rodeado de plantas.', l:'Ver Las Espigas', u:'#restaurante'},
+  {t:'6:00', a:'pm', h:'Atardecer en la churuata', p:'Cortes a las brasas, snacks y bebidas junto al agua, bajo el techo de palma.', l:'Ver la churuata', u:'#geoespacios'},
+  {t:'9:00', a:'pm', h:'La Casa Grande de noche', p:'Room service hasta tu puerta y el silencio del llano. Donde los sueños se pueden tocar.', l:'Reservar mi estancia', u:'#reservar', btn:true}
+];
+const dayBox = document.getElementById('day');
+const frames = [...dayBox.querySelectorAll('.day-pic img')];
+const hour = document.getElementById('day-hour');
+const copy = document.getElementById('day-copy');
+const times = document.getElementById('day-times');
+times.innerHTML = DAY.map((d, k) => `<li><button type="button" data-i="${k}">${d.t}<span> ${d.a}</span></button></li>`).join('');
+const tBtns = [...times.querySelectorAll('button')];
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const wrap = document.getElementById('day-scroll');
+let cur = -1;
+const show = i => {
+  if (i === cur) return; cur = i;
+  const d = DAY[cur];
+  frames.forEach((f, k) => f.classList.toggle('on', k === cur));
+  tBtns.forEach((b, k) => { b.classList.toggle('done', k < cur); b.setAttribute('aria-current', k === cur); if (k !== cur) b.style.removeProperty('--p'); });
+  hour.innerHTML = `${d.t}<small>${d.a}</small>`;
+  copy.classList.add('out');
+  setTimeout(() => {
+    copy.innerHTML = `<h3>${esc(d.h)}</h3><p>${esc(d.p)}</p><a class="${d.btn ? 'btn light' : 'link'}" href="${d.u}">${esc(d.l)}</a>`;
+    copy.classList.remove('out');
+  }, still ? 0 : 180);
+};
+/* el avance del día sigue al scroll: cada hora ocupa un tramo igual */
+const onDay = () => {
+  const r = wrap.getBoundingClientRect(), len = Math.max(wrap.offsetHeight - dayBox.offsetHeight, 1);
+  const stick = parseFloat(getComputedStyle(dayBox).top) || 0;
+  const p = Math.min(Math.max((stick - r.top) / len, 0), .9999);
+  const i = Math.floor(p * DAY.length), f = p * DAY.length - i;
+  show(i);
+  tBtns[i].style.setProperty('--p', (f * 100).toFixed(1) + '%');
+};
+let dayTick = false;
+addEventListener('scroll', () => { if (!dayTick) { dayTick = true; requestAnimationFrame(() => { onDay(); dayTick = false; }); } }, {passive: true});
+addEventListener('resize', onDay);
+times.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const r = wrap.getBoundingClientRect(), len = wrap.offsetHeight - dayBox.offsetHeight, stick = parseFloat(getComputedStyle(dayBox).top) || 0;
+  scrollTo({top: scrollY + r.top - stick + len * ((+b.dataset.i + .15) / DAY.length), behavior: still ? 'auto' : 'smooth'});
+});
+show(0); onDay();
+
+/* ---------- Geoespacios: imagen destacada + miniaturas ---------- */
+const SPACES = [
+  {n:'Piscina y solárium', img:'fotos/3746-piscina-churuata-manana', alt:'Piscina con tumbonas y la churuata de palma al fondo', d:'Aguas cristalinas, espejos de agua para grandes y pequeños, y tumbonas bajo el sol llanero.'},
+  {n:'Salones Sol, Luna y Tierra', img:'fotos/6994-salon-montaje-escuela', alt:'Salón de eventos montado con mesas y sillas', d:'Reuniones, bodas y eventos corporativos, con coffee break, buffet y planta eléctrica.'},
+  {n:'La churuata', img:'fotos/4026-churuata-palmera', alt:'La churuata junto a la piscina', d:'Parrilla, snacks y bebidas al aire libre, junto a la piscina.'},
+  {n:'GEO Gym', img:'gimnasio-gym-hotel-geo-inn-araure', alt:'Máquinas del GEO Gym', d:'Climatizado e incluido para huéspedes.'},
+  {n:'Parque infantil', img:'parque-infaltil-hotel-geo-inn-1', alt:'Parque infantil rodeado de vegetación', d:'Columpios y toboganes entre los árboles.'}
+];
+const sList = document.getElementById('space-list');
+const sView = document.getElementById('space-view');
+const sCap = document.getElementById('space-cap');
+sList.innerHTML = SPACES.map((x, k) => `<li><button type="button" data-i="${k}" aria-pressed="${k === 0}"><img src="img/${x.img}.webp" alt="" loading="lazy"><span>${esc(x.n)}</span></button></li>`).join('');
+sView.insertAdjacentHTML('afterbegin', SPACES.map((x, k) => `<img src="img/${x.img}.webp" alt="${esc(x.alt)}"${k ? ' loading="lazy"' : ' class="on"'}>`).join(''));
+const sImgs = [...sView.querySelectorAll('img')];
+const sBtns = [...sList.querySelectorAll('button')];
+const showSpace = i => {
+  sImgs.forEach((im, k) => im.classList.toggle('on', k === i));
+  sBtns.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  sCap.innerHTML = `<h3>${esc(SPACES[i].n)}</h3><p>${esc(SPACES[i].d)}</p>`;
+};
+sList.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showSpace(+b.dataset.i); });
+showSpace(0);
+
+/* ---------- Habitaciones ---------- */
+const ROOMS = [
+  {n:'King, planta baja', img:'habitacion-king-planta-baja-geo-inn-1-1', d:'Cama King con salida directa a la piscina. Para parejas.', p:110, cap:2, pb:true, tag:'Salida a la piscina', m:['2 personas','Cama King','Smart TV'], u:'habitacion-king-1-planta-baja'},
+  {n:'Doble, planta baja', img:'habitacion-doble-planta-baja-geo-inn-1-1', d:'Dos camas, cocineta y salida a la piscina. Para familias.', p:130, cap:4, pb:true, tag:'Salida a la piscina', m:['4 personas','Cocineta','2 camas'], u:'habitacion-doble-planta-baja'},
+  {n:'Confort', img:'habitacion-confort-geo-inn-4-1', d:'Lencería premium, sillón de lectura y hamaca. Para aniversarios y viajes de trabajo.', p:150, cap:2, pb:false, tag:'La más amplia', m:['2 personas','Smart TV 50"','Minibar'], u:'luxury-suite'},
+  {n:'Doble accesible', img:'habitacion-doble-planta-baja-geo-inn-1-1', d:'En planta baja, con ducha accesible para silla de ruedas.', p:130, cap:4, pb:true, tag:'Accesible', m:['4 personas','Planta baja','Ducha accesible'], u:'habitacion-doble-para-pmr'},
+  {n:'Doble, 2do y 3er piso', img:'habitacion-doble-2do-y-3er-piso-geo-inn-1', d:'Dos camas y cocineta, con vista al jardín.', p:120, cap:4, pb:false, tag:'Vista al jardín', m:['4 personas','Cocineta','2 camas'], u:'habitacion-doble'},
+  {n:'King, 2do y 3er piso', img:'habitacion-king-2do-y-3er-psio-geo-inn-2-1', d:'Cama King para parejas o viajeros solos.', p:100, cap:2, pb:false, tag:'Mejor precio', m:['2 personas','Cama King','Smart TV'], u:'habitacion-king'}
+];
+const rail = document.getElementById('rail');
+rail.innerHTML = ROOMS.map(r => `<a class="room" data-cap="${r.cap}" data-pb="${r.pb}" href="https://geoinnhotel.com/habitaciones/${r.u}"><div class="ph"><img src="img/${r.img}.webp" alt="" loading="lazy"><p class="tag">${esc(r.tag)}</p></div><div class="body"><h3>${esc(r.n)}</h3><p>${esc(r.d)}</p></div><ul class="meta">${r.m.map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="price"><span>Desde <b>$${r.p}</b> / noche</span><span class="link">Ver<span class="more"> habitación</span></span></div></a>`).join('');
+document.getElementById('chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+  const f = b.dataset.f;
+  rail.querySelectorAll('.room').forEach(r => r.hidden = !(f === 'all' || (f === 'pb' && r.dataset.pb === 'true') || r.dataset.cap === f));
+  rail.scrollTo({left: 0, behavior: 'smooth'});
+});
+const page = dir => rail.scrollBy({left: dir * rail.clientWidth * .9, behavior: 'smooth'});
+document.getElementById('prev').addEventListener('click', () => page(-1));
+document.getElementById('next').addEventListener('click', () => page(1));
+rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight') page(1); if (e.key === 'ArrowLeft') page(-1); });
+
+/* ---------- Ahora en GEO Inn (hora de Araure) ---------- */
+{
+  const PLACES = [
+    {n:'Restaurante Las Espigas', o:6.5, c:22.5},
+    {n:'Full Day en la piscina', o:9, c:18},
+    {n:'Recepción', o:0, c:24}
+  ];
+  const fmt = h => { const H = Math.floor(h) % 24, M = Math.round((h % 1) * 60); return `${H % 12 || 12}:${String(M).padStart(2,'0')} ${H < 12 ? 'am' : 'pm'}`; };
+  const tick = () => {
+    const parts = new Intl.DateTimeFormat('en-US', {timeZone:'America/Caracas', hour:'numeric', minute:'numeric', hourCycle:'h23'}).formatToParts(new Date());
+    const h = +parts.find(x => x.type === 'hour').value, m = +parts.find(x => x.type === 'minute').value, now = h + m / 60;
+    document.getElementById('now-t').textContent = fmt(now) + ' en Araure';
+    document.getElementById('live').innerHTML = PLACES.map(x => {
+      const open = now >= x.o && now < x.c, all = x.o === 0 && x.c === 24;
+      const st = all ? 'Abierto 24 horas' : open ? 'Abierto' : 'Cerrado';
+      const nx = all ? '' : open ? `Cierra a las ${fmt(x.c)}` : `Abre a las ${fmt(x.o)}`;
+      return `<li class="${open ? 'open' : ''}"><i aria-hidden="true"></i><span><b>${x.n}</b>${nx ? `<small>${nx}</small>` : ''}</span><em>${st}</em></li>`;
+    }).join('');
+  };
+  tick(); setInterval(tick, 60000);
+}
+
+/* ---------- Comparador ---------- */
+document.getElementById('cmp').innerHTML = [...ROOMS].sort((a, b) => a.p - b.p).map(r => `<tr><td><a href="https://geoinnhotel.com/habitaciones/${r.u}">${esc(r.n)}</a></td><td>${r.cap}</td><td>${r.pb ? 'Sí' : 'No'}</td><td><b>$${r.p}</b></td></tr>`).join('');
+
+/* ---------- Barra de reserva en el teléfono ---------- */
+const bar = document.getElementById('bookbar');
+const hide = new Set();
+const barIO = new IntersectionObserver(es => {
+  es.forEach(e => e.isIntersecting ? hide.add(e.target) : hide.delete(e.target));
+  const on = hide.size === 0;
+  bar.classList.toggle('on', on); document.body.classList.toggle('bar-on', on);
+  bar.setAttribute('aria-hidden', !on); bar.querySelector('a').tabIndex = on ? 0 : -1;
+}, {threshold: 0});
+['.hero', '#contacto', '.foot'].forEach(q => { const el = document.querySelector(q); if (el) barIO.observe(el); });
+
+/* ---------- Vista 360 (WebGL propio, sin librerías) ---------- */
+{
+  const view = document.getElementById('pano');
+  const cv = document.getElementById('pano-c');
+  const hint = document.getElementById('pano-hint');
+  const touch = matchMedia('(pointer:coarse)').matches;
+  if (touch) document.getElementById('pano-hint-t').textContent = 'Desliza o mueve tu teléfono';
+  const SRC = innerWidth > 900 ? 'img/panorama-piscina-atardecer.webp' : 'img/panorama-piscina-atardecer-3k.webp';
+  const IMG_RATIO = 1074 / 4096;                 /* alto / ancho de la panorámica */
+  const HALF_H = Math.PI * IMG_RATIO;           /* medio alto del cilindro con radio 1 */
+  const MAX_V = Math.atan(HALF_H);              /* ángulo vertical máximo visible */
+  const D = Math.PI / 180;
+  let yaw = 0, pitch = 0, vYaw = 0, fovY = 60 * D, gl = null, prog = null, loc = {}, ready = false, dirty = true, visible = false;
+  let idleSince = 0, touched = false, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let gyro = null, g0 = null;
+
+  const fit = () => {
+    const w = view.clientWidth, h = view.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    const asp = w / h;
+    /* campo de visión: 94° en horizontal en pantallas anchas y 80° en el teléfono, sin pasar del alto de la imagen */
+    fovY = Math.min(2 * Math.atan(Math.tan((asp > 1.2 ? 47 : 40) * D) / asp), 2 * MAX_V - 6 * D);
+    if (gl) gl.viewport(0, 0, cv.width, cv.height);
+    dirty = true;
+  };
+  const clampPitch = () => { const m = MAX_V - fovY / 2 - 1 * D; pitch = Math.max(-m, Math.min(m, pitch)); };
+
+  const VS = 'attribute vec2 p;varying vec2 q;void main(){q=p;gl_Position=vec4(p,0.,1.);}';
+  const FS = `precision highp float;varying vec2 q;uniform sampler2D t;uniform float yaw,pitch,tf,asp,hh;
+  void main(){
+    vec3 d=normalize(vec3(q.x*tf*asp,q.y*tf,-1.));
+    float cp=cos(pitch),sp=sin(pitch);d=vec3(d.x,d.y*cp+d.z*sp,-d.y*sp+d.z*cp);
+    float cy=cos(yaw),sy=sin(yaw);d=vec3(d.x*cy+d.z*sy,d.y,-d.x*sy+d.z*cy);
+    float th=atan(d.x,-d.z);float h=d.y/length(d.xz);
+    vec2 uv=vec2(fract(th/6.2831853+.5),.5-h/(2.*hh));
+    gl_FragColor=texture2D(t,uv);
+  }`;
+  const initGL = img => {
+    gl = cv.getContext('webgl', {antialias: false, alpha: false});
+    if (!gl || Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), 99999) < img.width) { gl = null; return false; }
+    const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { gl = null; return false; }
+    gl.useProgram(prog);
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+    const a = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    ['yaw','pitch','tf','asp','hh'].forEach(k => loc[k] = gl.getUniformLocation(prog, k));
+    view.classList.add('gl');
+    return true;
+  };
+  const draw = () => {
+    if (gl) {
+      const m = MAX_V - fovY / 2 - 1 * D, pt = Math.max(-m, Math.min(m, pitch + gp));
+      gl.uniform1f(loc.yaw, yaw + gy); gl.uniform1f(loc.pitch, pt); gl.uniform1f(loc.tf, Math.tan(fovY / 2));
+      gl.uniform1f(loc.asp, cv.width / cv.height); gl.uniform1f(loc.hh, HALF_H);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    } else {
+      /* sin WebGL: la imagen se desplaza de lado */
+      const w = view.clientHeight / IMG_RATIO;
+      view.style.backgroundPosition = `${(-(yaw + gy) / (2 * Math.PI)) * w}px 50%`;
+    }
+  };
+  let last = 0;
+  const loop = now => {
+    const dt = Math.min((now - (last || now)) / 1000, .05); last = now;
+    if (!drag) {
+      if (Math.abs(vYaw) > 1e-4) { yaw += vYaw * dt; vYaw *= Math.pow(.04, dt); dirty = true; }
+      else if (!still && !gyro && now - idleSince > (touched ? 7000 : 0)) { yaw += 2.2 * D * dt; dirty = true; }
+    }
+    if (dirty && ready) { draw(); dirty = false; }
+    if (visible) requestAnimationFrame(loop); else last = 0;
+  };
+  const start = () => { if (visible) return; visible = true; requestAnimationFrame(loop); };
+
+  /* arrastre con dedo o mouse */
+  let drag = false, px = 0, py = 0, lt = 0, id = null;
+  const first = () => {
+    if (touched) return; touched = true; hint.classList.add('gone');
+    /* iPhone pide permiso para el giroscopio desde un toque */
+    const DOE = window.DeviceOrientationEvent;
+    if (touch && DOE && typeof DOE.requestPermission === 'function') DOE.requestPermission().then(r => { if (r === 'granted') listenGyro(); }).catch(() => {});
+    else if (touch && DOE) listenGyro();
+  };
+  view.addEventListener('pointerdown', e => { drag = true; id = e.pointerId; px = e.clientX; py = e.clientY; lt = performance.now(); vYaw = 0; first(); });
+  view.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== id) return;
+    const k = fovY / view.clientHeight, now = performance.now();
+    const dx = e.clientX - px, dy = e.clientY - py;
+    yaw -= dx * k; if (e.pointerType === 'mouse') { pitch += dy * k; clampPitch(); }
+    vYaw = -dx * k / Math.max((now - lt) / 1000, .008);
+    px = e.clientX; py = e.clientY; lt = now; dirty = true;
+    if (e.pointerType === 'mouse' && !view.hasPointerCapture(id)) view.setPointerCapture(id);
+  });
+  const end = () => { if (!drag) return; drag = false; idleSince = performance.now(); if (performance.now() - lt > 80) vYaw = 0; vYaw = Math.max(-4, Math.min(4, vYaw)); };
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => view.addEventListener(t, end));
+  view.addEventListener('keydown', e => {
+    const m = {ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,1], ArrowDown:[0,-1]}[e.key]; if (!m) return;
+    e.preventDefault(); first(); yaw += m[0] * 8 * D; pitch += m[1] * 4 * D; clampPitch(); idleSince = performance.now(); dirty = true;
+  });
+
+  /* giroscopio: girar el teléfono suma su giro al del dedo */
+  let gy = 0, gp = 0;
+  const listenGyro = () => addEventListener('deviceorientation', e => {
+    if (e.alpha == null || e.beta == null) return;
+    if (!g0) g0 = {a: e.alpha, b: e.beta};
+    gyro = true;
+    let da = e.alpha - g0.a; if (da > 180) da -= 360; if (da < -180) da += 360;
+    gy = -da * D; gp = Math.max(-30, Math.min(30, e.beta - g0.b)) * D * .8; dirty = true;
+  });
+
+  const panoIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { start(); if (!ready) load(); } else visible = false; }), {rootMargin: '200px'});
+  let loading = false;
+  const load = () => {
+    if (loading) return; loading = true;
+    const img = new Image(); img.decoding = 'async';
+    img.onload = () => { try { initGL(img); } catch (err) { gl = null; } fit(); ready = true; dirty = true; };
+    img.onerror = () => { ready = true; };
+    img.src = SRC;
+  };
+  addEventListener('resize', fit);
+  fit(); panoIO.observe(view);
+}
+
+/* ---------- Header, menú y submenú ---------- */
+const head = document.querySelector('.head');
+const onScroll = () => { const on = scrollY > innerHeight * .5; head.classList.toggle('solid', on); head.classList.toggle('slim', on && !document.body.classList.contains('menu')); if (!on) head.classList.remove('open'); };
+head.addEventListener('click', e => { if (head.classList.contains('slim') && !head.classList.contains('open') && matchMedia('(hover:none)').matches && e.target.closest('.nav')) { e.preventDefault(); head.classList.add('open'); } });
+document.addEventListener('click', e => { if (!head.contains(e.target)) head.classList.remove('open'); });
+addEventListener('scroll', onScroll, {passive: true}); onScroll();
+const mb = document.getElementById('menu-btn');
+const setMenu = o => { document.body.classList.toggle('menu', o); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Cerrar' : 'Menú'; onScroll(); };
+mb.addEventListener('click', () => setMenu(!document.body.classList.contains('menu')));
+document.getElementById('nav').addEventListener('click', e => { if (e.target.closest('a')) { setMenu(false); setSub(false); } });
+const sub = document.getElementById('sub'), sb = sub.querySelector('button');
+const setSub = o => { sub.dataset.open = o; sb.setAttribute('aria-expanded', o); };
+sb.addEventListener('click', () => setSub(sub.dataset.open !== 'true'));
+document.addEventListener('click', e => { if (!sub.contains(e.target)) setSub(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (sub.dataset.open === 'true') { setSub(false); sb.focus(); } else if (document.body.classList.contains('menu')) { setMenu(false); mb.focus(); } } });
+
+/* ---------- Buscador: enlaza al sistema de reservas actual (GET) ---------- */
+const bin = document.getElementById('b-in'), bout = document.getElementById('b-out');
+const t0 = new Date(); t0.setDate(t0.getDate() + 7); const t1 = new Date(t0); t1.setDate(t1.getDate() + 2);
+bin.value = GeoCal.iso(t0); bout.value = GeoCal.iso(t1);
+const dmy = v => v.split('-').reverse().join('-');
+const bookNote = document.getElementById('book-note'), bookBase = bookNote.textContent;
+const bookCal = GeoCal.attach({mode:'range', fields:[document.getElementById('b-in-b'), document.getElementById('b-out-b')], inputs:[bin, bout], wrap:document.getElementById('reservar'), place:'up',
+  onChange: () => { const d = bin.value && bout.value ? GeoCal.noches(bin.value, bout.value) : 0; bookNote.textContent = (d > 0 ? `${d} ${d === 1 ? 'noche' : 'noches'}. ` : '') + bookBase; }});
+{
+  const g = document.getElementById('b-g'), pop = document.getElementById('b-pop'), n = {ad:2, ch:0}, lim = {ad:[1,6], ch:[0,4]};
+  const label = () => { g.textContent = `${n.ad} ${n.ad === 1 ? 'adulto' : 'adultos'}${n.ch ? `, ${n.ch} ${n.ch === 1 ? 'niño' : 'niños'}` : ''}`; };
+  const open = o => { pop.hidden = !o; g.setAttribute('aria-expanded', o); if (!o && !document.querySelector('.cal-pop:not([hidden])')) document.body.classList.remove('sheet'); };
+  g.addEventListener('click', e => { e.stopPropagation(); GeoCal.cerrarTodo(); const o = pop.hidden; (matchMedia('(max-width:760px)').matches ? document.body : g.parentElement).append(pop); open(o); document.body.classList.toggle('sheet', o && matchMedia('(max-width:760px)').matches); });
+  document.addEventListener('geocal-open', () => open(false));
+  pop.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('pop-ok')) { open(false); g.focus(); return; }
+    const k = b.dataset.k; n[k] = Math.min(lim[k][1], Math.max(lim[k][0], n[k] + +b.dataset.d)); document.getElementById('b-' + k).value = n[k]; document.getElementById('b-' + k + '-o').textContent = n[k]; label(); });
+  document.addEventListener('click', e => { if (!e.target.closest('.guests') && !pop.contains(e.target)) open(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { open(false); g.focus(); } });
+}
+document.getElementById('reservar').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!bin.value || !bout.value) { document.getElementById(bin.value ? 'b-out-b' : 'b-in-b').click(); return; }
+  const q = new URLSearchParams({start_date: dmy(bin.value), end_date: dmy(bout.value), adults: document.getElementById('b-ad').value, children: document.getElementById('b-ch').value, rooms: 1});
+  const note = document.getElementById('book-note');
+  note.textContent = '';
+  const a = document.createElement('a');
+  a.href = 'https://geoinnhotel.com/reservation/rooms?' + q;
+  a.textContent = 'Abrir las habitaciones disponibles en el sistema de reservas';
+  note.append(a); a.focus();
+});
+
+/* ---------- Etiqueta de prototipo: se oculta sobre el hero y el footer ---------- */
+const proto = document.querySelector('.proto');
+const over = new Set();
+const watch = (el, opts) => new IntersectionObserver(es => { es.forEach(x => x.isIntersecting ? over.add(x.target) : over.delete(x.target)); proto.style.opacity = over.size ? 0 : 1; }, opts).observe(el);
+watch(document.querySelector('.foot'));
+
+/* ---------- Formulario corto: arma el mensaje y abre WhatsApp ---------- */
+const msg = document.getElementById('msg');
+{
+  const $ = id => document.getElementById(id);
+  const TEMA = {res:'Reservar una habitación', ev:'Un evento o salón', fd:'Full Day', otro:'Otra consulta'};
+  const tema = () => msg.querySelector('input[name=tema]:checked').value;
+  const syncTema = () => { const t = tema(); msg.dataset.t = t; msg.querySelectorAll('.when').forEach(w => w.hidden = !w.dataset.for.split(' ').includes(t)); };
+  msg.addEventListener('change', e => { if (e.target.name === 'tema') syncTema(); });
+  syncTema();
+  let pax = 2;
+  msg.querySelector('.step').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pax = Math.min(300, Math.max(1, pax + +b.dataset.d)); $('c-p').textContent = pax; });
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  GeoCal.attach({mode:'range', fields:[$('c-in-b'), $('c-out-b')], inputs:[$('c-in'), $('c-out')], wrap:$('c-in-b').parentElement, place:'down', months:1});
+  GeoCal.attach({mode:'single', fields:[$('c-d-b')], inputs:[$('c-d')], wrap:$('c-d-b').parentElement, place:'down', months:1});
+  const nice = v => v ? new Date(v + 'T12:00').toLocaleDateString('es-VE', {day:'numeric', month:'long'}) : '';
+  const text = () => {
+    const k = tema(), n = $('c-n').value.trim(), t = $('c-t').value.trim();
+    const l = [`Hola, soy ${n || '(nombre)'}. Escribo por: ${TEMA[k]}.`];
+    if (k === 'res' && $('c-in').value) l.push(`Fechas: del ${nice($('c-in').value)} al ${nice($('c-out').value)}.`);
+    if ((k === 'ev' || k === 'fd') && $('c-d').value) l.push(`Fecha: ${nice($('c-d').value)}.`);
+    if (k !== 'otro') l.push(`Personas: ${pax}.`);
+    if (k === 'otro' && $('c-m').value.trim()) l.push($('c-m').value.trim());
+    if (t) l.push(`Mi WhatsApp: ${t}.`);
+    return l.join('\n');
+  };
+  $('c-mail').addEventListener('click', () => { $('c-mail').href = 'mailto:hotelgeoinn@gmail.com?subject=' + encodeURIComponent('Consulta web: ' + TEMA[tema()]) + '&body=' + encodeURIComponent(text()); });
+  msg.addEventListener('submit', e => {
+    e.preventDefault();
+    const bn = !$('c-n').value.trim(), bt = !$('c-t').value.trim();
+    $('c-n').setAttribute('aria-invalid', bn); $('c-t').setAttribute('aria-invalid', bt); $('c-n-e').hidden = !(bn || bt);
+    if (bn) return $('c-n').focus(); if (bt) return $('c-t').focus();
+    const btn = msg.querySelector('.send .btn');
+    window.open('https://wa.me/584245879680?text=' + encodeURIComponent(text()), '_blank', 'noopener');
+    btn.textContent = 'Abriendo WhatsApp'; setTimeout(() => btn.textContent = 'Enviar por WhatsApp', 2500);
+  });
+}
+
+
+document.getElementById('news').addEventListener('submit', e => { e.preventDefault(); document.getElementById('news-ok').hidden = false; });
+}
+document.querySelectorAll('.lsw').forEach(w => w.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); w.dataset.l = a.lang; w.querySelectorAll('a').forEach(x => x.setAttribute('aria-current', x === a)); }));
+</script>
+<script src="js/clima.js" defer></script>
+</body>
+</html>
