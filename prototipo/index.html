@@ -11,484 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="img/icono-geo-inn.webp" type="image/webp">
-<style>
-/* =====================================================================
-   Hotel GEO Inn · Prototipo 2 (QA de diseño, 18 dic. 2026)
-
-   IDEA     La Casa Grande se cuenta con fotos reales, no con adornos.
-            Lo memorable es una sola cosa: "Un día en la Casa Grande".
-            Todo lo demás es silencioso, ordenado y legible.
-   COLOR    Marca GEO Inn: pino #274948 (primario), pino oscuro #1a3433,
-            hoja #076324 (solo enlaces y foco), tinta #101010,
-            gris texto #4a4a4a, línea #e1e1e1, papel #ffffff / #f3f4f2.
-   TIPO     Readex Pro, una sola familia, tres pesos:
-            300 titulares grandes · 400 texto · 500 h3, botones y etiquetas.
-            Escala de cuarta justa (×1.333) sobre 17 px.
-   ESPACIO  Base 8 px. Secciones con el mismo ritmo vertical.
-   FORMAS   Fotos con esquinas de 4 px; controles de 6 px. Sin píldoras,
-            sin sombras decorativas, sin iconos dentro de los botones.
-   ===================================================================== */
-:root{
-  color-scheme:light;
-  --pino:#274948;--pino-2:#1a3433;--pino-3:#30595a;--hoja:#076324;
-  --tinta:#101010;--gris:#4a4a4a;--gris-2:#6b6b6b;--linea:#e1e1e1;
-  --papel:#fff;--papel-2:#f3f4f2;
-  --claro:#e9efed;--claro-2:#b9cbc7;   /* texto sobre pino */
-  /* escala tipográfica */
-  --fs-xs:.8125rem;  /* 13.8 */
-  --fs-s:.9375rem;   /* 15.9 */
-  --fs-b:1.0625rem;  /* 17 */
-  --fs-l:1.3125rem;  /* 21 */
-  --fs-h3:1.5rem;    /* 24 */
-  --fs-h2:clamp(2rem,1.2rem + 2.6vw,3.125rem);   /* 32 → 50 */
-  --fs-h1:clamp(2.75rem,1.4rem + 4.6vw,5rem);    /* 44 → 80 */
-  --fs-big:clamp(1.5rem,1rem + 1.6vw,2.25rem);   /* 24 → 36, párrafo manifiesto */
-  /* espacio */
-  --s1:.5rem;--s2:1rem;--s3:1.5rem;--s4:2.5rem;--s5:4rem;--s6:clamp(4.5rem,3rem + 5vw,8rem);
-  --gut:max(5vw,20px);
-  --r:4px;--r-ui:6px;--head:72px;
-}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head) + 16px);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--papel);color:var(--tinta);font:400 var(--fs-b)/1.6 "Readex Pro",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-img,svg{display:block;max-width:100%}
-a{color:inherit}
-p{margin:0 0 var(--s2)}
-h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
-h1{font-size:var(--fs-h1);font-weight:300;line-height:1.02;letter-spacing:-.035em}
-h2{font-size:var(--fs-h2);font-weight:300;line-height:1.08;letter-spacing:-.03em}
-h3{font-size:var(--fs-h3);font-weight:500;line-height:1.25;letter-spacing:-.015em}
-.lead{font-size:var(--fs-l);line-height:1.5;color:var(--gris);max-width:36em}
-.small{font-size:var(--fs-s);color:var(--gris)}
-.wrap{max-width:1240px;margin-inline:auto}
-.sec{padding:var(--s6) var(--gut)}
-.alt{background:var(--papel-2)}
-.dark{background:var(--pino);color:#fff}
-.dark .lead,.dark .small{color:var(--claro)}
-.sec-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:var(--s3);margin-bottom:var(--s5)}
-.sec-head h2+p{margin:var(--s3) 0 0}
-.skip:not(:focus){position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip:focus{position:fixed;top:8px;left:8px;z-index:60;background:#fff;color:var(--tinta);padding:.6em 1em;border-radius:var(--r-ui)}
-.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* ---------- Botones y enlaces ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.5em;border:0;border-radius:var(--r-ui);background:var(--pino);color:#fff;font:500 var(--fs-s)/1 "Readex Pro",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .2s}
-.btn:hover{background:var(--pino-2)}
-.btn.light{background:#fff;color:var(--pino)}
-.btn.light:hover{background:var(--claro)}
-.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
-.btn.line:hover{background:rgba(39,73,72,.06)}
-.dark .btn.line:hover{background:rgba(255,255,255,.08)}
-.link{font-weight:500;text-decoration:underline;text-decoration-color:var(--hoja);text-decoration-thickness:1.5px;text-underline-offset:.3em}
-.link:hover{text-decoration-color:currentColor}
-.dark .link{text-decoration-color:var(--claro-2)}
-
-/* ---------- Header ---------- */
-.head{position:fixed;inset:0 0 auto;z-index:40;height:var(--head);display:flex;align-items:center;padding-inline:var(--gut);color:#fff;transition:background-color .3s}
-.head.solid,body.menu .head{background:var(--pino)}
-.head .wrap{width:100%;display:flex;align-items:center;gap:var(--s4)}
-.logo img{height:52px;width:auto}
-.nav{display:flex;align-items:center;gap:var(--s3);list-style:none;margin:0 0 0 auto;padding:0}
-.nav>li>a,.nav>li>button{display:inline-flex;align-items:center;gap:.4em;min-height:44px;font:400 var(--fs-s) "Readex Pro",system-ui,sans-serif;color:inherit;background:none;border:0;padding:0;text-decoration:none;cursor:pointer;text-underline-offset:.45em;text-decoration-thickness:1px}
-.nav>li>a:hover,.nav>li>button:hover{text-decoration:underline}
-.chev{width:10px;height:10px;transition:transform .2s}
-.sub{position:relative}
-.sub[data-open=true] .chev{transform:rotate(180deg)}
-.sub ul{list-style:none;margin:0;padding:var(--s1);position:absolute;top:calc(100% + 8px);left:-16px;width:320px;background:#fff;color:var(--tinta);border-radius:var(--r-ui);box-shadow:0 18px 48px rgba(8,25,27,.18);display:none}
-.sub[data-open=true] ul{display:block}
-.sub ul a{display:grid;grid-template-columns:56px 1fr;gap:var(--s2);align-items:center;padding:var(--s1);border-radius:var(--r);text-decoration:none}
-.sub ul a:hover{background:var(--papel-2)}
-.sub ul img{width:56px;height:56px;object-fit:cover;border-radius:var(--r)}
-.sub strong{display:block;font-weight:500;font-size:var(--fs-s)}
-.sub small{display:block;color:var(--gris);font-size:var(--fs-xs);line-height:1.35}
-.head-cta{display:flex;align-items:center;gap:var(--s3)}
-.lang{font-size:var(--fs-s);text-decoration:none;opacity:.85}
-.lang:hover{opacity:1;text-decoration:underline}
-.menu-btn{display:none}
-
-/* ---------- Hero ---------- */
-.hero{position:relative;min-height:max(620px,100svh);display:grid;align-items:end;color:#fff;background:var(--pino-2);overflow:hidden}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 60%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,32,32,.5) 0,rgba(16,32,32,0) 20%,rgba(16,32,32,0) 42%,rgba(16,32,32,.85) 85%)}
-.hero-in{position:relative;z-index:1;width:100%;padding:0 var(--gut) var(--s5)}
-.hero-copy{max-width:16ch;animation:enter 1s cubic-bezier(.2,.7,.2,1) both}
-.hero-copy+p{max-width:40ch;margin:var(--s3) 0 var(--s4);font-size:var(--fs-l);line-height:1.45;color:#f2f6f5;animation:enter 1s .12s cubic-bezier(.2,.7,.2,1) both}
-@keyframes enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.book{display:grid;grid-template-columns:repeat(2,minmax(9em,1.3fr)) repeat(2,minmax(6em,.8fr)) auto;align-items:stretch;max-width:980px;background:#fff;color:var(--tinta);border-radius:var(--r-ui)}
-.book label{display:grid;align-content:center;gap:2px;padding:12px 20px;border-left:1px solid var(--linea);font-size:var(--fs-xs);font-weight:500;color:var(--gris)}
-.book label:first-child{border-left:0}
-.book input,.book select{font:400 16px "Readex Pro",system-ui,sans-serif;border:0;background:none;color:var(--tinta);padding:2px 0;width:100%}
-.book .btn{margin:8px;min-height:56px;padding:0 2em}
-.book-note{margin:var(--s2) 0 0;font-size:var(--fs-s);color:#e6eeec}
-.book-note a{color:#fff}
-
-/* ---------- Fotos ---------- */
-.ph{position:relative;overflow:hidden;border-radius:var(--r);background:var(--papel-2)}
-.ph img{width:100%;height:100%;object-fit:cover}
-figure{margin:0}
-figcaption{margin-top:var(--s1);font-size:var(--fs-xs);color:var(--gris-2)}
-.dark figcaption{color:var(--claro-2)}
-
-/* ---------- Nosotros ---------- */
-.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--s4) var(--s5)}
-.manifesto{font-size:var(--fs-big);font-weight:300;line-height:1.3;letter-spacing:-.02em;max-width:30em;margin:0}
-.story .lead{margin:var(--s4) 0 var(--s3)}
-.story-pics{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:var(--s2);margin-top:var(--s5)}
-.story-pics .ph{height:clamp(260px,30vw,460px)}
-.practical{margin:var(--s5) 0 0;display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));grid-template-rows:auto auto;gap:var(--s2);font-size:var(--fs-s)}
-.pcard{border-radius:var(--r-ui);background:var(--papel-2);padding:var(--s3);display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;gap:var(--s1) var(--s2)}
-.pcard svg{width:28px;height:28px;color:var(--pino);grid-row:span 2}
-.pcard.go{text-decoration:none;color:inherit;transition:background-color .2s}
-.pcard.go:hover{background:#e8ebe8}
-.pcard.go p{text-decoration:underline;text-decoration-color:var(--hoja);text-underline-offset:.25em}
-.pcard h3{font-size:var(--fs-b);font-weight:500;letter-spacing:0;margin:0}
-.pcard p{margin:0;color:var(--gris)}
-.sched{grid-row:span 2;margin:0;background:var(--pino);color:#fff;display:flex;flex-direction:column;gap:var(--s3)}
-.sched-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px var(--s2)}
-.sched h3{font-size:var(--fs-l);font-weight:400;color:#fff}
-.sched-top span{font-size:var(--fs-s);color:var(--claro-2);font-variant-numeric:tabular-nums;white-space:nowrap}
-.live{list-style:none;margin:0;padding:0;display:grid;gap:var(--s1)}
-.live li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--s2);padding:.75rem var(--s2);border-radius:var(--r-ui);background:rgba(255,255,255,.07)}
-.live i{width:10px;height:10px;border-radius:50%;background:var(--claro-2)}
-.live li.open i{background:#5fd38a;box-shadow:0 0 0 4px rgba(95,211,138,.18)}
-.live b{font-weight:500;color:#fff}
-.live small{display:block;font-size:var(--fs-xs);color:var(--claro-2)}
-.live em{font-style:normal;font-size:var(--fs-xs);font-weight:500;color:var(--claro);white-space:nowrap}
-.live li.open em{color:#fff}
-.stay{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1);margin-top:auto}
-.stay div{padding:var(--s2);border-radius:var(--r-ui);border:1px solid rgba(255,255,255,.18)}
-.stay span{display:block;font-size:var(--fs-xs);color:var(--claro-2)}
-.stay b{font-size:var(--fs-h3);font-weight:400;color:#fff;letter-spacing:-.01em}
-
-/* ---------- Un día (el momento memorable) ---------- */
-.day{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border-radius:var(--r-ui);overflow:hidden;background:var(--pino-2);color:#fff;min-height:clamp(480px,46vw,600px)}
-.day-pic{position:relative;min-height:320px;background:var(--pino-3)}
-.day-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s ease,transform 1.2s ease}
-.day-pic img.on{opacity:1;transform:none}
-.day-panel{display:flex;flex-direction:column;padding:var(--s4) var(--s4) var(--s3)}
-.day-hour{display:flex;align-items:baseline;gap:.2em;font-size:clamp(3.25rem,2.4rem + 2.6vw,5rem);font-weight:300;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
-.day-hour small{font-size:.3em;font-weight:400;letter-spacing:0;color:var(--claro-2)}
-.day-copy{margin-top:var(--s4);transition:opacity .35s ease,transform .35s ease}
-.day-copy.out{opacity:0;transform:translateY(8px)}
-.day-copy h3{font-size:clamp(1.5rem,1.25rem + .8vw,2rem);font-weight:400;letter-spacing:-.02em;margin-bottom:var(--s2)}
-.day-copy p{color:var(--claro);max-width:30em}
-.day-copy .link{color:#fff}
-.day-copy .btn{margin-top:var(--s1)}
-.day-nav{margin-top:auto;padding-top:var(--s4)}
-.day-times{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0}
-.day-times button{width:100%;white-space:nowrap;min-height:44px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:0;background:none;border:0;color:var(--claro-2);font:400 var(--fs-xs) "Readex Pro",system-ui,sans-serif;text-align:left;cursor:pointer;font-variant-numeric:tabular-nums}
-.day-times button::after{content:"";display:block;height:2px;width:100%;background:rgba(255,255,255,.22);background-image:linear-gradient(#fff,#fff);background-repeat:no-repeat;background-size:var(--p,0%) 100%}
-.day-times button.done::after{--p:100%}
-.day-times button[aria-current=true]{color:#fff;font-weight:500}
-.day-times button:hover{color:#fff}
-.day-ctrl{display:flex;justify-content:space-between;align-items:center;margin-top:var(--s3);font-size:var(--fs-xs);color:var(--claro-2)}
-.day-ctrl div{display:flex;gap:var(--s1)}
-.day-ctrl button{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r-ui);border:1px solid rgba(255,255,255,.3);background:none;color:#fff;cursor:pointer}
-.day-ctrl button:hover{border-color:#fff}
-.day-ctrl svg{width:18px;height:18px}
-
-/* ---------- Vista 360 ---------- */
-.pano{position:relative;height:clamp(440px,78svh,760px);background:var(--pino-2);color:#fff;overflow:hidden}
-.pano-view{position:absolute;inset:0;cursor:grab;touch-action:pan-y;background:var(--pino-2) url(img/panorama-piscina-atardecer-3k.webp) 50% 50%/auto 100% repeat-x;outline-offset:-4px}
-.pano-view.gl{background-image:none}
-.pano-view:active{cursor:grabbing}
-.pano canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.pano::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,24,24,.35),rgba(10,24,24,0) 22%,rgba(10,24,24,0) 55%,rgba(10,24,24,.75))}
-.pano-tag{position:absolute;z-index:1;top:var(--s3);left:var(--gut);margin:0;max-width:calc(100% - 2 * var(--gut));font-size:var(--fs-xs);background:rgba(16,16,16,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:.4em .75em;border-radius:var(--r-ui);pointer-events:none}
-.pano-cap{position:absolute;z-index:1;left:var(--gut);right:var(--gut);bottom:var(--s4);pointer-events:none;max-width:1240px;margin-inline:auto}
-.pano-cap h2{color:#fff;margin-bottom:var(--s2)}
-.pano-cap .btn{display:flex;width:max-content;margin-top:var(--s3);pointer-events:auto}
-.pano-hint{display:inline-flex;align-items:center;gap:.6em;margin:0;font-size:var(--fs-s);color:var(--claro);transition:opacity .6s}
-.pano-hint svg{width:22px;height:22px;animation:sway 2.4s ease-in-out infinite}
-.pano-hint.gone{opacity:0}
-@keyframes sway{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
-
-/* ---------- Habitaciones ---------- */
-.chips{display:flex;flex-wrap:wrap;gap:var(--s1);margin-bottom:var(--s3)}
-#habitaciones .sec-head{margin-bottom:var(--s3)}
-.chip{min-height:40px;padding:0 1em;font:400 var(--fs-s) "Readex Pro",system-ui,sans-serif;border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:var(--r-ui);cursor:pointer}
-.chip:hover{border-color:var(--gris-2)}
-.chip[aria-pressed=true]{background:var(--pino);border-color:var(--pino);color:#fff}
-.rail{display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);grid-auto-columns:calc((100% - 2 * var(--s3)) / 3);gap:0 var(--s3);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--s2);scrollbar-width:thin;scrollbar-color:var(--linea) transparent}
-.room{grid-row:span 4;display:grid;grid-template-rows:subgrid;row-gap:0;scroll-snap-align:start;text-decoration:none;background:#fff;border:1px solid var(--linea);border-radius:var(--r-ui);overflow:hidden;transition:border-color .2s}
-.room:hover{border-color:var(--gris-2)}
-.room[hidden]{display:none}
-.room .ph{aspect-ratio:16/10;border-radius:0}
-.room .ph img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.room:hover .ph img,.room:focus-visible .ph img,.room:active .ph img{transform:scale(1.06)}
-.room .tag{position:absolute;left:var(--s2);top:var(--s2);margin:0;background:#fff;color:var(--pino);font-size:var(--fs-xs);font-weight:500;padding:.35em .7em;border-radius:var(--r)}
-.room .body{padding:var(--s2) var(--s3) 0}
-.room h3{margin-bottom:var(--s1)}
-.room .body p{margin:0;color:var(--gris);font-size:var(--fs-s)}
-.room .meta{display:flex;flex-wrap:wrap;align-content:start;gap:6px;list-style:none;margin:0;padding:var(--s2) var(--s3)}
-.room .meta li{font-size:var(--fs-xs);color:var(--tinta);background:var(--papel-2);padding:.3em .65em;border-radius:var(--r)}
-.room .price{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:.75rem var(--s3);border-top:1px solid var(--linea);font-size:var(--fs-s);color:var(--gris)}
-.room .price b{font-size:var(--fs-l);font-weight:500;color:var(--tinta)}
-.room .price .link{color:var(--tinta)}
-.room .price>span{white-space:nowrap}
-.rail-nav{display:flex;gap:var(--s1)}
-.rail-nav button{width:48px;height:48px;display:grid;place-items:center;border-radius:var(--r-ui);border:1px solid var(--linea);background:#fff;color:var(--tinta);cursor:pointer;padding:0}
-.rail-nav button:hover{border-color:var(--tinta)}
-.rail-nav svg{width:18px;height:18px}
-.compare{margin-top:var(--s4);border:1px solid var(--linea);border-radius:var(--r-ui);background:#fff}
-.compare summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--s3);font-weight:500;cursor:pointer;list-style:none}
-.compare summary::-webkit-details-marker{display:none}
-.compare summary::after{content:"";width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/14px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 14px no-repeat}
-.compare[open] summary::after{background-size:14px 1.5px,0 0}
-.compare table{width:100%;border-collapse:collapse;font-size:var(--fs-s)}
-.compare th,.compare td{text-align:left;padding:.8em var(--s3);border-top:1px solid var(--linea)}
-.compare th{font-weight:400;color:var(--gris);font-size:var(--fs-xs)}
-.compare td:nth-child(n+2),.compare th:nth-child(n+2){text-align:center;white-space:nowrap;width:1%}
-.compare td:first-child{width:auto}
-.compare td:last-child,.compare th:last-child{text-align:right}
-.compare td a{color:var(--tinta);font-weight:500}
-.compare b{font-weight:500}
-.incl{margin-top:var(--s4)}
-.incl h3{font-size:var(--fs-b);font-weight:500;letter-spacing:0;margin-bottom:var(--s2)}
-.incl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s1)}
-.incl li{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);padding:var(--s2);border-radius:var(--r-ui);background:var(--papel-2);font-size:var(--fs-s);font-weight:500;line-height:1.3}
-.incl svg{width:26px;height:26px;color:var(--pino)}
-
-/* ---------- Geoespacios ---------- */
-.spaces{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:var(--s3);align-items:stretch}
-.space-list{display:grid;grid-auto-rows:minmax(0,1fr);gap:var(--s1);list-style:none;margin:0;padding:0}
-.space-list button{width:100%;height:100%;display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;gap:var(--s2);padding:6px var(--s2) 6px 6px;background:#fff;border:1px solid var(--linea);border-radius:var(--r-ui);color:var(--tinta);font:400 var(--fs-s)/1.3 "Readex Pro",system-ui,sans-serif;text-align:left;cursor:pointer;transition:border-color .2s,background-color .2s}
-.space-list img{width:88px;height:100%;min-height:64px;max-height:84px;object-fit:cover;border-radius:var(--r)}
-.space-list button:hover{border-color:var(--gris-2)}
-.space-list button[aria-pressed=true]{background:var(--pino);border-color:var(--pino);color:#fff;font-weight:500}
-.space-view{position:relative;margin:0;min-height:clamp(420px,44vw,600px);border-radius:var(--r-ui);overflow:hidden;background:var(--pino-2);color:#fff}
-.space-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
-.space-view img.on{opacity:1}
-.space-view::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,24,24,0) 45%,rgba(10,24,24,.55) 70%,rgba(10,24,24,.9) 100%);pointer-events:none}
-.space-view figcaption{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:var(--s4);color:#fff;font-size:inherit;margin:0}
-.space-view h3{font-size:clamp(1.5rem,1.25rem + .8vw,2rem);font-weight:400;letter-spacing:-.02em;margin-bottom:var(--s1)}
-.space-view p{margin:0;color:var(--claro);max-width:36em}
-
-/* ---------- Full Day ---------- */
-.fd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--s5);align-items:start}
-.fd .ph{aspect-ratio:4/5}
-.plans{list-style:none;margin:var(--s4) 0 0;padding:0}
-.plan{display:grid;grid-template-columns:minmax(0,1fr) 7.5rem auto;grid-template-rows:auto auto;column-gap:var(--s3);row-gap:4px;align-items:center;padding:var(--s3) 0;border-top:1px solid rgba(255,255,255,.18)}
-.plan:last-child{border-bottom:1px solid rgba(255,255,255,.18)}
-.plan h3{font-weight:400}
-.plan .amt{grid-column:2;grid-row:1/3;margin:0;font-size:var(--fs-h3);font-weight:500;text-align:right;white-space:nowrap}
-.plan .amt small{display:block;font-size:var(--fs-xs);font-weight:400;color:var(--claro-2)}
-.plan h3{grid-column:1;grid-row:1}
-.plan p:not(.amt){grid-column:1;grid-row:2;margin:0;color:var(--claro);font-size:var(--fs-s);max-width:30em}
-.plan a{grid-column:3;grid-row:1/3;min-width:8.5rem}
-
-/* ---------- Restaurante ---------- */
-.rest{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5);align-items:start}
-.rest-pics{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);position:sticky;top:calc(var(--head) + 24px)}
-.rest-pics figure:first-child{grid-column:span 2}
-.rest-pics figure:first-child .ph{aspect-ratio:3/2}
-.rest-pics .ph{aspect-ratio:4/5}
-.hours{margin:var(--s3) 0 var(--s4);font-size:var(--fs-s);color:var(--gris)}
-.hours strong{color:var(--tinta);font-weight:500}
-.venue{padding:var(--s3) 0;border-top:1px solid var(--linea)}
-.venue:last-of-type{border-bottom:1px solid var(--linea)}
-.venue h3{margin-bottom:4px}
-.venue .where{font-size:var(--fs-xs);font-weight:500;color:var(--hoja);margin-bottom:var(--s1)}
-.venue p{color:var(--gris);font-size:var(--fs-s);margin-bottom:var(--s1)}
-.venue p:last-child{margin-bottom:0}
-
-/* ---------- Galería ---------- */
-.gallery{columns:3;column-gap:var(--s2)}
-.gallery figure{break-inside:avoid;margin-bottom:var(--s2)}
-.gallery .ph img{height:auto}
-
-/* ---------- Blog ---------- */
-.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
-.post{text-decoration:none;display:flex;flex-direction:column}
-.post .ph{aspect-ratio:3/2;margin-bottom:var(--s2)}
-.post time{font-size:var(--fs-xs);color:var(--gris);margin-bottom:4px}
-.post h3{font-size:var(--fs-l);font-weight:400;line-height:1.35}
-.post:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
-
-/* ---------- FAQ ---------- */
-.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:var(--s5)}
-.faq .lead{margin-top:var(--s3)}
-details{border-top:1px solid var(--linea)}
-details:last-child{border-bottom:1px solid var(--linea)}
-summary{min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:var(--s2);cursor:pointer;list-style:none;font-size:var(--fs-b);font-weight:500}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(currentColor,currentColor) center/12px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 12px no-repeat;transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{margin:0 0 var(--s3);color:var(--gris);max-width:40em}
-
-/* ---------- Contacto ---------- */
-.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--s5)}
-.contact .lead{margin-top:var(--s3)}
-.channels{list-style:none;margin:var(--s4) 0 0;padding:0}
-.channels li{border-top:1px solid rgba(255,255,255,.18)}
-.channels li:last-child{border-bottom:1px solid rgba(255,255,255,.18)}
-.channels a{display:grid;gap:2px;padding:var(--s2) 0;text-decoration:none}
-.channels small{font-size:var(--fs-xs);color:var(--claro-2)}
-.channels b{font-weight:500}
-.channels a:hover b{text-decoration:underline;text-underline-offset:.2em}
-form.msg{background:#fff;color:var(--tinta);border-radius:var(--r-ui);padding:var(--s4);display:grid;grid-template-columns:1fr 1fr;gap:var(--s3) var(--s2)}
-form.msg .full{grid-column:1/-1}
-.f{display:grid;gap:6px}
-.f label{font-size:var(--fs-xs);font-weight:500;color:var(--gris)}
-.f input,.f select,.f textarea{font:400 16px "Readex Pro",system-ui,sans-serif;min-height:48px;border:1px solid #c9c9c9;border-radius:var(--r-ui);padding:.7em .85em;width:100%;background:#fff;color:var(--tinta)}
-.f textarea{min-height:128px;resize:vertical}
-.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--pino);outline-offset:0;border-color:var(--pino)}
-.chk{display:flex;gap:var(--s1);align-items:flex-start;font-size:var(--fs-s);color:var(--gris)}
-.chk input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--pino)}
-.ok{grid-column:1/-1;background:#eaf3ee;color:#174d33;border-radius:var(--r-ui);padding:var(--s2);font-size:var(--fs-s)}
-
-/* ---------- Aliados ---------- */
-.allies{padding:var(--s5) var(--gut);border-top:1px solid var(--linea)}
-.allies .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5)}
-.allies p{margin:0;font-size:var(--fs-s);color:var(--gris);max-width:18em}
-.allies ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s5)}
-.allies img{height:44px;width:auto}
-.allies img[src*=espigas]{height:34px}
-.allies img[src*=soguero]{height:56px}
-
-/* ---------- Footer ---------- */
-.foot{background:var(--pino-2);color:var(--claro);padding:var(--s6) var(--gut) 0;font-size:var(--fs-s)}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.4fr;gap:var(--s4)}
-.foot h2{font-size:var(--fs-b);font-weight:500;letter-spacing:0;color:#fff;margin-bottom:var(--s2)}
-.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s1)}
-.foot a{text-decoration:none}
-.foot a:hover{color:#fff;text-decoration:underline}
-.foot-logo{height:80px;width:auto;margin-bottom:var(--s3)}
-.news{display:flex;gap:var(--s1);margin-top:var(--s2)}
-.news input{flex:1;min-height:48px;border:1px solid rgba(255,255,255,.3);border-radius:var(--r-ui);background:transparent;color:#fff;font:16px "Readex Pro",system-ui,sans-serif;padding:0 .9em}
-.news input::placeholder{color:var(--claro-2)}
-.wx{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--s3) var(--s5);margin-top:var(--s5);padding-block:var(--s4);border-top:1px solid rgba(255,255,255,.14)}
-.wx-now{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:0 var(--s2)}
-.wx-now #wx-icon{grid-row:2/4}
-.wx-now svg{width:52px;height:52px;display:block;color:#fff}
-.wx-now b{font-size:var(--fs-h2);font-weight:300;line-height:1;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
-.wx-now small{font-size:var(--fs-xs);color:var(--claro-2)}
-.wx-place{grid-column:1/-1;margin:0 0 var(--s2);color:#fff;font-weight:500}
-.wx-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--s1);list-style:none;margin:0;padding:0;text-align:center;font-size:var(--fs-xs)}
-.wx-days li{display:grid;justify-items:center;gap:6px;padding:var(--s2) 0;border-radius:var(--r-ui)}
-.wx-days li:first-child{background:rgba(255,255,255,.07)}
-.wx-days svg{width:26px;height:26px;color:#fff}
-.wx-days b{font-weight:500;color:#fff}
-.wx-days span{color:var(--claro-2);font-variant-numeric:tabular-nums;white-space:nowrap}
-.wx-days span i{font-style:normal;color:#fff}
-.wx-note{grid-column:1/-1;margin:0;font-size:var(--fs-xs);color:var(--claro-2)}
-.legal{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s2) var(--s3);padding-block:var(--s3) max(var(--s3),env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.14);font-size:var(--fs-xs);color:var(--claro-2)}
-.legal-r{display:flex;align-items:center;gap:var(--s3)}
-.lang{display:flex;gap:2px}
-.lang a{display:inline-flex;align-items:center;min-height:40px;padding:0 .8em;border-radius:var(--r-ui);color:var(--claro)}
-.lang a[aria-current=true]{background:rgba(255,255,255,.1);color:#fff;font-weight:500}
-.foot .social{display:flex;gap:var(--s1);list-style:none;margin:0;padding:0}
-.social a{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.22);color:#fff}
-.social a:hover{background:rgba(255,255,255,.1);text-decoration:none}
-.social svg{width:18px;height:18px}
-
-.bookbar{display:none}
-@media (max-width:860px){
-  .bookbar{position:fixed;left:0;right:0;bottom:0;z-index:46;display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:10px var(--gut) max(10px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--linea);box-shadow:0 -6px 20px rgba(0,0,0,.08);transform:translateY(110%);transition:transform .3s ease}
-  .bookbar.on{transform:none}
-  .bookbar p{margin:0;font-size:var(--fs-s);color:var(--gris)}
-  .bookbar b{font-size:var(--fs-l);font-weight:500;color:var(--tinta)}
-  .bookbar .btn{min-height:48px;padding:0 1.75em}
-  body.bar-on .wa{bottom:calc(84px + env(safe-area-inset-bottom))}
-  body.bar-on .proto{opacity:0}
-  .pano{height:72svh}
-  .compare th,.compare td{padding:.75em .6em}
-  .compare th:first-child,.compare td:first-child{padding-left:var(--s2)}
-  .compare th:last-child,.compare td:last-child{padding-right:var(--s2)}
-}
-.wa{transition:bottom .3s ease}
-.proto{position:fixed;left:16px;bottom:16px;z-index:45;max-width:calc(100vw - 110px);background:rgba(16,16,16,.86);color:#f1f1f1;font-size:var(--fs-xs);border-radius:var(--r-ui);padding:.5em .8em;transition:opacity .3s}
-.wa{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:45;width:56px;height:56px;border-radius:50%;background:#1f8f4e;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.22)}
-.wa:hover{background:#17783f}
-.wa svg{width:28px;height:28px}
-
-:focus-visible{outline:2px solid var(--hoja);outline-offset:3px}
-.dark :focus-visible,.hero :focus-visible,.head :focus-visible,.foot :focus-visible{outline-color:#fff}
-
-/* ---------- Responsive ---------- */
-@media (max-width:1080px){
-  .nav,.lang{display:none}
-  .head .wrap{justify-content:space-between}
-  .menu-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 1em;font:500 var(--fs-s) "Readex Pro",system-ui,sans-serif;background:none;color:inherit;border:1px solid currentColor;border-radius:var(--r-ui);cursor:pointer}
-  body.menu .nav{display:flex;flex-direction:column;align-items:stretch;gap:0;position:fixed;top:var(--head);left:0;right:0;bottom:0;margin:0;background:var(--pino);color:#fff;padding:var(--s2) var(--gut) var(--s4);overflow-y:auto}
-  body.menu .nav>li>a,body.menu .nav>li>button{width:100%;justify-content:space-between;min-height:60px;font-size:var(--fs-l);border-bottom:1px solid rgba(255,255,255,.16)}
-  body.menu .sub ul{position:static;width:auto;box-shadow:none;background:none;color:inherit;padding:var(--s1) 0}
-  body.menu .sub small{color:var(--claro)}
-  body.menu .sub ul a:hover{background:rgba(255,255,255,.08)}
-  .rail{grid-auto-columns:calc((100% - var(--s3)) / 2)}
-  .day{grid-template-columns:1fr 1fr}
-  .day-panel{padding:var(--s3)}
-  .foot-grid{grid-template-columns:1fr 1fr}
-  .practical{grid-template-columns:1fr 1fr}
-  .incl ul{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .sched{grid-column:1/-1;grid-row:auto}
-}
-@media (max-width:860px){
-  .story,.fd,.rest,.faq,.contact,.day{grid-template-columns:1fr}
-  .day{margin-inline:calc(-1 * var(--gut));border-radius:0}
-  .day-pic{aspect-ratio:4/3;min-height:0}
-  .space-view{order:-1;min-height:0;aspect-ratio:4/3}
-  .space-view figcaption{padding:var(--s3)}
-  .space-list{grid-auto-flow:column;grid-auto-columns:minmax(200px,40%);grid-auto-rows:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--s1);scrollbar-width:thin}
-  .space-list li{scroll-snap-align:start}
-  .space-list button{grid-template-columns:64px minmax(0,1fr)}
-  .space-list img{width:64px;height:56px;min-height:0}
-  .sec-head{grid-template-columns:1fr}
-  .rest-pics{position:static}
-  .posts{grid-template-columns:1fr}
-  .gallery{columns:2}
-  .fd .ph{aspect-ratio:16/10}
-}
-@media (max-width:760px){
-  .book{grid-template-columns:1fr 1fr}
-  .book label{border-left:0;border-bottom:1px solid var(--linea)}
-  .book label:nth-child(even){border-left:1px solid var(--linea)}
-  .book .btn{grid-column:1/-1}
-}
-@media (max-width:620px){
-  :root{--head:64px}
-  .logo img{height:44px}
-  .head-cta .btn{display:none}
-  .spaces{grid-template-columns:1fr}
-  .rail{grid-auto-columns:85%}
-  .day-panel{padding:var(--s3) var(--gut)}
-  .day-copy{margin-top:var(--s3)}
-  .space-list{grid-auto-columns:minmax(210px,72%)}
-  .day-times span,.room .more{display:none}
-  .pano-cap{bottom:var(--s3)}
-  .incl ul{grid-template-columns:1fr 1fr}
-  .incl li{flex-direction:row;align-items:center;gap:var(--s1);padding:var(--s2) .75em}
-  .incl svg{width:22px;height:22px;flex:none}
-  #habitaciones .rail-nav{display:none}
-  .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1 * var(--gut));padding-inline:var(--gut);scrollbar-width:none;margin-bottom:var(--s3)}
-  .chip{flex:none}
-  .compare .pb{display:none}
-  .practical{grid-template-columns:1fr}
-  .pcard{padding:var(--s2) var(--s3)}
-  .space-view{aspect-ratio:4/5}
-  .space-view::after{background:linear-gradient(180deg,rgba(10,24,24,0) 35%,rgba(10,24,24,.6) 60%,rgba(10,24,24,.92) 100%)}
-  .space-view p{font-size:var(--fs-s)}
-  .story-pics{grid-template-columns:1fr 1fr}
-  .story-pics figure:first-child{grid-column:1/-1}
-  form.msg{grid-template-columns:1fr;padding:var(--s3)}
-  .foot-grid{grid-template-columns:1fr}
-  .wx{grid-template-columns:1fr}
-  .wx-days{grid-template-columns:repeat(7,minmax(64px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-  .wx-days li{scroll-snap-align:start}
-  .legal{flex-direction:column;align-items:flex-start}
-  .legal-r{width:100%;justify-content:space-between}
-  .plan{grid-template-columns:minmax(0,1fr) auto;row-gap:var(--s1)}
-  .plan .amt{grid-row:1}
-  .plan p:not(.amt){grid-column:1/-1}
-  .plan a{grid-column:1/-1;grid-row:3;justify-self:start}
-  .proto{display:none}
-  .hero::after{background:linear-gradient(180deg,rgba(16,32,32,.55) 0,rgba(16,32,32,.1) 25%,rgba(16,32,32,.55) 50%,rgba(16,32,32,.92) 100%)}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .day-pic img{transform:none}
-}
-</style>
+<link rel="stylesheet" href="css/geoinn.css">
 </head>
 <body>
 
@@ -498,7 +21,7 @@ form.msg .full{grid-column:1/-1}
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Hotel GEO Inn, inicio"><img src="img/geo-inn-resize-blanco.webp" alt="" width="600" height="479"></a>
     <ul class="nav" id="nav">
-      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
       <li class="sub" id="sub" data-open="false">
         <button type="button" aria-expanded="false" aria-controls="sub-list">Espacios <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
         <ul id="sub-list">
@@ -577,6 +100,7 @@ form.msg .full{grid-column:1/-1}
 <section class="sec alt" id="un-dia" aria-labelledby="dia-t">
   <div class="wrap">
     <div class="sec-head"><div><h2 id="dia-t">Un día en la Casa Grande</h2><p class="lead">Del café de la mañana a la noche junto a la piscina</p></div></div>
+    <div class="day-scroll" id="day-scroll">
     <div class="day" id="day">
       <div class="day-pic" aria-hidden="true">
         <img src="img/fotos/3740-fachada-amanecer.webp" alt="" class="on">
@@ -593,9 +117,10 @@ form.msg .full{grid-column:1/-1}
         </div>
         <div class="day-nav">
           <ol class="day-times" id="day-times" aria-label="Momentos del día"></ol>
-          <div class="day-ctrl"><span id="day-count">1 de 6</span><div><button type="button" id="day-prev" aria-label="Momento anterior"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button type="button" id="day-next" aria-label="Momento siguiente"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div></div>
+          <p class="day-note">Sigue bajando para avanzar en el día</p>
         </div>
       </div>
+    </div>
     </div>
   </div>
 </section>
@@ -610,7 +135,7 @@ form.msg .full{grid-column:1/-1}
       <div>
         <p class="manifesto">Somos la Casa Grande: la que recibe y da largas despedidas, donde se celebran uniones, donde te diviertes y descansas. Una casa con espacio para la brisa y la luna llanera.</p>
         <p class="lead">Estamos en el corazón de Venezuela, donde palpita el llano y corren aguas de nacientes y ríos. Somos la pausa de un viaje o el destino esperado</p>
-        <a class="link" href="#un-dia">Ver un día en el hotel</a>
+        <p style="display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);margin:0"><a class="link" href="nosotros.html">Conoce al equipo y nuestra historia</a><a class="link" href="#un-dia">Ver un día en el hotel</a></p>
       </div>
     </div>
     <div class="story-pics">
@@ -733,22 +258,34 @@ form.msg .full{grid-column:1/-1}
   <div class="wrap contact">
     <div>
       <h2 id="con-t">Te esperamos en la Casa Grande</h2>
-      <p class="lead">Av. Vencedores de Araure, entrada a la autopista General Páez, salida a Barquisimeto. Araure 3303, Portuguesa</p>
+      <p class="lead">Escríbenos por WhatsApp, respondemos las 24 horas</p>
       <ul class="channels">
-        <li><a href="https://wa.me/584245879680?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Hotel%20GEO%20Inn"><small>WhatsApp, las 24 horas</small><b>+58 424-5879680</b></a></li>
-        <li><a href="mailto:hotelgeoinn@gmail.com"><small>Correo</small><b>hotelgeoinn@gmail.com</b></a></li>
-        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+GEO+Inn+Araure"><small>Cómo llegar</small><b>Abrir en Google Maps</b></a></li>
+        <li><a href="https://wa.me/584245879680?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Hotel%20GEO%20Inn"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg></span><span><small>WhatsApp, las 24 horas</small><b>+58 424-5879680</b></span><svg class="go" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
+        <li><a href="mailto:hotelgeoinn@gmail.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><span><small>Correo</small><b>hotelgeoinn@gmail.com</b></span><svg class="go" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+GEO+Inn+Araure"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span><small>Av. Vencedores de Araure, salida a Barquisimeto</small><b>Abrir en Google Maps</b></span><svg class="go" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
       </ul>
     </div>
     <form class="msg" id="msg" aria-labelledby="msg-t" novalidate>
-      <h3 class="full" id="msg-t">Escríbenos</h3>
-      <div class="f"><label for="c-n">Nombre</label><input id="c-n" required autocomplete="name"></div>
-      <div class="f"><label for="c-e">Correo</label><input id="c-e" type="email" required autocomplete="email"></div>
-      <div class="f"><label for="c-t">Teléfono (opcional)</label><input id="c-t" type="tel" autocomplete="tel"></div>
-      <div class="f"><label for="c-a">Tema</label><select id="c-a"><option>Reservas y hospedaje</option><option>Full Day y Club GEO</option><option>Eventos y salones</option><option>Restaurante</option><option>Otro</option></select></div>
-      <div class="f full"><label for="c-m">Mensaje</label><textarea id="c-m" required></textarea></div>
-      <label class="chk full"><input type="checkbox" id="c-ok" required> Acepto los términos y la política de privacidad</label>
-      <div class="full"><button class="btn" type="submit">Enviar mensaje</button></div>
+      <h3 class="full" id="msg-t">¿En qué te ayudamos?</h3>
+      <fieldset class="full"><legend>Elige un tema</legend><div class="topics">
+        <label><input type="radio" name="tema" value="res" checked><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6.5A2.5 2.5 0 0 1 5.5 9h13a2.5 2.5 0 0 1 2.5 2.5V18M3 15h18M6 9V6.5h4.5V9"/></svg>Reservar</span></label>
+        <label><input type="radio" name="tema" value="ev"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Evento o salón</span></label>
+        <label><input type="radio" name="tema" value="fd"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Full Day</span></label>
+        <label><input type="radio" name="tema" value="otro"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Otra consulta</span></label>
+      </div></fieldset>
+      <div class="when" data-for="res"><div class="f"><label for="c-in">Llegada</label><input id="c-in" type="date"></div><div class="f"><label for="c-out">Salida</label><input id="c-out" type="date"></div></div>
+      <div class="when" data-for="ev fd" hidden><div class="f"><label for="c-d">Fecha</label><input id="c-d" type="date"></div></div>
+      <div class="when" data-for="res ev fd"><div class="f pax"><label id="c-p-l">Personas</label><div class="step" role="group" aria-labelledby="c-p-l"><button type="button" data-d="-1" aria-label="Una persona menos">−</button><output id="c-p" aria-live="polite">2</output><button type="button" data-d="1" aria-label="Una persona más">+</button></div></div></div>
+      <div class="f"><label for="c-n">Nombre</label><input id="c-n" autocomplete="name" placeholder="Tu nombre" aria-describedby="c-n-e"><p class="err" id="c-n-e" hidden>Escribe tu nombre</p></div>
+      <div class="f"><label for="c-t">WhatsApp o teléfono</label><input id="c-t" type="tel" inputmode="tel" autocomplete="tel" placeholder="+58 412 000 0000" aria-describedby="c-t-e"><p class="err" id="c-t-e" hidden>Escribe un teléfono o un correo para responderte</p></div>
+      <div class="f full"><label for="c-e">Correo <i>(opcional)</i></label><input id="c-e" type="email" autocomplete="email" placeholder="tu@correo.com"></div>
+      <div class="f full"><label for="c-m">Mensaje <i>(opcional)</i></label><textarea id="c-m" placeholder="Cuéntanos lo que necesites: habitación, celebración, horario de llegada…"></textarea></div>
+      <fieldset class="full"><legend>¿Cómo prefieres que te respondamos?</legend><div class="pref">
+        <label><input type="radio" name="pref" value="WhatsApp" checked><span>WhatsApp</span></label>
+        <label><input type="radio" name="pref" value="llamada"><span>Llamada</span></label>
+        <label><input type="radio" name="pref" value="correo"><span>Correo</span></label>
+      </div></fieldset>
+      <div class="send full"><button class="btn" type="submit">Preparar mensaje</button><p>Al enviarlo aceptas la <a href="https://geoinnhotel.com/politicas-de-privacidad">política de privacidad</a></p></div>
     </form>
   </div>
 </section>
@@ -792,7 +329,7 @@ form.msg .full{grid-column:1/-1}
 
 <script>
 {
-/* ---------- Un día: tarjeta con 6 momentos ---------- */
+/* ---------- Un día: tarjeta fija que avanza con el scroll ---------- */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DAY = [
   {t:'6:30', a:'am', h:'Despierta con el llano', p:'La luz de la mañana entra por el jardín. Las habitaciones de planta baja salen directo a la piscina.', l:'Ver habitaciones', u:'#habitaciones'},
@@ -807,42 +344,41 @@ const frames = [...dayBox.querySelectorAll('.day-pic img')];
 const hour = document.getElementById('day-hour');
 const copy = document.getElementById('day-copy');
 const times = document.getElementById('day-times');
-const count = document.getElementById('day-count');
 times.innerHTML = DAY.map((d, k) => `<li><button type="button" data-i="${k}">${d.t}<span> ${d.a}</span></button></li>`).join('');
 const tBtns = [...times.querySelectorAll('button')];
-const STEP_MS = 6000;
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-let cur = 0, auto = !still, dayT0 = 0, raf = 0, seen = false;
+const wrap = document.getElementById('day-scroll');
+let cur = -1;
 const show = i => {
-  cur = (i + DAY.length) % DAY.length;
+  if (i === cur) return; cur = i;
   const d = DAY[cur];
   frames.forEach((f, k) => f.classList.toggle('on', k === cur));
-  tBtns.forEach((b, k) => { b.classList.toggle('done', k < cur); b.setAttribute('aria-current', k === cur); b.style.removeProperty('--p'); });
+  tBtns.forEach((b, k) => { b.classList.toggle('done', k < cur); b.setAttribute('aria-current', k === cur); if (k !== cur) b.style.removeProperty('--p'); });
   hour.innerHTML = `${d.t}<small>${d.a}</small>`;
-  count.textContent = `${cur + 1} de ${DAY.length}`;
   copy.classList.add('out');
   setTimeout(() => {
     copy.innerHTML = `<h3>${esc(d.h)}</h3><p>${esc(d.p)}</p><a class="${d.btn ? 'btn light' : 'link'}" href="${d.u}">${esc(d.l)}</a>`;
     copy.classList.remove('out');
   }, still ? 0 : 180);
-  dayT0 = performance.now();
 };
-const tick = now => {
-  if (!auto || !seen) return;
-  const k = Math.min((now - dayT0) / STEP_MS, 1);
-  tBtns[cur].style.setProperty('--p', (k * 100).toFixed(1) + '%');
-  if (k >= 1) { if (cur === DAY.length - 1) { auto = false; return; } show(cur + 1); }
-  raf = requestAnimationFrame(tick);
+/* el avance del día sigue al scroll: cada hora ocupa un tramo igual */
+const onDay = () => {
+  const r = wrap.getBoundingClientRect(), len = Math.max(wrap.offsetHeight - dayBox.offsetHeight, 1);
+  const stick = parseFloat(getComputedStyle(dayBox).top) || 0;
+  const p = Math.min(Math.max((stick - r.top) / len, 0), .9999);
+  const i = Math.floor(p * DAY.length), f = p * DAY.length - i;
+  show(i);
+  tBtns[i].style.setProperty('--p', (f * 100).toFixed(1) + '%');
 };
-const run = () => { cancelAnimationFrame(raf); if (auto && seen) { dayT0 = performance.now() - (parseFloat(tBtns[cur].style.getPropertyValue('--p')) || 0) / 100 * STEP_MS; raf = requestAnimationFrame(tick); } };
-const stop = () => { auto = false; cancelAnimationFrame(raf); };
-times.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; stop(); show(+b.dataset.i); });
-document.getElementById('day-prev').addEventListener('click', () => { stop(); show(cur - 1); });
-document.getElementById('day-next').addEventListener('click', () => { stop(); show(cur + 1); });
-dayBox.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { stop(); show(cur + 1); } if (e.key === 'ArrowLeft') { stop(); show(cur - 1); } });
-const dayIO = new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; if (seen) run(); else cancelAnimationFrame(raf); }), { threshold: .5 });
-dayIO.observe(dayBox);
-show(0);
+let dayTick = false;
+addEventListener('scroll', () => { if (!dayTick) { dayTick = true; requestAnimationFrame(() => { onDay(); dayTick = false; }); } }, {passive: true});
+addEventListener('resize', onDay);
+times.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const r = wrap.getBoundingClientRect(), len = wrap.offsetHeight - dayBox.offsetHeight, stick = parseFloat(getComputedStyle(dayBox).top) || 0;
+  scrollTo({top: scrollY + r.top - stick + len * ((+b.dataset.i + .15) / DAY.length), behavior: still ? 'auto' : 'smooth'});
+});
+show(0); onDay();
 
 /* ---------- Geoespacios: imagen destacada + miniaturas ---------- */
 const SPACES = [
@@ -1093,11 +629,38 @@ watch(document.querySelector('.foot'));
 
 /* ---------- Formularios de prototipo ---------- */
 const msg = document.getElementById('msg');
-msg.addEventListener('submit', e => {
-  e.preventDefault();
-  if (!msg.checkValidity()) { msg.reportValidity(); return; }
-  if (!msg.querySelector('.ok')) { const d = document.createElement('p'); d.className = 'ok'; d.setAttribute('role', 'status'); d.textContent = 'Mensaje enviado. En el sitio final llegará a hotelgeoinn@gmail.com; en el prototipo no se envía.'; msg.append(d); }
-});
+{
+  const $ = id => document.getElementById(id);
+  const TEMA = {res:'Reservar una habitación', ev:'Un evento o salón', fd:'Full Day', otro:'Otra consulta'};
+  const tema = () => msg.querySelector('input[name=tema]:checked').value;
+  const syncTema = () => { const t = tema(); msg.dataset.t = t; msg.querySelectorAll('.when').forEach(w => w.hidden = !w.dataset.for.split(' ').includes(t)); };
+  msg.addEventListener('change', e => { if (e.target.name === 'tema') syncTema(); });
+  syncTema();
+  let pax = 2;
+  msg.querySelector('.step').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pax = Math.min(300, Math.max(1, pax + +b.dataset.d)); $('c-p').textContent = pax; });
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const today = iso(new Date()); ['c-in','c-out','c-d'].forEach(k => $(k).min = today);
+  $('c-in').addEventListener('change', () => { if ($('c-in').value) { const o = new Date($('c-in').value + 'T12:00'); o.setDate(o.getDate() + 1); $('c-out').min = iso(o); if (!$('c-out').value || $('c-out').value <= $('c-in').value) $('c-out').value = iso(o); } });
+  const nice = v => v ? new Date(v + 'T12:00').toLocaleDateString('es-VE', {day:'numeric', month:'long'}) : '';
+  const flag = (el, err, bad) => { el.setAttribute('aria-invalid', bad); $(err).hidden = !bad; };
+  msg.addEventListener('submit', e => {
+    e.preventDefault();
+    const n = $('c-n').value.trim(), t = $('c-t').value.trim(), m = $('c-e').value.trim();
+    flag($('c-n'), 'c-n-e', !n); flag($('c-t'), 'c-t-e', !t && !m);
+    if (!n) { $('c-n').focus(); return; } if (!t && !m) { $('c-t').focus(); return; }
+    const k = tema(), lines = [`Hola, soy ${n}. Escribo por: ${TEMA[k]}.`];
+    if (k === 'res' && $('c-in').value) lines.push(`Fechas: del ${nice($('c-in').value)} al ${nice($('c-out').value)}.`);
+    if ((k === 'ev' || k === 'fd') && $('c-d').value) lines.push(`Fecha: ${nice($('c-d').value)}.`);
+    if (k !== 'otro') lines.push(`Personas: ${pax}.`);
+    if ($('c-m').value.trim()) lines.push($('c-m').value.trim());
+    lines.push(`Prefiero respuesta por ${msg.querySelector('input[name=pref]:checked').value}${t ? ` al ${t}` : ''}${m ? ` (${m})` : ''}.`);
+    const text = lines.join('\n');
+    const wa = 'https://wa.me/584245879680?text=' + encodeURIComponent(text);
+    const mail = 'mailto:hotelgeoinn@gmail.com?subject=' + encodeURIComponent('Consulta web: ' + TEMA[k]) + '&body=' + encodeURIComponent(text);
+    msg.innerHTML = `<div class="done" role="status"><h3>Tu mensaje está listo</h3><p>Ábrelo en WhatsApp y toca enviar. Si lo prefieres, mándalo por correo a hotelgeoinn@gmail.com</p><div class="row"><a class="btn" href="${wa}">Abrir en WhatsApp</a><a class="btn line" href="${mail}">Enviar por correo</a></div></div>`;
+    msg.querySelector('.done a').focus();
+  });
+}
 /* ---------- Clima (Open-Meteo, sin clave) ---------- */
 const svgI = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">${d}</svg>`;
 const WX_ICON = {
