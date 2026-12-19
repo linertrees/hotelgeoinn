@@ -138,20 +138,27 @@ figcaption{margin-top:var(--s1);font-size:var(--fs-xs);color:var(--gris-2)}
 .practical{margin:var(--s5) 0 0;display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));grid-template-rows:auto auto;gap:var(--s2);font-size:var(--fs-s)}
 .pcard{border-radius:var(--r-ui);background:var(--papel-2);padding:var(--s3);display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;gap:var(--s1) var(--s2)}
 .pcard svg{width:28px;height:28px;color:var(--pino);grid-row:span 2}
+.pcard.go{text-decoration:none;color:inherit;transition:background-color .2s}
+.pcard.go:hover{background:#e8ebe8}
+.pcard.go p{text-decoration:underline;text-decoration-color:var(--hoja);text-underline-offset:.25em}
 .pcard h3{font-size:var(--fs-b);font-weight:500;letter-spacing:0;margin:0}
 .pcard p{margin:0;color:var(--gris)}
 .sched{grid-row:span 2;margin:0;background:var(--pino);color:#fff;display:flex;flex-direction:column;gap:var(--s3)}
+.sched-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px var(--s2)}
 .sched h3{font-size:var(--fs-l);font-weight:400;color:#fff}
-.sched .row b{color:#fff}
-.sched ol{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3)}
-.sched .row{display:flex;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s1)}
-.sched .row span{color:var(--claro-2)}
-.sched .row b{font-weight:500;white-space:nowrap}
-.bar{position:relative;height:10px;border-radius:5px;background:rgba(255,255,255,.12)}
-.bar i{position:absolute;top:0;bottom:0;border-radius:5px;background:#fff}
-.bar i.in{background:#fff}
-.axis{display:flex;justify-content:space-between;font-size:var(--fs-xs);color:var(--claro-2);margin-top:calc(-1 * var(--s1))}
-.sched small{color:var(--claro-2);font-size:var(--fs-xs)}
+.sched-top span{font-size:var(--fs-s);color:var(--claro-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.live{list-style:none;margin:0;padding:0;display:grid;gap:var(--s1)}
+.live li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--s2);padding:.75rem var(--s2);border-radius:var(--r-ui);background:rgba(255,255,255,.07)}
+.live i{width:10px;height:10px;border-radius:50%;background:var(--claro-2)}
+.live li.open i{background:#5fd38a;box-shadow:0 0 0 4px rgba(95,211,138,.18)}
+.live b{font-weight:500;color:#fff}
+.live small{display:block;font-size:var(--fs-xs);color:var(--claro-2)}
+.live em{font-style:normal;font-size:var(--fs-xs);font-weight:500;color:var(--claro);white-space:nowrap}
+.live li.open em{color:#fff}
+.stay{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1);margin-top:auto}
+.stay div{padding:var(--s2);border-radius:var(--r-ui);border:1px solid rgba(255,255,255,.18)}
+.stay span{display:block;font-size:var(--fs-xs);color:var(--claro-2)}
+.stay b{font-size:var(--fs-h3);font-weight:400;color:#fff;letter-spacing:-.01em}
 
 /* ---------- Un día (el momento memorable) ---------- */
 .day{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border-radius:var(--r-ui);overflow:hidden;background:var(--pino-2);color:#fff;min-height:clamp(480px,46vw,600px)}
@@ -613,20 +620,14 @@ form.msg .full{grid-column:1/-1}
     </div>
     <div class="practical">
       <section class="pcard sched" aria-labelledby="hrs-t">
-        <h3 id="hrs-t">Horarios del hotel</h3>
-        <ol>
-          <li><div class="row"><span>Tu habitación</span><b>3:00 pm a 1:00 pm</b></div>
-            <div class="bar" role="img" aria-label="Llegada desde las 3:00 pm, salida hasta la 1:00 pm del día siguiente"><i class="in" style="left:62.5%;right:0"></i><i style="left:0;width:54.167%"></i></div></li>
-          <li><div class="row"><span>Restaurante</span><b>6:30 am a 10:30 pm</b></div>
-            <div class="bar" role="img" aria-label="Abierto de 6:30 am a 10:30 pm"><i class="in" style="left:27.083%;width:66.667%"></i></div></li>
-        </ol>
-        <div class="axis" aria-hidden="true"><span>12 am</span><span>6 am</span><span>12 m</span><span>6 pm</span><span>12 am</span></div>
-        <small>Llegada desde las 3:00 pm y salida hasta la 1:00 pm del día siguiente.</small>
+        <div class="sched-top"><h3 id="hrs-t">Ahora en GEO Inn</h3><span id="now-t"></span></div>
+        <ul class="live" id="live" aria-live="polite"></ul>
+        <div class="stay"><div><span>Llegada desde</span><b>3:00 pm</b></div><div><span>Salida hasta</span><b>1:00 pm</b></div></div>
       </section>
-      <div class="pcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/></svg><h3>Planta eléctrica</h3><p>Luz y aire acondicionado sin cortes.</p></div>
-      <div class="pcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16M6 17a6 6 0 0 1 12 0M12 8.5V7M10.5 7h3M3 20h18"/></svg><h3>Atención 24 h</h3><p>Recepción y room service a cualquier hora.</p></div>
-      <div class="pcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8M7 9h6M7 12h10"/></svg><h3>Salones Sol, Luna y Tierra</h3><p>Para reuniones, bodas y eventos.</p></div>
-      <div class="pcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="10" r="1.8"/><circle cx="10" cy="6.2" r="1.8"/><circle cx="14" cy="6.2" r="1.8"/><circle cx="17.5" cy="10" r="1.8"/><path d="M12 11.5c-2.6 0-5 3.300-5 5.6 0 1.600 1.300 2.400 2.600 2.400 1 0 1.500-.5 2.400-.5s1.400.5 2.400.5c1.300 0 2.600-.8 2.600-2.400 0-2.300-2.400-5.600-5-5.600z"/></svg><h3>Mascotas bienvenidas</h3><p>Viaja con tu perro o tu gato.</p></div>
+      <div class="pcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/></svg><h3>Planta eléctrica</h3><p>Luz y aire acondicionado sin cortes</p></div>
+      <a class="pcard go" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+GEO+Inn+Araure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><h3>Cómo llegar</h3><p>Salida a Barquisimeto, Araure. Abrir en Google Maps</p></a>
+      <a class="pcard go" href="#geoespacios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8M7 9h6M7 12h10"/></svg><h3>Salones Sol, Luna y Tierra</h3><p>Reuniones, bodas y eventos. Ver los espacios</p></a>
+      <div class="pcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="10" r="1.8"/><circle cx="10" cy="6.2" r="1.8"/><circle cx="14" cy="6.2" r="1.8"/><circle cx="17.5" cy="10" r="1.8"/><path d="M12 11.5c-2.6 0-5 3.300-5 5.6 0 1.600 1.300 2.400 2.600 2.400 1 0 1.500-.5 2.400-.5s1.400.5 2.400.5c1.300 0 2.600-.8 2.600-2.400 0-2.300-2.400-5.600-5-5.600z"/></svg><h3>Mascotas bienvenidas</h3><p>Viaja con tu perro o tu gato</p></div>
     </div>
   </div>
 </section>
@@ -888,6 +889,28 @@ const page = dir => rail.scrollBy({left: dir * rail.clientWidth * .9, behavior: 
 document.getElementById('prev').addEventListener('click', () => page(-1));
 document.getElementById('next').addEventListener('click', () => page(1));
 rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight') page(1); if (e.key === 'ArrowLeft') page(-1); });
+
+/* ---------- Ahora en GEO Inn (hora de Araure) ---------- */
+{
+  const PLACES = [
+    {n:'Restaurante Las Espigas', o:6.5, c:22.5},
+    {n:'Full Day en la piscina', o:9, c:18},
+    {n:'Recepción', o:0, c:24}
+  ];
+  const fmt = h => { const H = Math.floor(h) % 24, M = Math.round((h % 1) * 60); return `${H % 12 || 12}:${String(M).padStart(2,'0')} ${H < 12 ? 'am' : 'pm'}`; };
+  const tick = () => {
+    const parts = new Intl.DateTimeFormat('en-US', {timeZone:'America/Caracas', hour:'numeric', minute:'numeric', hourCycle:'h23'}).formatToParts(new Date());
+    const h = +parts.find(x => x.type === 'hour').value, m = +parts.find(x => x.type === 'minute').value, now = h + m / 60;
+    document.getElementById('now-t').textContent = fmt(now) + ' en Araure';
+    document.getElementById('live').innerHTML = PLACES.map(x => {
+      const open = now >= x.o && now < x.c, all = x.o === 0 && x.c === 24;
+      const st = all ? 'Abierto 24 horas' : open ? 'Abierto' : 'Cerrado';
+      const nx = all ? '' : open ? `Cierra a las ${fmt(x.c)}` : `Abre a las ${fmt(x.o)}`;
+      return `<li class="${open ? 'open' : ''}"><i aria-hidden="true"></i><span><b>${x.n}</b>${nx ? `<small>${nx}</small>` : ''}</span><em>${st}</em></li>`;
+    }).join('');
+  };
+  tick(); setInterval(tick, 60000);
+}
 
 /* ---------- Comparador ---------- */
 document.getElementById('cmp').innerHTML = [...ROOMS].sort((a, b) => a.p - b.p).map(r => `<tr><td><a href="https://geoinnhotel.com/habitaciones/${r.u}">${esc(r.n)}</a></td><td>${r.cap}</td><td>${r.pb ? 'Sí' : 'No'}</td><td><b>$${r.p}</b></td></tr>`).join('');
