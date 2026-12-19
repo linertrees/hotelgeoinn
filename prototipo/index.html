@@ -232,8 +232,11 @@ figcaption{margin-top:var(--s1);font-size:var(--fs-xs);color:var(--gris-2)}
 .compare td:last-child,.compare th:last-child{text-align:right}
 .compare td a{color:var(--tinta);font-weight:500}
 .compare b{font-weight:500}
-.incl{margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--linea);font-size:var(--fs-s);color:var(--gris)}
-.incl strong{color:var(--tinta);font-weight:500}
+.incl{margin-top:var(--s4)}
+.incl h3{font-size:var(--fs-b);font-weight:500;letter-spacing:0;margin-bottom:var(--s2)}
+.incl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s1)}
+.incl li{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);padding:var(--s2);border-radius:var(--r-ui);background:var(--papel-2);font-size:var(--fs-s);font-weight:500;line-height:1.3}
+.incl svg{width:26px;height:26px;color:var(--pino)}
 
 /* ---------- Geoespacios ---------- */
 .spaces{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:var(--s3);align-items:stretch}
@@ -406,6 +409,7 @@ form.msg .full{grid-column:1/-1}
   .day-panel{padding:var(--s3)}
   .foot-grid{grid-template-columns:1fr 1fr}
   .practical{grid-template-columns:1fr 1fr}
+  .incl ul{grid-template-columns:repeat(3,minmax(0,1fr))}
   .sched{grid-column:1/-1;grid-row:auto}
 }
 @media (max-width:860px){
@@ -441,6 +445,9 @@ form.msg .full{grid-column:1/-1}
   .space-list{grid-auto-columns:minmax(210px,72%)}
   .day-times span,.room .more{display:none}
   .pano-cap{bottom:var(--s3)}
+  .incl ul{grid-template-columns:1fr 1fr}
+  .incl li{flex-direction:row;align-items:center;gap:var(--s1);padding:var(--s2) .75em}
+  .incl svg{width:22px;height:22px;flex:none}
   #habitaciones .rail-nav{display:none}
   .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1 * var(--gut));padding-inline:var(--gut);scrollbar-width:none;margin-bottom:var(--s3)}
   .chip{flex:none}
@@ -550,7 +557,7 @@ form.msg .full{grid-column:1/-1}
     <details class="compare"><summary>Comparar las 6 habitaciones</summary>
       <table><thead><tr><th scope="col">Habitación</th><th scope="col">Personas</th><th scope="col">Piscina</th><th scope="col">Desde</th></tr></thead><tbody id="cmp"></tbody></table>
     </details>
-    <p class="incl"><strong>En todas:</strong> wifi, aire acondicionado, room service, caja fuerte digital, planta eléctrica. Aceptamos mascotas.</p>
+    <div class="incl"><h3 id="incl-t">Incluido en todas las habitaciones</h3><ul aria-labelledby="incl-t"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.3" r=".9" fill="currentColor" stroke="none"/></svg><span>Wifi</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4.5 12 6.5l2.5-2M9.5 19.5 12 17.5l2.5 2"/></svg><span>Aire acondicionado</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16M6 17a6 6 0 0 1 12 0M12 8.5V7M10.5 7h3M3 20h18"/></svg><span>Room service</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="15" rx="1.5"/><circle cx="11" cy="11.5" r="3"/><path d="M11 8.5v1M17 9.5v4M6 19v1.5M18 19v1.5"/></svg><span>Caja fuerte digital</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/></svg><span>Planta eléctrica</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="10" r="1.8"/><circle cx="10" cy="6.2" r="1.8"/><circle cx="14" cy="6.2" r="1.8"/><circle cx="17.5" cy="10" r="1.8"/><path d="M12 11.5c-2.6 0-5 3.3-5 5.6 0 1.6 1.3 2.4 2.6 2.4 1 0 1.5-.5 2.4-.5s1.4.5 2.4.5c1.3 0 2.6-.8 2.6-2.4 0-2.3-2.4-5.6-5-5.6z"/></svg><span>Mascotas bienvenidas</span></li></ul></div>
   </div>
 </section>
 
