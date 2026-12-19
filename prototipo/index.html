@@ -51,13 +51,19 @@
       <h1 class="hero-copy" id="hero-t">La Casa Grande del llano</h1>
       <p>Habitaciones con acceso a piscina, Full Day y la cocina de Las Espigas, en Araure, Portuguesa</p>
       <form class="book" id="reservar" aria-label="Buscar disponibilidad">
-        <label>Llegada<input type="date" id="b-in" required></label>
-        <label>Salida<input type="date" id="b-out" required></label>
-        <label>Adultos<select id="b-ad"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
-        <label>Niños de 3 a 12<select id="b-ch"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+        <div class="bf"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><label for="b-in">Llegada</label><input type="date" id="b-in" required></div>
+        <div class="bf"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><label for="b-out">Salida</label><input type="date" id="b-out" required></div>
+        <div class="bf guests"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.400 3-5.500 6-5.500s5.400 2.100 6 5.500"/><circle cx="17" cy="9" r="2.4"/><path d="M16.500 14.100c2.300.2 4 1.900 4.500 4.900"/></svg></span><span class="bl" id="b-g-l">Huéspedes</span><button type="button" id="b-g" aria-expanded="false" aria-controls="b-pop" aria-describedby="b-g-l">2 adultos</button>
+          <div class="pop" id="b-pop" hidden>
+            <div class="pr"><span><b>Adultos</b><small>Desde 13 años</small></span><div class="step"><button type="button" data-k="ad" data-d="-1" aria-label="Un adulto menos">−</button><output id="b-ad-o">2</output><button type="button" data-k="ad" data-d="1" aria-label="Un adulto más">+</button></div></div>
+            <div class="pr"><span><b>Niños</b><small>De 3 a 12 años</small></span><div class="step"><button type="button" data-k="ch" data-d="-1" aria-label="Un niño menos">−</button><output id="b-ch-o">0</output><button type="button" data-k="ch" data-d="1" aria-label="Un niño más">+</button></div></div>
+            <button type="button" class="btn line pop-ok">Listo</button>
+          </div>
+          <input type="hidden" id="b-ad" value="2"><input type="hidden" id="b-ch" value="0">
+        </div>
         <button class="btn" type="submit">Ver disponibilidad</button>
       </form>
-      <p class="book-note" id="book-note" aria-live="polite">Reserva directa al mejor precio. Piscina y gimnasio incluidos.</p>
+      <p class="book-note" id="book-note" aria-live="polite">Reserva directa al mejor precio, piscina y gimnasio incluidos</p>
     </div>
   </div>
 </section>
@@ -298,7 +304,7 @@
 <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
-      <div><img class="foot-logo" src="img/geo-inn-resize-blanco.webp" alt="Hotel GEO Inn" width="600" height="479" loading="lazy"><p>La Embajada de la Hospitalidad.<br>Donde los sueños se pueden tocar.</p></div>
+      <div><img class="foot-logo" src="img/geo-inn-horizontal-blanco.webp" alt="Hotel GEO Inn" width="459" height="160" loading="lazy"><p>La Embajada de la Hospitalidad.<br>Donde los sueños se pueden tocar.</p></div>
       <nav aria-labelledby="f1"><h2 id="f1">Explora</h2><ul><li><a href="#nosotros">Nosotros</a></li><li><a href="#habitaciones">Habitaciones</a></li><li><a href="#geoespacios">Geoespacios</a></li><li><a href="#restaurante">Restaurante</a></li><li><a href="#galeria">Galería</a></li><li><a href="#contacto">Contacto</a></li></ul></nav>
       <nav aria-labelledby="f2"><h2 id="f2">Información</h2><ul><li><a href="https://geoinnhotel.com/news">Blog</a></li><li><a href="https://geoinnhotel.com/terminos-y-condiciones">Términos y condiciones</a></li></ul></nav>
       <div><h2>Ofertas en tu correo</h2><p>Te avisamos de tarifas especiales y eventos. Un correo al mes.</p><form class="news" id="news"><input type="email" placeholder="Tu correo" aria-label="Tu correo" required autocomplete="email"><button class="btn light" type="submit">Suscribirme</button></form><p id="news-ok" hidden style="margin-top:var(--s1);color:#fff">Listo. En el prototipo no se envía nada.</p></div>
@@ -602,6 +608,20 @@ const t0 = new Date(); t0.setDate(t0.getDate() + 7); const t1 = new Date(t0); t1
 bin.value = iso(t0); bout.value = iso(t1); bin.min = iso(new Date());
 bin.addEventListener('change', () => { bout.min = bin.value; if (bout.value <= bin.value) { const d = new Date(bin.value); d.setDate(d.getDate() + 1); bout.value = iso(d); } });
 const dmy = v => v.split('-').reverse().join('-');
+[bin, bout].forEach(i => i.addEventListener('click', () => { try { i.showPicker(); } catch (_) {} }));
+{
+  const g = document.getElementById('b-g'), pop = document.getElementById('b-pop'), n = {ad:2, ch:0}, lim = {ad:[1,6], ch:[0,4]};
+  const label = () => { g.textContent = `${n.ad} ${n.ad === 1 ? 'adulto' : 'adultos'}${n.ch ? `, ${n.ch} ${n.ch === 1 ? 'niño' : 'niños'}` : ''}`; };
+  const open = o => { pop.hidden = !o; g.setAttribute('aria-expanded', o); };
+  g.addEventListener('click', () => open(pop.hidden));
+  pop.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('pop-ok')) { open(false); g.focus(); return; }
+    const k = b.dataset.k; n[k] = Math.min(lim[k][1], Math.max(lim[k][0], n[k] + +b.dataset.d)); document.getElementById('b-' + k).value = n[k]; document.getElementById('b-' + k + '-o').textContent = n[k]; label(); });
+  document.addEventListener('click', e => { if (!e.target.closest('.guests')) open(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { open(false); g.focus(); } });
+  const note = document.getElementById('book-note'), base = note.textContent;
+  const nights = () => { const d = Math.round((new Date(bout.value) - new Date(bin.value)) / 864e5); note.textContent = (d > 0 ? `${d} ${d === 1 ? 'noche' : 'noches'}. ` : '') + base; };
+  bin.addEventListener('change', nights); bout.addEventListener('change', nights); nights();
+}
 document.getElementById('reservar').addEventListener('submit', e => {
   e.preventDefault();
   const q = new URLSearchParams({start_date: dmy(bin.value), end_date: dmy(bout.value), adults: document.getElementById('b-ad').value, children: document.getElementById('b-ch').value, rooms: 1});
@@ -655,39 +675,11 @@ const msg = document.getElementById('msg');
     btn.textContent = 'Abriendo WhatsApp'; setTimeout(() => btn.textContent = 'Enviar por WhatsApp', 2500);
   });
 }
-/* ---------- Clima (Open-Meteo, sin clave) ---------- */
-const svgI = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">${d}</svg>`;
-const WX_ICON = {
-  sun: svgI('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>'),
-  part: svgI('<path d="M8 3.5v1.2M3.5 8h1.2M4.8 4.8l.9.9M11.2 4.8l-.9.9"/><path d="M5.5 10.8A3 3 0 1 1 10.6 7.6"/><path d="M8.5 20h9a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.6 1.3A2.9 2.9 0 0 0 8.5 20z"/>'),
-  cloud: svgI('<path d="M7 18.5h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 18.5z"/>'),
-  rain: svgI('<path d="M7 15h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 15z"/><path d="M9 17.5l-1 2.5M13 17.5l-1 2.5M17 17.5l-1 2.5"/>'),
-  storm: svgI('<path d="M7 15h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 15z"/><path d="M12.5 15.5l-2 3.5h3l-2 3"/>')
-};
-const wxKind = c => c <= 1 ? 'sun' : c === 2 ? 'part' : c <= 48 ? 'cloud' : c >= 95 ? 'storm' : 'rain';
-const wxText = c => c === 0 ? 'Despejado' : c <= 2 ? 'Parcialmente nublado' : c === 3 ? 'Muy nublado' : c <= 48 ? 'Neblina' : c <= 67 ? 'Lluvia' : c <= 82 ? 'Chubascos' : 'Tormenta';
-const WDAYS = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
-const drawWx = (w, sample) => {
-  document.getElementById('wx-icon').innerHTML = WX_ICON[wxKind(w.now.code)];
-  document.getElementById('wx-temp').textContent = Math.round(w.now.t) + '°C';
-  document.getElementById('wx-desc').textContent = wxText(w.now.code);
-  document.getElementById('wx-days').innerHTML = w.days.map((d, k) => `<li><b>${k ? WDAYS[new Date(d.date + 'T12:00:00').getDay()] : 'Hoy'}</b>${WX_ICON[wxKind(d.code)]}<span><i>${Math.round(d.max)}°</i> / ${Math.round(d.min)}°</span></li>`).join('');
-  const note = document.getElementById('wx-note');
-  note.hidden = !sample;
-  if (sample) note.textContent = 'Pronóstico de ejemplo: esta vista previa no puede consultar el clima en vivo. En el sitio publicado se actualiza solo.';
-};
-const sampleWx = () => {
-  const codes = [3,80,80,80,80,0,0], mx = [32,33,33,34,34,34,36], mn = [23,24,25,26,26,25,25];
-  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  return {now:{t:30, code:3}, days:codes.map((c, k) => { const d = new Date(); d.setDate(d.getDate() + k); return {date:iso(d), code:c, max:mx[k], min:mn[k]}; })};
-};
-fetch('https://api.open-meteo.com/v1/forecast?latitude=9.58&longitude=-69.22&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=America%2FCaracas&forecast_days=7')
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(j => drawWx({now:{t:j.current.temperature_2m, code:j.current.weather_code}, days:j.daily.time.map((d, k) => ({date:d, code:j.daily.weather_code[k], max:j.daily.temperature_2m_max[k], min:j.daily.temperature_2m_min[k]}))}, false))
-  .catch(() => drawWx(sampleWx(), true));
+
 
 document.getElementById('news').addEventListener('submit', e => { e.preventDefault(); document.getElementById('news-ok').hidden = false; });
 }
 </script>
+<script src="js/clima.js" defer></script>
 </body>
 </html>
